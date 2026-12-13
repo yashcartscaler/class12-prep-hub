@@ -1,7 +1,7 @@
 /* Class 12 Study Hub service worker.
    Online: every file comes fresh from the server, so updates show at once.
    Offline: the last copy saved on this phone is used, so the app still opens. */
-const CACHE = 'bph-v10';
+const CACHE = 'bph-v14';
 const CORE = [
   "./",
   "manifest.json",

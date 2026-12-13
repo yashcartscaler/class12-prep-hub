@@ -26,12 +26,53 @@ then a stream (Classes 11 and 12) and a board or entrance mode (JEE, NEET, NDA, 
   the free NCERT Official YouTube channel and explains the DIKSHA QR codes in NCERT books; it needs internet.
 - **My results** (Tests tab): score trend, accuracy by subject, the chapters to fix first, time per question and a
   report for every test.
+- **Study session** (Home): study in rounds of 50 or 25 minutes. Learn (the chapter's next part) → Practice
+  (10 questions that get harder when you get them right and easier when you don't) → Quick quiz (5 questions, 2 of
+  them from chapters done before) → Fix mistakes (this round's wrong answers plus old ones from the Revision list),
+  then a 10- or 5-minute break. A bar at the bottom shows the round's timer on every page. After 4 rounds in a day
+  it suggests a 30-minute break, and after 11 pm it suggests sleeping first.
+- **Study time & goal** (Home): a daily goal (1 to 6 hours), minutes studied each day, a 12-week calendar, records
+  and a weekly report. Time counts only while a study page is open and in use (a touch, key or scroll in the last
+  2½ minutes), or while a test, a study round or the Focus timer runs. Menus, games, breaks and idle time do not count.
+- **XP, levels, missions and medals for every class:** XP for questions, course steps, finished chapters, tests,
+  study rounds and minutes studied; levels from Starter to Legend; three daily missions; Bronze, Silver and Gold
+  medals for each chapter's course (half the steps, all the steps, all the steps plus 80%). Celebrations with
+  confetti, a soft sound and a buzz on Android phones. Sound can be turned off on the Study time page, and there is
+  no confetti when the phone asks for less motion. Class 9 keeps its own fun levels and missions.
+- **Videos inside the chapter:** the Video lesson step opens a YouTube search (NCERT Official, or all of YouTube).
+  Paste the link of a video you like and it plays right there in the chapter every time (YouTube's privacy-enhanced
+  player, no API key). Needs internet; in the saved one-file version videos open on YouTube instead.
+- **Notes suno:** a 🔊 button on every chapter's notes (and on the Short notes page) reads the notes aloud with the
+  phone's own voice, part by part, highlighting each line. Pause, skip, speed 0.8× to 1.5×. Hindi text uses a Hindi
+  voice if the phone has one. Study sessions offer it in the Learn step.
+- **Healthy-study reminders:** an eye break (20-20-20) after every 20 minutes of study, a break reminder after 50
+  minutes in a row, a sleep reminder after 11 pm (after 10 minutes of late study, once a night) and a "well done,
+  rest now" at 6 hours a day. Small cards that never block the page, not shown during a timed test. Each can be
+  turned off on the Study time page.
+- **Friends & leaderboard** (Profile menu, and the 🔔 at the top once you have a profile): an optional online profile
+  for ages 13 and up, with an avatar picked from 48 emojis and 8 colours (no photos). A leaderboard of everyone's study
+  time (last 7 days) and streak; search by name or @username; friend requests, with a notification for the other
+  person; and chat between friends. Safety: if either person is under 18, requests and chat only work between people
+  born at most 3 years apart; the birth year is never shown; links, phone numbers, emails, social media IDs and rude
+  words are blocked; block, report and moderator tools; a chat is deleted 30 days after its last message; anyone can
+  hide from the leaderboard or delete their profile. It needs a free database (see "Friends setup" below); until
+  then the page says Friends are not switched on.
+- **Streak freeze:** a missed day doesn't break the streak if a freeze is left. Everyone starts with 1, earns 1 for
+  every 7 days in a row, and can keep 2. The Study corner shows frozen days with ❄️.
+- **JEE and NDA sections for droppers** (class page, below Class 9–12): the Class 11 and Class 12 syllabus together,
+  with no school or board pages. JEE: Physics, Chemistry and Maths of both classes, Main and Advanced. NDA: Maths of
+  both classes, English for NDA (new NDA-style practice) and GK, plus an SSB interview guide and a fitness log. Both
+  have a full-syllabus tracker, a drop-year roadmap and the official 2027 dates with an eligibility check.
+  Class 11 + JEE and Class 12 + JEE (and NDA) stay as they were.
+- **Keeping the exam dates current:** the official dates (checked on 11 December 2026 from NTA, jeeadv.ac.in and
+  UPSC) are in `TRKCAL` in `js/app.js` (in the one-folder version: `app.js`). When new dates are announced, change
+  them there. The roadmap and countdowns move on by themselves as the days pass.
 
 Made by **Yash** and **Bhavishya**. The Y and B on the open book in the logo are our initials.
 
-It is a static website with no build step. The only server code is `api/ai.js`, a small Vercel function used by
-AI Saathi. It can be installed on a phone as an app and opens without internet after the first visit (AI Saathi
-needs internet).
+It is a static website with no build step. The only server code is in the `api` folder: `api/ai.js` (AI Saathi)
+and `api/social.js` (Friends & leaderboard), two small Vercel functions. It can be installed on a phone as an app and
+opens without internet after the first visit (AI Saathi and Friends need internet).
 
 ## Folder map
 
@@ -59,12 +100,13 @@ needs internet).
 | `privacy.html` | Privacy policy (Google Play asks for its link) |
 | `vercel.json` | Security headers for Vercel |
 | `api/ai.js` | AI Saathi's server part (a Vercel function at `/api/ai`). It sends a student's question to Cloudflare Workers AI and returns the answer. The Cloudflare key is read from Vercel's Environment Variables, never from a file. Nothing a student sends is saved or logged. Must stay inside an `api` folder |
+| `api/social.js` | Friends & leaderboard's server part (a Vercel function at `/api/social`): profiles, leaderboard, search, friend requests, chat, block, report and moderator tools. It keeps its data in an Upstash Redis database; the database address and key are read from Vercel's Environment Variables, never from a file. Passwords are stored only as salted scrypt hashes. Must stay inside an `api` folder |
 | `tools/` | `make_sw.py` rewrites `sw.js` if the list of files changes (it reads the data map in `index.html`); `build_single_file.py` makes a one-file offline copy with every class inside |
 
 ## Put it online (GitHub + Vercel)
 
 1. Upload everything in this folder to your GitHub repository (folders included). The `api` folder must stay
-   a folder named `api` (see "Uploading api/ai.js" below if your upload drops folders).
+   a folder named `api` (see "Uploading the api folder" below if your upload drops folders).
 2. On vercel.com choose **Add New → Project**, pick the repository and press **Deploy**.
    Framework preset: **Other**. Build command and output directory: leave empty.
 3. Every time new files are pushed to the repository, Vercel publishes them automatically.
@@ -97,7 +139,8 @@ On the free plan nothing can ever be charged: just never upgrade to "Workers Pai
    - `CF_ACCOUNT_ID` = the Account ID
    - `CF_API_TOKEN` = the token
 5. Vercel → **Deployments** → ⋯ next to the newest one → **Redeploy**. (New variables only work after a redeploy.)
-6. Open the site's **AI Saathi** page (`/#ai`). It should say **AI chalu hai**.
+6. Open the site's **AI Saathi** page (`/#ai`). It should say **AI chalu hai**. If it does not, open
+   **"App banane walon ke liye: kya baaki hai?"** on that page: it names the step that is still missing.
    - "jald aa raha hai": a variable is missing, or you did not redeploy, or `api/ai.js` was not uploaded.
    - "code: key": the Account ID or token is wrong. Copy them again (no spaces).
    - Answers often say "der laga di": Vercel → Settings → Functions → turn **Fluid compute** on.
@@ -111,18 +154,62 @@ per phone; every answer is labelled AI and says to check with NCERT; phone numbe
 before sending; study-only rules for the AI; a caring reply with the Tele-MANAS helpline (14416) if a student
 writes about hurting themselves; nothing is saved.
 
-## Uploading api/ai.js
+## Friends setup (free, about 5 minutes, once)
 
-Vercel only runs `ai.js` when it is inside a folder named `api`. If you upload with "choose your files", the
-folder is skipped. Then add it by hand once: on GitHub open your repository → **Add file → Create new file** →
-type `api/ai.js` as the name (typing the `/` makes the folder) → paste the whole text of `ai.js` → **Commit**.
-On a computer you can also drag the `api` folder onto GitHub's **Upload files** page.
+Friends keeps profiles, friends and chats in an **Upstash Redis** database, added through Vercel on its **free plan**:
+256 MB of data and 500,000 database commands a month. A student who studies with the app open uses about 70 commands
+an hour, so the free plan covers roughly 7,000 study hours a month for everyone together (for example, about 45
+students studying 5 hours every day). Keeping the Friends page or a chat open uses more. If the month's commands run
+out, the Friends page says Friends are resting until next month; the rest of the app keeps working. On the free plan
+nothing is charged: never add a card and never switch the database to a paid plan. The Vercel Hobby plan (free)
+includes 1,000,000 function calls a month and is for non-commercial use only.
+
+1. **An adult (parent or teacher) does these steps** and keeps the database on the Free plan.
+2. vercel.com → your project → **Storage** → **Create Database** → **Upstash for Redis** → choose the **Free** plan
+   and a region close to India (for example Mumbai, if offered) → **Create**.
+3. Choose **Connect to project** (Production and Preview). Vercel adds `KV_REST_API_URL` and `KV_REST_API_TOKEN`
+   to the project's Environment Variables by itself (some accounts get `UPSTASH_REDIS_REST_URL` and
+   `UPSTASH_REDIS_REST_TOKEN` instead: either pair works). Never copy them into a file, a chat, GitHub or WhatsApp.
+4. Optional, for moderators: Settings → Environment Variables → add `ADMIN_KEY` = a long secret password (16 or more
+   characters) that only the moderators know. In the app: Friends → My profile → **Moderator tools** shows reports and
+   can block (ban) or unblock a profile. Without `ADMIN_KEY` there are no moderator tools.
+5. Make sure `api/social.js` is in the `api` folder on GitHub, then Vercel → **Deployments** → ⋯ → **Redeploy**.
+6. Open the site's Friends page (`/#social`). It should show **Log in** and **Create account**. If it still says
+   Friends are not switched on: a variable is missing, you did not redeploy, or `api/social.js` was not uploaded.
+   "The Friends server's database key is not right" means the variables were changed by hand: connect the database
+   to the project again.
+
+Optional variable: `SOCIAL_OFF` = `1` switches Friends off at once (redeploy after adding it). Profiles and chats
+stay in the database until you turn it back on.
+
+What the app does to keep it safe for students: online profiles are for ages 13 and up; avatars instead of photos;
+the birth year is private and only used for the age rule (under 18: requests and chat only between people born at
+most 3 years apart); chat only between friends, with links, phone numbers, emails, social media IDs and rude words
+blocked; block and report on every chat (a report keeps the last 30 messages for the moderators for 90 days); chats
+are deleted 30 days after their last message; anyone can hide from the leaderboard or delete their profile, even a
+profile the moderators blocked.
+
+## Uploading the api folder
+
+Vercel only runs `ai.js` and `social.js` when they are inside a folder named `api`. If you upload with "choose your
+files", the folder is skipped, and then AI Saathi and Friends cannot work (opening `/api/ai` or `/api/social` on the
+site shows a 404 page instead of a short `{"on": …}` answer).
+
+- **On a computer:** GitHub → your repository → **Add file → Upload files** → drag the whole `api` folder from the
+  zip onto the page → **Commit changes**.
+- **On a phone:** **Add file → Create new file** → type `api/readme.txt` as the name (typing the `/` makes the
+  folder) → type anything → **Commit changes**. Open the new `api` folder → **Add file → Upload files** → choose
+  `ai.js` and `social.js` → **Commit changes**.
+
+Check it: open `https://class12-prep-hub.vercel.app/api/ai` and `https://class12-prep-hub.vercel.app/api/social`.
+`{"on":false,"why":"setup"}` means the file is there and only the setup (variables + Redeploy) is left;
+an answer with `"on":true` means it works.
 
 ## Secrets
 
-The only secret is the Cloudflare token for AI Saathi. It goes only into
-Vercel → Project → Settings → Environment Variables (`CF_API_TOKEN`), never into any file here.
-If cloud accounts are added later, their secret keys go there too.
+The secrets are the Cloudflare token for AI Saathi (`CF_API_TOKEN`), the Friends database key (`KV_REST_API_TOKEN`,
+added by Vercel when the database is connected) and the moderator password (`ADMIN_KEY`). They go only into
+Vercel → Project → Settings → Environment Variables, never into any file here.
 
 ## Adding a new data file
 

@@ -96,6 +96,7 @@
       <div class="hs-chips" id="chips"></div>
     </div>
     <div id="instBox" hidden></div>
+    <div id="engBox"></div>
     <div id="contBox"></div>
     <div id="qaBox"></div>
     <div id="bkNudge" hidden></div>
@@ -211,7 +212,7 @@
   <section class="sec" id="stats"><div class="stack">
     <div class="pagehead"><div class="eyebrow">Track</div><h1>My stats</h1><p>Your accuracy chapter by chapter, and how much you've studied this week. Accuracy counts every answer in the question bank, custom tests, the quick quiz and the short tests.</p></div>
     <div class="tiles" id="statTiles"></div>
-    <div class="card"><h2>Study time, last 7 days</h2><p class="note">Logged with the Focus timer.</p><div id="studyChart"></div></div>
+    <div class="card"><h2>Study time, last 7 days</h2><p class="note">Logged with the Focus timer. All your study time in the app (chapters, practice, tests and sessions) is on <button type="button" class="linkbtn" data-go="stime">Study time &amp; goal</button>.</p><div id="studyChart"></div></div>
     <div class="two">
       <div class="card"><h2>Chapter accuracy</h2><p class="note">Green 75%+, amber 50–74%, red below 50%. "General" covers the quick quiz and short tests.</p><div class="pills" id="statsPills"></div><div id="accList"></div></div>
       <div class="card"><h2>Weakest chapters</h2><p class="note">Chapters with at least 3 answers, lowest accuracy first. Build a custom test on these.</p><div id="weakList"></div></div>
@@ -247,7 +248,7 @@
 
   <!-- STREAMS -->
   <section class="sec" id="classes"><div class="stack">
-    <div class="pagehead"><div class="eyebrow">Step 1</div><h1>Which class are you in?</h1><p>Pick your class. Each class has its own subjects, notes, practice and progress, so nothing mixes. You can switch any time from Me → Settings.</p></div>
+    <div class="pagehead"><div class="eyebrow">Step 1</div><h1>Which class are you in?</h1><p>Pick your class. Taking a drop year, or preparing only for JEE or NDA? Pick the JEE or NDA section below the classes. You can switch any time from Profile.</p></div>
     <div id="classHello"></div>
     <div id="classBox"></div>
   </div></section>
@@ -261,6 +262,13 @@
   <!-- COMPETITIVE EXAMS -->
   <section class="sec" id="xhome"></section>
   <section class="sec" id="examinfo"></section>
+  <section class="sec" id="sess"><div class="stack"><div class="pagehead"><div class="eyebrow">Study better</div><h1>Study session</h1><p>Study in rounds: <b>learn, practise, take a quick quiz and fix your mistakes</b>, then take a break. Questions get harder as you get them right. Your time counts towards your daily goal.</p></div><p id="ssLive" class="vh" role="status" aria-live="polite"></p><div id="ssBox" class="stack"></div></div></section>
+  <section class="sec" id="stime"><div class="stack"><div class="pagehead"><div class="eyebrow">My progress</div><h1>Study time &amp; goal</h1><p>Your daily goal, how long you studied each day, a 12-week calendar and this week's report. Time counts only while you study in the app.</p></div><div id="stBox" class="stack"></div></div></section>
+  <section class="sec" id="social"><div class="stack"><div class="pagehead"><div class="eyebrow">Together</div><h1>Friends &amp; leaderboard</h1><p>See who studied the most this week, make friends with classmates and chat about studies. Optional: it needs an online profile and the Friends server.</p></div><div id="socBox" class="stack" data-nomath></div></div></section>
+  <section class="sec" id="tguide"></section>
+  <section class="sec" id="tplan"></section>
+  <section class="sec" id="tsyl"></section>
+  <section class="sec" id="tssb"></section>
   <section class="sec" id="learn"></section>
   <section class="sec" id="practice"></section>
   <section class="sec" id="revise"></section>
@@ -456,6 +464,7 @@ window.__softReload=function(hash){var D=window.__DATA,p=null;try{p=D&&D.ensure(
 ["tq2-10.js", "10"],
 ["tq2-11.js", "11,12"],
 ["tq2-12.js", "11,12"],
+["xs-nda.js", "11,12"],
 ["auth.js", "*"]
 ]</script>
 <script>
@@ -463,7 +472,7 @@ window.__softReload=function(hash){var D=window.__DATA,p=null;try{p=D&&D.ensure(
    Files are written in this order, so each question keeps the same id. Switching class loads the missing files first (see __softReload). */
 (function(){var map=JSON.parse(document.getElementById("datamap").textContent),D=window.__DATA={map:map,loaded:{}};
   D.cls=function(){var g=function(k){var v=null;try{v=localStorage.getItem(k)}catch(e){}if(v==null&&window.__MEM&&k in window.__MEM)v=window.__MEM[k];try{return v!=null?JSON.parse(v):null}catch(e){return null}};
-    var c=g("bph_class");c=c==null?"":String(c);if(["9","10","11","12"].indexOf(c)<0)c=g("bph_stream")?"12":"";return c};
+    var c=g("bph_class");c=c==null?"":String(c);if(c==="jee"||c==="nda")c="12";else if(["9","10","11","12"].indexOf(c)<0)c=g("bph_stream")?"12":"";return c};
   D.need=function(c){return map.filter(function(r){return r[1]==="*"||(c&&(","+r[1]+",").indexOf(","+c+",")>=0)}).map(function(r){return r[0]})};
   D.files=function(){return Object.keys(D.loaded)};
   D.tellSW=function(){try{var sw=navigator.serviceWorker;if(sw&&sw.controller)sw.controller.postMessage({type:"cache",files:D.files()})}catch(e){}};

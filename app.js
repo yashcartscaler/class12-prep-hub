@@ -30,13 +30,17 @@ SUBJ.mus=MUSDATA.subj;
 /* ---------- STREAMS ---------- */
 Object.entries(window.XSUB||{}).forEach(([k,o])=>{SUBJ[k]={name:o.name,total:o.total,cols:o.cols,units:o.units,formulas:o.facts,tips:o.tips}});
 /* ---------- CLASS (9, 10, 11 or 12): each class has its own subjects, streams and progress ---------- */
-const CLASSES=["9","10","11","12"];
-const CLASS=(()=>{let c=store.get("bph_class",null);c=c==null?null:String(c);if(!CLASSES.includes(c))c=null;if(!c&&store.get("bph_stream",null))c="12";return c})();
-const CLS=CLASS||"12";
-const SKEY=CLS==="12"?"bph_stream":"bph_stream"+CLS;
-const CLSNAME=c=>"Class "+(c||CLS);
-window.CLASS=CLASS;
-try{document.documentElement.dataset.klass=CLS}catch(e){}
+const CLASSES=["9","10","11","12"],TRACKS=["jee","nda"];
+const CLASS=(()=>{let c=store.get("bph_class",null);c=c==null?null:String(c);if(!CLASSES.includes(c)&&!TRACKS.includes(c))c=null;if(!c&&store.get("bph_stream",null))c="12";return c})();
+/* JEE and NDA sections (droppers, exam-only): Class 12 data, the exam mode fixed, Class 11 + 12 subjects together, no board part */
+const TRACK=TRACKS.includes(CLASS)?CLASS:null;
+const TRACKINFO={jee:{name:"JEE",sec:"JEE section",full:"JEE Main + Advanced",ic:"🎯",stream:"nonmed",keys:["phy11","phy","chem11","chem","math11","math"]},
+  nda:{name:"NDA",sec:"NDA section",full:"NDA & NA (UPSC)",ic:"🎖️",stream:"nda",keys:["math11","math","ndaeng","sgk"]}};
+const CLS=TRACK?"12":(CLASS||"12");
+const SKEY=TRACK?"bph_stream_"+TRACK:CLS==="12"?"bph_stream":"bph_stream"+CLS;
+const CLSNAME=c=>c?"Class "+c:TRACK?"Class 11 + 12":"Class "+CLS;
+window.CLASS=CLASS;window.TRACK=TRACK;
+try{document.documentElement.dataset.klass=CLS;document.documentElement.dataset.track=TRACK||""}catch(e){}
 const STREAMS12={
   med:{name:"Medical",sub:"Board (PCB) or NEET UG preparation",icon:"🩺",keys:["phy","chem","bio","eng"],opt:["math"]},
   nonmed:{name:"Non-Medical",sub:"Board (PCM) or JEE Main & Advanced",icon:"⚙️",keys:["phy","chem","math","eng"],opt:[]},
@@ -54,11 +58,12 @@ const STREAMS11={
 const STREAMS10={c10:{name:"Class 10",sub:"CBSE board exam 2027",icon:"🎯",keys:["m10","sc10","ss10","en10"],opt:[]},custom:{name:"My own subjects",sub:"Pick any subjects you study",icon:"✏️",keys:[],opt:[]}};
 const STREAMS9={c9:{name:"Class 9",sub:"Fun learning with the new NCERT books",icon:"🎮",keys:["m9","sc9","ss9","en9","hi9"],opt:[]}};
 const STREAMS=CLS==="9"?STREAMS9:CLS==="10"?STREAMS10:CLS==="11"?STREAMS11:STREAMS12;
-const STREAM=CLS==="9"?(store.get(SKEY,null)||{id:"c9",mode:"board"}):store.get(SKEY,null);
+const STREAM=TRACK?{id:TRACKINFO[TRACK].stream,mode:TRACK}:CLS==="9"?(store.get(SKEY,null)||{id:"c9",mode:"board"}):store.get(SKEY,null);
 /* the subjects that belong to the current class (for "My own subjects") */
 function CLASSKEYS(){const X=window.XSUB||{};return Object.keys(SUBJ).filter(k=>{const c=X[k]&&X[k].cls;if(CLS==="12")return !c;if(CLS==="11")return c==="11"||/11$/.test(k);return c===CLS})}
-const KEYS=(()=>{const d={"9":["m9","sc9","ss9","en9","hi9"],"10":["m10","sc10","ss10","en10","hiA10"],"11":["phy11","chem11","math11","eng11"],"12":["phy","chem","math","eng","paint","mus"]}[CLS].filter(x=>SUBJ[x]);if(!STREAM||!STREAMS[STREAM.id])return d;
+const KEYS=(()=>{if(TRACK){const t=TRACKINFO[TRACK].keys.filter(x=>SUBJ[x]);if(t.length)return t}const d={"9":["m9","sc9","ss9","en9","hi9"],"10":["m10","sc10","ss10","en10","hiA10"],"11":["phy11","chem11","math11","eng11"],"12":["phy","chem","math","eng","paint","mus"]}[CLS].filter(x=>SUBJ[x]);if(!STREAM||!STREAMS[STREAM.id])return d;
   let k=STREAM.id==="custom"?(STREAM.keys||[]):STREAMS[STREAM.id].keys.concat(STREAM.opt?STREAMS[STREAM.id].opt:[]);if(CLS==="10"&&STREAM.id==="c10"&&STREAM.hindi!=="none")k=k.concat(["hi"+(STREAM.hindi==="B"?"B":"A")+"10"]);k=k.filter(x=>SUBJ[x]);return k.length?k:d})();
+if(TRACK)["phy","chem","math"].forEach(k=>{if(SUBJ[k]&&!/\(Class/.test(SUBJ[k].name))SUBJ[k].name+=" (Class 12)"});
 (function(){const css=Object.entries(window.XSUB||{}).map(([k,o])=>[k,o.color,o.dark]);const st=document.createElement("style");
   st.textContent=`:root{${css.map(c=>`--${c[0]}:${c[1]};`).join("")}}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){${css.map(c=>`--${c[0]}:${c[2]};`).join("")}}}:root[data-theme="dark"]{${css.map(c=>`--${c[0]}:${c[2]};`).join("")}}`;document.head.appendChild(st);
   const anchor=document.getElementById("mus");KEYS.forEach(k=>{if(!document.getElementById(k)){const s=document.createElement("section");s.className="sec";s.id=k;anchor.parentNode.insertBefore(s,anchor.nextSibling)}});})();
@@ -191,20 +196,20 @@ const NAV=(()=>{const MODEX=(STREAM&&STREAM.mode&&STREAM.mode!=="board")?STREAM.
   if(STREAM&&!STREAM.mode&&STREAM.id!=="custom")return [["Start here",[["modes","Board or entrance exam"],["streams","Change stream"],["classes","Change class"]]],["Account",[acct]]];
   const subs=KEYS.filter(k=>SUBJ[k]).map(k=>[k,SUBJ[k].name]);
   if(MODEX!=="board"){const nm={jee:"JEE",neet:"NEET",nda:"NDA",ca:"CA Foundation",cuet:"CUET",clat:"CLAT"}[MODEX],hasRep=CLS==="12"&&["jee","neet","nda"].includes(MODEX),hasRq=CLS==="12"&&["jee","neet","nda","cuet"].includes(MODEX);
-    return [["Home",[["xhome","Overview"],["myplan","My study plan"]],"home"],
-      ["Padhai",[["notes","Short notes"],["ncert","NCERT corner"],["formulas","Formula sheets"],...(["jee","neet"].includes(MODEX)&&CLS==="12"?[["diagrams","Diagram practice"]]:[]),...(["nda","clat","cuet"].includes(MODEX)?[["gk","GK & current affairs"]]:[]),...subs],"learn"],
+    return [["Home",[["xhome","Overview"],["sess","Study session"],["stime","Study time & goal"],...(TRACK?[["tplan","Drop-year roadmap"]]:[]),["myplan","My study plan"]],"home"],
+      ["Padhai",[...(TRACK?[["tsyl","Full syllabus (11 + 12)"]]:[]),["notes","Short notes"],["ncert","NCERT corner"],["formulas","Formula sheets"],...(["jee","neet"].includes(MODEX)&&CLS==="12"?[["diagrams","Diagram practice"]]:[]),...(["nda","clat","cuet"].includes(MODEX)?[["gk","GK & current affairs"]]:[]),...(TRACK==="nda"?[["tssb","SSB & fitness"]]:[]),...subs],"learn"],
       ["Tests",[["xdaily","Daily practice"],...(hasRq?[["repq","Repeated questions (10 yrs)"]]:[]),...(hasRep?[["xtopics","Topics asked again"]]:[]),["xchap","Chapter practice"],["level","Level practice"],["xmock","Mock tests"],...(hasRep?[["xpredict","Predicted paper"]]:[]),["xpast","Papers by year"],["results","My results"]],"practice"],
       ["Revise",[["due","Due today"],["mistakes","Revision list"],["hy","High-yield revision"],["flash","Flashcards"],["saved","Saved & doubts"],["weak","Weak chapters"]],"revise"],
       ["AI",[["ai","AI Saathi"]],"ai"],
-      ["Profile",[["report","Report card"],["corner","Study corner"],["focus","Focus timer"],["fun","Fun zone"],["relax","Mind relax"],["examinfo",nm+" exam info"],["about","About this app"],["skills","Education skills"],["links",nm+" official links"],acct],"me"]]}
-  return [["Home",[["home","Dashboard"],...(CLS==="9"?[["fun","Masti zone 🎮"]]:[]),["planner","Today's plan"],["myplan","My study plan"]],"home"],
+      ["Profile",[["social","Friends & leaderboard"],["report","Report card"],["corner","Study corner"],["focus","Focus timer"],["fun","Fun zone"],["relax","Mind relax"],...(TRACK?[["tguide","Exam dates & eligibility"]]:[]),["examinfo",nm+" exam info"],["about","About this app"],["skills","Education skills"],["links",nm+" official links"],acct],"me"]]}
+  return [["Home",[["home","Dashboard"],...(CLS==="9"?[["fun","Masti zone 🎮"]]:[]),["sess","Study session"],["stime","Study time & goal"],["planner","Today's plan"],["myplan","My study plan"]],"home"],
     ["Padhai",[...subs,["notes","Short notes"],["ncert","NCERT corner"],["formulas","Formula sheets"],...(KEYS.some(k=>["bio","phy","chem"].includes(k))?[["diagrams","Diagram practice"]]:[])],"learn"],
     ["Tests",[["bank","Question bank"],["impq","Must-do questions"],...(CLS==="12"?[["repq","Repeated questions (10 yrs)"]]:[]),["quiz","Quick quiz"],["level","Level practice"],...(KEYS.some(k=>k==="acc11"||k==="acc")?[["jlab","Journal Entry Lab"]]:[]),["builder","Chapter & unit tests"],["papers",CLS==="10"||CLS==="12"?"Full board papers":"Full practice papers"],...(CLS==="12"?[["pyq","Board past papers"],["pract","Practicals & projects"]]:[]),["results","My results"]],"practice"],
     ["Revise",[["due","Due today"],["mistakes","Revision list"],["hy","High-yield revision"],["flash","Flashcards"],["saved","Saved & doubts"],["weak","Weak chapters"]],"revise"],
     ["AI",[["ai","AI Saathi"]],"ai"],
-    ["Profile",[["report","Report card"],["stats","My stats"],["corner","Study corner"],["focus","Focus timer"],...(CLS==="9"?[]:[["fun","Fun zone"]]),["relax","Mind relax"],["examinfo","Exam info"],["about","About this app"],["tips","Exam-day tips"],["skills","Education skills"],["links","Board official links"],["classes","Change class"],acct],"me"]]})();
+    ["Profile",[["social","Friends & leaderboard"],["report","Report card"],["stats","My stats"],["corner","Study corner"],["focus","Focus timer"],...(CLS==="9"?[]:[["fun","Fun zone"]]),["relax","Mind relax"],["examinfo","Exam info"],["about","About this app"],["tips","Exam-day tips"],["skills","Education skills"],["links","Board official links"],["classes","Change class"],acct],"me"]]})();
 /* one-line detail under every menu item */
-const NAVDESC={ai:"Doubts, explanations, answer check",results:"Scores, trend, weak chapters",learn:"Subjects, chapters, notes",practice:"Practice, tests, papers",revise:"Due today, mistakes, flashcards",me:"Progress, account, settings",classes:"Class 9, 10, 11 or 12",home:"Countdown, progress, focus",planner:"What to study today",myplan:"Week-by-week plan to exam day",due:"Spaced revision",
+const NAVDESC={social:"Leaderboard, friends and chat",sess:"Learn, practise, quiz, fix · with breaks",stime:"Daily goal, calendar, weekly report",tguide:"Official 2027 dates, who can apply",tplan:"Phases to exam day",tsyl:"Every chapter, Class 11 + 12",tssb:"Interview guide, fitness log",ai:"Doubts, explanations, answer check",results:"Scores, trend, weak chapters",learn:"Subjects, chapters, notes",practice:"Practice, tests, papers",revise:"Due today, mistakes, flashcards",me:"Progress, account, settings",classes:"Class 9, 10, 11 or 12",home:"Countdown, progress, focus",planner:"What to study today",myplan:"Week-by-week plan to exam day",due:"Spaced revision",
   notes:"Chapter summaries",ncert:"Textbook exercises, solved",formulas:"Every chapter, one sheet",hy:"Last-minute essentials",flash:"Flip and recall",diagrams:"Labelled, with 360° view",
   bank:"All questions by chapter",impq:"Most important to practise",repq:"Asked again and again",quiz:"10 quick questions",level:"Easy, medium, hard · 10 each",jlab:"Run a shop, pass every entry",
   builder:"Pick chapters, timed test",papers:"3-hour CBSE pattern",pyq:"Past papers library",pract:"Labs, viva, project dates",
@@ -213,6 +218,7 @@ const NAVDESC={ai:"Doubts, explanations, answer check",results:"Scores, trend, w
   links:"Official websites",account:"Save your progress",modes:"Board or entrance exam",streams:"Medical, Non-Medical, Commerce, Arts",
   xhome:"Countdown and your stats",xdaily:"A fresh set every day",xtopics:"Topics that keep coming",xchap:"Chapter-wise question sets",xmock:"Full-length timed papers",xpredict:"Sets A, B and C",xpast:"Year-wise papers and library",gk:"GK and current affairs",examinfo:"Pattern, dates, marking",about:"How to use, where things are",learn:"Subjects, chapters, notes",practice:"Questions, tests, papers",revise:"Due today, mistakes, flashcards",me:"Progress, streak, settings"};
 function navMeta(id){try{
+  if(id==="social"){const n=socNotes();return SOC.tok?(n?n+" new":"@"+((SOC.me||{}).un||"")):NAVDESC.social}
   if(SUBJ[id]&&SUBJ[id].units){const n=ALLCH(id).length;return `${n} chapters · ${pct(id)}% done`}
   if(id==="due"){const n=dueList().length;return n?`${n} to revise today`:NAVDESC.due}
   if(id==="mistakes"){const n=revIds().length;return n?`${n} question${n>1?"s":""} to revise`:NAVDESC.mistakes}
@@ -225,7 +231,7 @@ function navMeta(id){try{
 function updateNavMeta(){document.querySelectorAll(".meta[data-meta]").forEach(el=>{const t=navMeta(el.dataset.meta);if(el.textContent!==t)el.textContent=t})}
 
 const PAGEGROUP={};NAV.forEach(([g,items])=>items.forEach(([id,l])=>PAGEGROUP[id]=[g,l]));
-const ICONS={results:"M4 19.5h16 M5.5 15.5l4-4.5 3 3 5.5-6.5 M14.5 7.5h3.5v3.5",search:"M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14 M16.2 16.2L21 21",ai:"M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z",classes:"M12 4L2 9l10 5 10-5z M6 11v5c0 1.6 2.7 3 6 3s6-1.4 6-3v-5 M22 9v6",examinfo:"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M12 11v5.5 M12 7.6v.2",about:"M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h9 M9 8h5",due:"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M12 7v5l3 2",hy:"M13 2L4 14h7l-1 8 9-12h-7z",pract:"M9 3h6 M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3 M7.5 15h9",account:"M12 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8z M4 21c0-4 4-6 8-6s8 2 8 6",fun:"M8 12h4 M10 10v4 M15 11h.01 M17 13h.01 M7 7h10a4 4 0 0 1 4 4v2a4 4 0 0 1-7 2.6H10A4 4 0 0 1 3 13v-2a4 4 0 0 1 4-4z",relax:"M12 21c-5-3-8-7-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 4-3 8-8 11z",skills:"M12 3L2 8l10 5 10-5z M6 10v5c3 2 9 2 12 0v-5",repq:"M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z",myplan:"M4 5h16v15H4z M4 9h16 M8 3v4 M16 3v4 M8 13h3 M8 16h6",report:"M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h5",diagrams:"M4 4h7v7H4z M13 13h7v7h-7z M11 7.5h4.5V13",links:"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1",flash:"M4 6h12v12H4z M8 3h12v12",saved:"M6 3h12v18l-6-4-6 4z",weak:"M3 3v18h18 M7 14l4-4 3 3 5-6",gk:"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18",xhome:"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z",xdaily:"M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5",xmock:"M9 3h6v3H9z M6 5h12v16H6z M9 11h6 M9 15h4",xpredict:"M3 17l6-6 4 4 8-8 M15 7h6v6",xtopics:"M4 12a8 8 0 1 0 3-6.2 M4 4v5h5",xchap:"M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z M20 5h-6",xpast:"M12 8v4l3 2 M3 12a9 9 0 1 0 3-6.7 M3 4v4h4",com:"M4 20V10 M10 20V4 M16 20v-7 M22 20H2",arts:"M4 20c4 0 6-2 6-5s2-4 4-4 6 1 6-4-5-4-8-4S4 6 4 12z",mistakes:"M4 4h16v16H4z M8 9l3 3 5-5",jeeadv:"M12 3l8 4.5v9L12 21l-8-4.5v-9z",jee:"M12 3l8 4.5v9L12 21l-8-4.5v-9z M12 12l8-4.5 M12 12v9 M12 12L4 7.5",neet:"M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z",nda:"M12 2l3 6 6 1-4.5 4.5L18 20l-6-3-6 3 1.5-6.5L3 9l6-1z",mock:"M9 3h6v3H9z M6 5h12v16H6z M9 11h6 M9 15h4",streams:"M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z",notes:"M5 3h11l3 3v15H5z M8 9h8 M8 13h8 M8 17h5",ncert:"M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z M20 5h-6a3 3 0 0 0-3 3 M20 5v13h-6",planner:"M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5 M9 15l2 2 4-4",home:"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z",help:"M4 5h16v11H9l-5 4z M8 9h8 M8 12h5",formulas:"M6 3h12v18H6z M9 7h6 M9 11h6 M9 15h4",corner:"M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z",plan:"M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5",bank:"M4 7l8-4 8 4-8 4z M4 12l8 4 8-4 M4 17l8 4 8-4",builder:"M10 6h10 M10 12h10 M10 18h10 M4 6l1.5 1.5L8 5 M4 12l1.5 1.5L8 11 M4 18l1.5 1.5L8 17",papers:"M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7 M9 17h5",quiz:"M13 2L4 14h7l-1 8 9-12h-7z",pyq:"M12 7v5l3 2 M3.5 12a8.5 8.5 0 1 0 2.5-6 M3 4v4h4",tests:"M12 9v4l2 2 M9 2h6 M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16z",impq:"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z",mistakes:"M20 11a8 8 0 1 0-2.3 5.7 M20 4v7h-7",stats:"M5 20V11 M12 20V4 M19 20v-7",focus:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",tips:"M4 20l4-1 11-11-3-3L5 16z M14 6l3 3"};
+const ICONS={tguide:"M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5 M9 15l2 2 4-4",tplan:"M6 21a2 2 0 1 0 0-4a2 2 0 1 0 0 4 M18 7a2 2 0 1 0 0-4a2 2 0 1 0 0 4 M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7",tsyl:"M10 6h10 M10 12h10 M10 18h10 M4 6l1.2 1.2L7.5 5 M4 12l1.2 1.2L7.5 11 M4 18l1.2 1.2L7.5 17",tssb:"M8 3h8l-2.5 6h-3z M12 9a6 6 0 1 0 0 12a6 6 0 1 0 0-12 M12 12.5l1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z",results:"M4 19.5h16 M5.5 15.5l4-4.5 3 3 5.5-6.5 M14.5 7.5h3.5v3.5",search:"M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14 M16.2 16.2L21 21",ai:"M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z",classes:"M12 4L2 9l10 5 10-5z M6 11v5c0 1.6 2.7 3 6 3s6-1.4 6-3v-5 M22 9v6",examinfo:"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M12 11v5.5 M12 7.6v.2",about:"M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h9 M9 8h5",due:"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M12 7v5l3 2",hy:"M13 2L4 14h7l-1 8 9-12h-7z",pract:"M9 3h6 M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3 M7.5 15h9",account:"M12 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8z M4 21c0-4 4-6 8-6s8 2 8 6",fun:"M8 12h4 M10 10v4 M15 11h.01 M17 13h.01 M7 7h10a4 4 0 0 1 4 4v2a4 4 0 0 1-7 2.6H10A4 4 0 0 1 3 13v-2a4 4 0 0 1 4-4z",relax:"M12 21c-5-3-8-7-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 4-3 8-8 11z",skills:"M12 3L2 8l10 5 10-5z M6 10v5c3 2 9 2 12 0v-5",repq:"M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z",myplan:"M4 5h16v15H4z M4 9h16 M8 3v4 M16 3v4 M8 13h3 M8 16h6",report:"M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h5",diagrams:"M4 4h7v7H4z M13 13h7v7h-7z M11 7.5h4.5V13",links:"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1",flash:"M4 6h12v12H4z M8 3h12v12",saved:"M6 3h12v18l-6-4-6 4z",weak:"M3 3v18h18 M7 14l4-4 3 3 5-6",gk:"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18",xhome:"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z",xdaily:"M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5",xmock:"M9 3h6v3H9z M6 5h12v16H6z M9 11h6 M9 15h4",xpredict:"M3 17l6-6 4 4 8-8 M15 7h6v6",xtopics:"M4 12a8 8 0 1 0 3-6.2 M4 4v5h5",xchap:"M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z M20 5h-6",xpast:"M12 8v4l3 2 M3 12a9 9 0 1 0 3-6.7 M3 4v4h4",com:"M4 20V10 M10 20V4 M16 20v-7 M22 20H2",arts:"M4 20c4 0 6-2 6-5s2-4 4-4 6 1 6-4-5-4-8-4S4 6 4 12z",mistakes:"M4 4h16v16H4z M8 9l3 3 5-5",jeeadv:"M12 3l8 4.5v9L12 21l-8-4.5v-9z",jee:"M12 3l8 4.5v9L12 21l-8-4.5v-9z M12 12l8-4.5 M12 12v9 M12 12L4 7.5",neet:"M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z",nda:"M12 2l3 6 6 1-4.5 4.5L18 20l-6-3-6 3 1.5-6.5L3 9l6-1z",mock:"M9 3h6v3H9z M6 5h12v16H6z M9 11h6 M9 15h4",streams:"M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z",notes:"M5 3h11l3 3v15H5z M8 9h8 M8 13h8 M8 17h5",ncert:"M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z M20 5h-6a3 3 0 0 0-3 3 M20 5v13h-6",planner:"M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5 M9 15l2 2 4-4",home:"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z",help:"M4 5h16v11H9l-5 4z M8 9h8 M8 12h5",formulas:"M6 3h12v18H6z M9 7h6 M9 11h6 M9 15h4",corner:"M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z",plan:"M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5",bank:"M4 7l8-4 8 4-8 4z M4 12l8 4 8-4 M4 17l8 4 8-4",builder:"M10 6h10 M10 12h10 M10 18h10 M4 6l1.5 1.5L8 5 M4 12l1.5 1.5L8 11 M4 18l1.5 1.5L8 17",papers:"M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7 M9 17h5",quiz:"M13 2L4 14h7l-1 8 9-12h-7z",pyq:"M12 7v5l3 2 M3.5 12a8.5 8.5 0 1 0 2.5-6 M3 4v4h4",tests:"M12 9v4l2 2 M9 2h6 M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16z",impq:"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z",mistakes:"M20 11a8 8 0 1 0-2.3 5.7 M20 4v7h-7",stats:"M5 20V11 M12 20V4 M19 20v-7",focus:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",sess:"M12 3a9 9 0 1 0 9 9 M21 3v6h-6 M10 8.5l5 3.5-5 3.5z",social:"M9 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8z M2.5 21c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6 M16 3.6a4 4 0 0 1 0 7.3 M18 15.2c2.1.7 3.5 2.8 3.5 5.8",bell:"M6 16v-5a6 6 0 1 1 12 0v5l2 2H4z M10 21h4",stime:"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M12 7v5l3 2",tips:"M4 20l4-1 11-11-3-3L5 16z M14 6l3 3"};
 ICONS.jlab="M5 3h14v18H5z M9 3v18 M12 8h4 M12 12h4 M12 16h2";
 ICONS.level="M4 20V14h4v6 M10 20V9h4v11 M16 20V4h4v16 M3 20h18";
 const icon=id=>ICONS[id]?`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[id]}"/></svg>`:`<span class="dot"></span>`;
@@ -287,7 +293,7 @@ function renderLearn(){const box=document.getElementById("learn");if(!box)return
   const L=store.get("bph_lastch",null),lv=L&&SUBJ[L.s]&&CHAP[L.s]&&CHAP[L.s][L.g]?L:null;
   box.innerHTML=`<div class="stack hub">${hubHead("learn","Padhai","Pick a subject, then a chapter. Every chapter is a short course: notes, NCERT, formulas, practice and a test.")}
   ${lv?`<button class="hcont" data-chgo="${lv.s}|${lv.g}|${lv.t||"overview"}" style="--c:${C(lv.s)}"><span class="hti big">${subIcon(lv.s)}</span><span class="htx"><small>Continue where you stopped · ${SUBJ[lv.s].name}</small><b>${CHAP[lv.s][lv.g]}</b></span><span class="hgo" aria-hidden="true">›</span></button>`:""}
-  ${subs.length?`<div><h2 class="hubh">${MODE==="board"?"Your subjects":"Board subjects"}</h2><div class="lsubs">${subs.map(([s],i)=>lsubCard(s,i)).join("")}</div></div>`:""}
+  ${subs.length?`<div><h2 class="hubh">${MODE==="board"?"Your subjects":TRACK?(TRACK==="jee"?"JEE syllabus · Class 11 + 12":"NDA syllabus · Maths and GAT"):"Board subjects"}</h2><div class="lsubs">${subs.map(([s],i)=>lsubCard(s,i)).join("")}</div></div>`:""}
   <div><h2 class="hubh">Study material</h2><div class="hgrid">${tools.map(([id,l],i)=>hubTile(id,l,i)).join("")}</div></div></div>`}
 function renderPracticeHub(){const box=document.getElementById("practice");if(!box)return;
   const items=grpItems("practice").filter(([id])=>id!=="results"),T=new Set(["builder","papers","pyq","pract","xmock","xpredict","xpast"]),qs=items.filter(([id])=>!T.has(id)),ts=items.filter(([id])=>T.has(id)),[tot,acc]=attTot();
@@ -306,15 +312,15 @@ function renderRevise(){const box=document.getElementById("revise");if(!box)retu
   <div><h2 class="hubh">Revision tools</h2><div class="hgrid">${items.map(([id,l],i)=>hubTile(id,l,i)).join("")}</div></div></div>`}
 function renderMe(){const box=document.getElementById("me");if(!box)return;const items=grpItems("me"),c=ACCT_OK()&&BPHAuth.current(),[tot,acc]=attTot(),st=streak();
   const mins=Object.values(slog).reduce((a,d)=>a+Object.values(d).reduce((x,y)=>x+y,0),0);let bl=[];try{bl=badgeList()}catch(e){}const got=bl.filter(b=>b[2]).length;
-  const G={prog:["report","stats","corner"],well:["focus","fun","relax"],set:["account","classes"],help:["examinfo","about","tips","skills","links"]},pick=ids=>items.filter(([id])=>ids.includes(id)),rest=items.filter(([id])=>!Object.values(G).flat().includes(id));
+  const G={prog:["social","report","stats","corner"],well:["focus","fun","relax"],set:["account","classes"],help:["examinfo","about","tips","skills","links"]},pick=ids=>items.filter(([id])=>ids.includes(id)),rest=items.filter(([id])=>!Object.values(G).flat().includes(id));
   const sname=STREAM&&STREAMS[STREAM.id]?STREAMS[STREAM.id].name+" · "+({board:"Board",jee:"JEE",neet:"NEET",nda:"NDA",ca:"CA",cuet:"CUET",clat:"CLAT"}[STREAM.mode]||"Board"):CLSNAME()+" · Board";
-  const sname2=CLSNAME()+(STREAM&&STREAMS[STREAM.id]&&CLS!=="9"&&CLS!=="10"?" · "+sname:"");
+  const sname2=TRACK?TRACKINFO[TRACK].sec+" · "+TRACKINFO[TRACK].full:CLSNAME()+(STREAM&&STREAMS[STREAM.id]&&CLS!=="9"&&CLS!=="10"?" · "+sname:"");
   const sec=(t,list,extra)=>list.length||extra?`<div><h2 class="hubh">${t}</h2><div class="hgrid">${list.map(([id,l],i)=>hubTile(id,l,i)).join("")}${extra||""}</div></div>`:"";
   box.innerHTML=`<div class="stack hub">${hubHead("me","Profile","Your progress, streak, account and settings, and every page of the app.")}
   <div class="card mecard"><div class="me-top"><span class="me-av" aria-hidden="true">${c?escH(c.name.charAt(0).toUpperCase()):icon("me")}</span><div class="me-id"><b>${c?escH(c.name):"Guest"}</b><small>${c?`<span data-nomath>@${escH(c.username)}</span> · `:""}${sname2}</small></div><button class="me-streak" data-go="corner">${flameHTML(st,1)}<b data-count="${st}">${st}</b><small>day streak</small></button></div>
   <div class="hstats four">${hstat("Questions answered",tot,"","","",0)}${hstat("Accuracy",acc,"%","","var(--good)",1)}${mins<60?hstat("Minutes studied",mins,"","focus","var(--warn)",2):hstat("Hours studied",Math.round(mins/60),"","focus","var(--warn)",2)}${hstat("Badges won",got,` of ${bl.length}`,"corner","var(--hl)",3)}</div></div>
   ${sec("My progress",pick(G.prog).concat(rest))}${sec("Wellbeing",pick(G.well))}
-  ${sec("Settings",pick(G.set),instTile()+`${CLS==="9"?"":`<button class="htile" data-go="${STREAM&&CLS!=="10"?"modes":"streams"}" style="--i:1"><span class="hti">${icon("modes")}</span><span class="htx"><b>${CLS==="10"?"Change Hindi course":"Change stream or exam"}</b><small>${sname}</small></span><span class="hgo" aria-hidden="true">›</span></button>`}<button class="htile" data-theme-toggle="1" style="--i:2"><span class="hti">${icon("hy")}</span><span class="htx"><b>Look and colours</b><small data-skinlbl="1">${SKINLABEL()}</small></span><span class="hgo" aria-hidden="true">›</span></button>`)}
+  ${sec("Settings",pick(G.set),instTile()+`${CLS==="9"?"":`<button class="htile" data-go="${TRACK?"classes":STREAM&&CLS!=="10"?"modes":"streams"}" style="--i:1"><span class="hti">${icon("modes")}</span><span class="htx"><b>${TRACK?"Change class or section":CLS==="10"?"Change Hindi course":"Change stream or exam"}</b><small>${TRACK?TRACKINFO[TRACK].sec+" · "+TRACKINFO[TRACK].full:sname}</small></span><span class="hgo" aria-hidden="true">›</span></button>`}<button class="htile" data-theme-toggle="1" style="--i:2"><span class="hti">${icon("hy")}</span><span class="htx"><b>Look and colours</b><small data-skinlbl="1">${SKINLABEL()}</small></span><span class="hgo" aria-hidden="true">›</span></button>`)}
   ${sec("Help",pick(G.help))}
   <div class="allpages"><h2 class="hubh">All pages</h2>${NAV.filter(([g,items,k])=>k&&k!=="me").map(([g,items,k])=>`<h3>${g}</h3><div class="hgrid">${items.map(([id,l],i)=>hubTile(id,l,i)).join("")}</div>`).join("")}</div></div>`}
 /* ---------- LOGO: an open book turned to pages Y and B (Yash & Bhavishya) ---------- */
@@ -350,7 +356,7 @@ try{if(window.BPHInstall)BPHInstall.listen(()=>{instRefresh();if(BPHInstall.inst
 function navItem(id,label){const ds=NAVDESC[id]||"";return `<button class="nav" data-go="${id}" style="--c:${SUBJ[id]?C(id):"var(--hl)"}"${ds?` title="${ds}"`:""}>${SUBJ[id]&&SUBJ[id].units?subIcon(id):icon(id)}<span class="lbl"><span class="lt">${label}</span><small class="meta" data-meta="${id}" data-nomath>${ds}</small></span>${id==="mistakes"?`<span class="badge" data-badge="1"></span>`:""}</button>`}
 function SKINLABEL(){const r=document.documentElement,c=r.dataset.skin==="future"?"future":(r.dataset.theme||"auto");return "Style: "+{future:"Future ✦",light:"Classic light",dark:"Classic dark",auto:"Classic"}[c]+" · change"}
 function navHTML(){
-  let h=`<div class="brand"><span class="brandmark">${logoSVG("sb",42)}</span><span class="brandtx">Study Hub<small>${!CLASS?"Classes 9–12":CLSNAME()+" · "+(CLS==="9"?"Fun mode":CLS==="10"?"Board 2027":"All streams")}</small></span></div><button class="streamchip" data-go="${!CLASS||CLS==="9"?"classes":CLS==="10"?"streams":STREAM?"modes":"streams"}" title="Switch class, stream or exam"><span>${!CLASS?"Choose your class":CLS==="9"?"Class 9 · Masti mode":CLS==="10"?"Class 10 · Board":STREAM&&STREAMS[STREAM.id]?CLSNAME()+" · "+STREAMS[STREAM.id].name+" · "+(STREAM.mode?{board:CLS==="11"?"School":"Board",jee:"JEE",neet:"NEET",nda:"NDA",ca:"CA",cuet:"CUET",clat:"CLAT"}[STREAM.mode]:"choose"):CLSNAME()+" · choose stream"}</span><b>Switch</b></button>${acctChip()}<button class="streakpill" data-go="corner"></button><button class="sidesearch" data-search="1" aria-label="Search (press /)">${icon("search")}<span>Search chapters, formulas, questions…</span><kbd aria-hidden="true">/</kbd></button>`;
+  let h=`<div class="brand"><span class="brandmark">${logoSVG("sb",42)}</span><span class="brandtx">Study Hub<small>${!CLASS?"Classes 9–12":TRACK?TRACKINFO[TRACK].sec+" · droppers":CLSNAME()+" · "+(CLS==="9"?"Fun mode":CLS==="10"?"Board 2027":"All streams")}</small></span></div><button class="streamchip" data-go="${!CLASS||TRACK||CLS==="9"?"classes":CLS==="10"?"streams":STREAM?"modes":"streams"}" title="Switch class, stream or exam"><span>${!CLASS?"Choose your class":TRACK?TRACKINFO[TRACK].sec+" · "+TRACKINFO[TRACK].full:CLS==="9"?"Class 9 · Masti mode":CLS==="10"?"Class 10 · Board":STREAM&&STREAMS[STREAM.id]?CLSNAME()+" · "+STREAMS[STREAM.id].name+" · "+(STREAM.mode?{board:CLS==="11"?"School":"Board",jee:"JEE",neet:"NEET",nda:"NDA",ca:"CA",cuet:"CUET",clat:"CLAT"}[STREAM.mode]:"choose"):CLSNAME()+" · choose stream"}</span><b>Switch</b></button>${acctChip()}<button class="streakpill" data-go="corner"></button><button class="sidesearch" data-search="1" aria-label="Search (press /)">${icon("search")}<span>Search chapters, formulas, questions…</span><kbd aria-hidden="true">/</kbd></button>`;
   NAV.forEach(([g,items,k])=>{if(!k){h+=`<div class="navgroup"><div class="gl">${g}</div>${items.map(([id,l])=>navItem(id,l)).join("")}</div>`;return}
     h+=`<div class="navgroup" data-sec="${k}"><div class="ghead"><button class="gl glink" data-go="${TABHUB(k)}">${tabIcon(k)}<span>${g}</span></button><button class="gtog" data-navtog="${k}" aria-expanded="false" aria-controls="ng-${k}" aria-label="Show all ${g} pages"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><div class="ngi" id="ng-${k}">${items.map(([id,l])=>navItem(id,l)).join("")}</div></div>`});
   h+=`<button class="nav ftmini" data-go="focus" hidden></button><button class="nav ftmini exmini" data-go="exam" hidden></button><button class="nav ftmini mkmini" data-go="mock" hidden></button>`;
@@ -358,7 +364,7 @@ function navHTML(){
 }
 function avHTML(){const c=ACCT_OK()&&window.BPHAuth&&BPHAuth.current();return c?`<span class="mavi">${escH(c.name.charAt(0).toUpperCase())}</span>`:icon("me")}
 function mobileHTML(){
-  return `<div class="mbar"><button class="backbtn" data-back="1" aria-label="Go back" hidden>‹</button><b class="mbrand">${logoSVG("mb",30)}<span>Study Hub</span></b><div class="mquick"><button class="mq msearch" data-search="1" aria-label="Search">${icon("search")}</button><button class="mflame" data-go="corner" aria-label="Study streak"></button><button class="mav" data-go="me" aria-label="Profile, settings and all pages">${avHTML()}</button></div></div>`;
+  return `<div class="mbar"><button class="backbtn" data-back="1" aria-label="Go back" hidden>‹</button><b class="mbrand">${logoSVG("mb",30)}<span>Study Hub</span></b><div class="mquick"><button class="mq msearch" data-search="1" aria-label="Search">${icon("search")}</button><button class="mq mbell" data-go="social" aria-label="Friends" hidden>${icon("bell")}<span class="mbdg" hidden></span></button><button class="mflame" data-go="corner" aria-label="Study streak"></button><button class="mav" data-go="me" aria-label="Profile, settings and all pages">${avHTML()}</button></div></div>`;
 }
 document.getElementById("side").innerHTML=navHTML();
 document.getElementById("topnav").innerHTML=mobileHTML();
@@ -375,11 +381,11 @@ function go(id){if(typeof INITQ!=="undefined"&&INITQ&&INITQ.length&&!(INITBOOT&&
   try{const show=!["home","xhome","streams","gate","learn","practice","revise","ai"].includes(id);document.querySelectorAll(".backbtn").forEach(b=>{b.hidden=!show})}catch(e){}
   document.querySelectorAll("[data-go]").forEach(b=>b.classList.toggle("on",b.dataset.go===id));
   if(id==="learn") renderLearn(); if(id==="practice") renderPracticeHub(); if(id==="revise") renderRevise(); if(id==="me") renderMe();
-  if(id==="stats") renderStats(); if(id==="mistakes") renderMistakes(); if(id==="gate") renderGate(); if(id==="streams") streamHello(); if(id==="home") renderHome(); if(id==="account") renderAccount(); if(id==="due") renderDue(); if(id==="hy") renderHY(); if(id==="pract") renderPract(); if(id==="builder") renderBuilder(); if(id==="papers") renderPapers(); if(id==="formulas") renderFormulas(); if(id==="corner") renderCorner(); if(id==="planner") renderPlanner(); if(id==="streams") renderStreams(); if(id==="classes") renderClasses(); if(id[0]==="x"&&id.length>2) renderX(id); if(id==="modes") renderModes(); if(id==="flash") renderFlash(); if(id==="saved") renderSaved(); if(id==="ai") renderAI(); if(id==="results") renderResults(); if(id==="weak") renderWeak(); if(id==="weak"||id==="stats") renderInsights(id); if(id==="mistakes") renderInsights("rev"); if(id==="gk") renderGK(); if(id==="links") renderLinks(); if(id==="repq") renderRepq(); if(id==="fun") renderFun(); if(id==="jlab") renderJlab(); if(id==="level") renderLevel(); if(id==="relax") renderRelax(); if(id==="skills") renderSkills(); if(id==="myplan") renderMyPlan(); if(id==="report") renderReport(); if(id==="diagrams") renderDiagrams(); if(id==="mock") renderMock(); if(id==="notes") renderNotes(); if(id==="ncert") renderNcert(); if(id==="examinfo") renderExamInfo(); if(id==="about") renderAbout(); if(id==="pretest") renderPretest(); if(id==="chapter") renderChapter(); if(SUBJ[id])try{cprogShow(id)}catch(e){}
+  if(id==="stats") renderStats(); if(id==="mistakes") renderMistakes(); if(id==="gate") renderGate(); if(id==="streams") streamHello(); if(id==="home") renderHome(); if(id==="account") renderAccount(); if(id==="due") renderDue(); if(id==="hy") renderHY(); if(id==="pract") renderPract(); if(id==="builder") renderBuilder(); if(id==="papers") renderPapers(); if(id==="formulas") renderFormulas(); if(id==="corner") renderCorner(); if(id==="planner") renderPlanner(); if(id==="streams") renderStreams(); if(id==="classes") renderClasses(); if(id[0]==="x"&&id.length>2) renderX(id); if(id==="modes") renderModes(); if(id==="flash") renderFlash(); if(id==="saved") renderSaved(); if(id==="ai") renderAI(); if(id==="results") renderResults(); if(id==="weak") renderWeak(); if(id==="weak"||id==="stats") renderInsights(id); if(id==="mistakes") renderInsights("rev"); if(id==="gk") renderGK(); if(id==="links") renderLinks(); if(id==="repq") renderRepq(); if(id==="fun") renderFun(); if(id==="jlab") renderJlab(); if(id==="level") renderLevel(); if(id==="relax") renderRelax(); if(id==="skills") renderSkills(); if(id==="myplan") renderMyPlan(); if(id==="report") renderReport(); if(id==="diagrams") renderDiagrams(); if(id==="mock") renderMock(); if(id==="notes") renderNotes(); if(id==="ncert") renderNcert(); if(id==="examinfo") renderExamInfo(); if(id==="about") renderAbout(); if(id==="pretest") renderPretest(); if(id==="chapter") renderChapter(); if(id==="tguide"||id==="tplan"||id==="tsyl"||id==="tssb") renderTrack(id); if(SUBJ[id])try{cprogShow(id)}catch(e){} if(id==="sess") renderSess(); if(id==="stime") renderStime(); if(id==="social"){renderSocial();socOpen()}
   if((id==="home"||id==="xhome")&&window.__WELCOME){const w=window.__WELCOME;window.__WELCOME=null;try{sessionStorage.removeItem("bph_welcome")}catch(e){}setTimeout(()=>{try{showWelcome(w)}catch(e){}},400)}
   if(NAVREADY)try{updateNavMeta()}catch(e){}
   try{secMark(id)}catch(e){}try{countUp(document.getElementById(id))}catch(e){}
-  try{pageVisit(id)}catch(e){}
+  try{pageVisit(id)}catch(e){}try{ssHud()}catch(e){}try{ttsGuard()}catch(e){}
   try{if(location.hash!=="#"+id) history[NAVREADY?"pushState":"replaceState"](null,"","#"+id);}catch(e){}
   try{window.scrollTo(0,0);}catch(e){}
 }
@@ -392,7 +398,7 @@ function daysTo(s){if(!dates[s])return null;const t=new Date();t.setHours(0,0,0,
 function pills(id,key){const list=(key==="fs"&&MODE!=="board")?modeSubjects():KEYS;if(key==="fs"&&!list.includes(cur.fs))cur.fs=list[0];document.getElementById(id).innerHTML=list.map(s=>`<button class="pill ${cur[key]===s?"on":""}" style="--c:${C(s)}" data-pill="${key}" data-s="${s}">${SUBJ[s].name}</button>`).join("")}
 
 /* ---------- DASHBOARD ---------- */
-function renderHome(){{const hl=document.getElementById("helloLine");if(hl)hl.innerHTML="";}try{renderMasti()}catch(e){}try{renderFound()}catch(e){}{const eb=document.getElementById("heroEb");if(eb)eb.textContent="CBSE "+CLSNAME()+" · "+{"9":"Masti mode","10":"Board 2027 · Phase 1 from 16 Feb","11":"School exams","12":"Boards 2027"}[CLS];}try{renderInstall()}catch(e){}try{renderBkNudge()}catch(e){}try{renderAIHome()}catch(e){}try{renderHomeX()}catch(e){}
+function renderHome(){{const hl=document.getElementById("helloLine");if(hl)hl.innerHTML="";}try{renderMasti()}catch(e){}try{renderFound()}catch(e){}{const eb=document.getElementById("heroEb");if(eb)eb.textContent="CBSE "+CLSNAME()+" · "+{"9":"Masti mode","10":"Board 2027 · Phase 1 from 16 Feb","11":"School exams","12":"Boards 2027"}[CLS];}try{renderInstall()}catch(e){}try{renderBkNudge()}catch(e){}try{renderAIHome()}catch(e){}try{renderHomeX()}catch(e){}try{renderEng()}catch(e){}
   const up=KEYS.filter(s=>daysTo(s)!==null&&daysTo(s)>=0).sort((a,b)=>daysTo(a)-daysTo(b));
   const n=up.length?daysTo(up[0]):null;
   {const hn=document.getElementById("heroN");hn.textContent=n===null?"—":n;if(n!==null){hn.dataset.count=n;countUp(hn.parentNode)}}document.getElementById("heroN").hidden=n===null;
@@ -427,10 +433,10 @@ function renderExamInfo(){const box=document.getElementById("examinfo");if(!box)
   box.innerHTML=h}
 function renderAbout(){const box=document.getElementById("about");if(!box)return;
   const groups=NAV.filter(([g])=>g!=="Account"&&g!=="Start here").map(([g,items])=>[g,items.filter(([id])=>id!=="about")]);
-  box.innerHTML=`<div class="stack"><div class="pagehead"><div class="eyebrow">Help</div><h1>About this app</h1><p>Class 9–12 Study Hub keeps school, board and entrance-exam preparation for Classes 9, 10, 11 and 12 in one place: notes, practice, tests, revision and progress. You are in <b>${CLSNAME()}</b>.</p></div>
-  <div class="card"><h2>Use it every day in 3 steps</h2><ol class="steps"><li><b>Open Home.</b> See the days left and a short list for today.</li><li><b>Finish the Today list.</b> Revise what is due, study one chapter, practise questions.</li><li><b>Take a timed test every week.</b> Wrong answers go to your Revision list and come back on a schedule in Due today.</li></ol></div>
+  box.innerHTML=`<div class="stack"><div class="pagehead"><div class="eyebrow">Help</div><h1>About this app</h1><p>Class 9–12 Study Hub keeps school, board and entrance-exam preparation for Classes 9, 10, 11 and 12 in one place: notes, practice, tests, revision and progress. You are in <b>${TRACK?TRACKINFO[TRACK].sec+" (Class 11 + 12)":CLSNAME()}</b>.</p></div>
+  <div class="card"><h2>Use it every day in 3 steps</h2><ol class="steps"><li><b>Open Home.</b> See the days left, your daily study goal and today's missions.</li><li><b>Start a Study session.</b> Learn, practise, take a quick quiz and fix your mistakes in rounds with breaks. Or finish the Today list: revise what is due, study one chapter, practise questions.</li><li><b>Take a timed test every week.</b> Wrong answers go to your Revision list and come back on a schedule in Due today.</li></ol></div>
   <div class="card"><h2>Where to find things</h2><p class="note">The app has 5 sections: <b>Home</b>, <b>Padhai</b>, <b>Tests</b>, <b>Revise</b> and <b>AI</b>. On a phone they are the buttons at the bottom of the screen; on a computer they are on the left. Tap <b>🔍</b> at the top to search everything, and your <b>profile</b> picture for settings and the list of every page.</p>${groups.map(([g,items])=>`<h3 class="ab-g">${g}</h3><div class="ab-list">${items.map(([id,l])=>`<button class="ab-i" data-go="${id}">${icon(id)}<span><b>${l}</b><small>${NAVDESC[id]||(SUBJ[id]?"Chapters, notes and tests":"")}</small></span></button>`).join("")}</div>`).join("")}</div>
-  <div class="card"><h2>Your data</h2><ul><li>Your progress is saved in this browser on this device. Nothing is uploaded. Only the questions you choose to send to AI Saathi go to the AI service, to get an answer; they are not saved.</li><li>With an account, each person on a shared device keeps separate progress. <button class="linkbtn" data-go="account">My account</button></li><li>To move progress to another phone or laptop, use the backup code in <button class="linkbtn" data-go="stats">My stats</button>.</li><li>Page descriptions show the first time you open a page. After that, tap <b>ⓘ About this page</b> to see them again.</li>${/^https?:$/.test(location.protocol)?`<li>Read the full <a href="privacy.html">privacy policy</a>.</li>`:""}</ul></div>
+  <div class="card"><h2>Your data</h2><ul><li>Your progress is saved in this browser on this device. Nothing is uploaded, except two things you choose yourself: questions you send to AI Saathi go to the AI service to get an answer (they are not saved), and if you make an online profile in <button class="linkbtn" data-go="social">Friends</button>, your profile, study minutes, streak, level, friends and chats are kept on the Friends server.</li><li>With an account, each person on a shared device keeps separate progress. <button class="linkbtn" data-go="account">My account</button></li><li>To move progress to another phone or laptop, use the backup code in <button class="linkbtn" data-go="stats">My stats</button>.</li><li>Page descriptions show the first time you open a page. After that, tap <b>ⓘ About this page</b> to see them again.</li>${/^https?:$/.test(location.protocol)?`<li>Read the full <a href="privacy.html">privacy policy</a>.</li>`:""}</ul></div>
   <div class="card ab-made"><div class="ab-logo">${logoSVG("ab",72)}</div><div><h2>Who made this</h2><p>Class 9–12 Study Hub was made by <b>Yash</b> and <b>Bhavishya</b>. The <b>Y</b> and <b>B</b> on the open book in the logo stand for their names.</p></div></div>
   <div class="card"><h2>Change class, stream or exam</h2><div class="row"><button class="btn ghost small" data-go="classes">Change class</button>${CLS==="9"?"":`<button class="btn ghost small" data-go="streams">${CLS==="10"?"Hindi course":"Change stream"}</button>`}${CLS==="9"||CLS==="10"?"":`<button class="btn ghost small" data-go="modes">Board or entrance exam</button>`}</div></div></div>`}
 function preTest(o){PRE=o;go("pretest")}
@@ -532,7 +538,7 @@ function chTab(tab,o){const {s,g,name,tl,c,it,nc,rep,pq,F,bank,bq,facts}=o;const
   if(tab==="topics"){const dn=tl.filter((_,i)=>topicD[`${s}|${g}|${i}`]).length;
     return `<div class="card"><h2>Topics <small class="note">${dn} of ${tl.length} done</small></h2><p class="note">Tick a topic when you can explain it without looking. Open <b>Details</b> to see its key points and formulas.</p><div class="bar" style="margin-bottom:6px"><i style="width:${tl.length?Math.round(dn*100/tl.length):0}%"></i></div>${tl.map((t,i)=>{const k=`${s}|${g}|${i}`;return `<div class="topic"><label class="iq ${topicD[k]?"done":""}" for="chtp-${i}"><input type="checkbox" id="chtp-${i}" data-tk="${k}" ${topicD[k]?"checked":""}><span>${t}</span></label><details class="tdet"><summary>Details</summary>${topicDetail(s,g,t,c,F,bank,i)}</details></div>`}).join("")}</div>`}
   if(tab==="notes"){if(!c)return `<div class="empty">No notes for this chapter yet.</div>`;const secs=parseNotes(c.e.notes,NCST.book);
-    return `<div class="card">${bookToggle("data-nbook")}${bookNote()}</div><article class="ncard" id="cn-${c.key}" style="--c:${C(s)}"><header><h2>${name}: short notes</h2></header><div class="ncols">${secs.map(x=>`<section class="nsec ${x.old?"isold":""}"><h3>${x.h}${x.old?` <span class="tag oldtag">Old book</span>`:""}</h3><ul>${x.pts.map(p=>`<li>${p}</li>`).join("")}</ul></section>`).join("")}</div><div class="row" style="margin-top:10px"><button class="btn ghost small" data-mm="1" aria-expanded="false">Mind map</button></div><div class="mmwrap"></div>${hingHTML(c,"c")}</article>`}
+    return `<div class="card">${bookToggle("data-nbook",s)}${bookNote(s)}</div><article class="ncard" id="cn-${c.key}" style="--c:${C(s)}"><header><h2>${name}: short notes</h2></header><div class="ncols">${secs.map(x=>`<section class="nsec ${x.old?"isold":""}"><h3>${x.h}${x.old?` <span class="tag oldtag">Old book</span>`:""}</h3><ul>${x.pts.map(p=>`<li>${p}</li>`).join("")}</ul></section>`).join("")}</div><div class="row" style="margin-top:10px">${ttsOK()?`<button type="button" class="btn ghost small" data-tts="1">🔊 Notes suno</button>`:""}<button class="btn ghost small" data-mm="1" aria-expanded="false">Mind map</button></div><div class="mmwrap"></div>${hingHTML(c,"c")}</article>`}
   if(tab==="ncert"){const dn=nc.filter(x=>ncDone[x.k]).length;
     return `<div class="card"><div class="row" style="justify-content:space-between"><b>${dn} of ${nc.length} understood</b><span class="note" style="margin:0">${it.ex.length?`${it.ex.length} ${CLS==="9"?"important questions":"textbook exercise questions"}`:""}${it.ex.length&&it.iq.length?" + ":""}${it.iq.length?`${it.iq.length} ${CLS==="9"?"more practice questions":"important NCERT questions"}`:""}</span></div><div class="bar" style="margin-top:8px"><i style="width:${nc.length?Math.round(dn*100/nc.length):0}%"></i></div></div>
     <div class="card nclist">${it.ex.length?`<div class="ih">${ncExName()} (${it.ex.length})</div>${it.ex.map((x,n)=>ncQ(x,n+1)).join("")}`:""}${it.iq.length?`<div class="ih">${it.ex.length?"More important questions":"Important NCERT questions"} (${it.iq.length})</div>${it.iq.map((x,n)=>ncQ(x,n+1)).join("")}`:""}</div>`}
@@ -574,7 +580,7 @@ function renderChapter(keep){const box=document.getElementById("chapter");if(!bo
   <div class="chtabs csteps" role="tablist" aria-label="Chapter course steps">${tabs.map(([t,l,n])=>{const i=P.st.indexOf(t),dn=i>=0&&P.dn[i];return `<button role="tab" class="pill chtab ${t===tab?"on":""} ${dn?"cdone":""}" data-chtab="${t}" aria-selected="${t===tab}">${i>=0?`<span class="csn" aria-hidden="true">${dn?"✓":i+1}</span>`:""}${l}${n>0?` <small>${n}</small>`:""}${dn?`<span class="vh"> (done)</span>`:""}</button>`}).join("")}</div>
   <div class="chbody">${tab==="video"?chVideoHTML(s,g,name):tab==="test"?chTestHTML(s,g,name,m):(tab==="overview"?chPathHTML(s,g,P):"")+chTab(tab,{s,g,name,tl,c,it,nc,rep,pq,F,bank,bq,facts})}${chStepFoot(s,g,tab,P)}</div>
   <div class="row chnav">${g>0?`<button class="btn ghost small" data-chgo="${s}|${g-1}|${tab}">‹ ${CHAP[s][g-1]}</button>`:"<span></span>"}<button class="btn ghost small" data-go="${s}">All ${S.name} chapters</button>${g<nch-1?`<button class="btn ghost small" data-chgo="${s}|${g+1}|${tab}">${CHAP[s][g+1]} ›</button>`:"<span></span>"}</div></div>`;
-  const y=scrollY;box.innerHTML=h;if(keep)scrollTo(0,y);try{const on=box.querySelector(".csteps .chtab.on"),bar=box.querySelector(".csteps");if(on&&bar)bar.scrollLeft=Math.max(0,on.offsetLeft-bar.offsetLeft-12)}catch(e){}}
+  const y=scrollY;box.innerHTML=h;if(keep)scrollTo(0,y);try{const on=box.querySelector(".csteps .chtab.on"),bar=box.querySelector(".csteps");if(on&&bar)bar.scrollLeft=Math.max(0,on.offsetLeft-bar.offsetLeft-12)}catch(e){}try{engSync(s,g,P)}catch(e){}}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
   if(d.chgo){const [s,g,t]=d.chgo.split("|");CHS={s,g:+g,tab:t||"overview",more:0};saveCHS();if(document.getElementById("chapter").classList.contains("on")){renderChapter();try{scrollTo(0,0)}catch(_){}}else go("chapter")}
   if(d.chtab){CHS.tab=d.chtab;CHS.more=0;CHS.tp=null;saveCHS();renderChapter();try{scrollTo(0,0)}catch(_){}}
@@ -585,7 +591,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
 /* after any other handler has updated its data, draw the chapter page again */
 ["click","change"].forEach(t=>document.addEventListener(t,e=>{const sec=document.getElementById("chapter");if(!sec||!sec.classList.contains("on")||!sec.contains(e.target))return;
   const el=t==="change"?e.target:e.target.closest("button");if(!el||(t==="change"&&!el.dataset.k&&!el.dataset.tk))return;
-  if(t==="click"){const d=el.dataset;if(d.chgo||d.chtab||d.chtp!=null||d.chmore||d.chtest||d.go||d.mm||d.hing||d.fsgo||d.nsgo||d.ncgo||d.pinfo)return}
+  if(t==="click"){const d=el.dataset;if(d.chgo||d.chtab||d.chtp!=null||d.chmore||d.chtest||d.go||d.mm||d.hing||d.fsgo||d.nsgo||d.ncgo||d.pinfo||d.tts||d.vidpaste||d.vidchg||d.vidcancel||d.viddel||el.closest("[data-vidform]"))return}
   setTimeout(()=>{if(sec.classList.contains("on"))try{renderChapter(true)}catch(err){console.error(err)}},0)}));
 /* ---------- SUBJECT PAGES ---------- */
 let SOPEN={},FXOPEN={},topicD=store.get("bph_topics",{});
@@ -702,7 +708,7 @@ KEYS.forEach(s=>BANKRAW[s].forEach((r,i)=>{if(OLDQ.has(s+"-"+i))return;const t=r
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const dateKey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const fmtMin=m=>m>=60?`${Math.floor(m/60)} h${m%60?" "+m%60+" min":""}`:`${m} min`;
-function logAttempt(s,chn,ok){const k=s+"|"+chn,v=att[k]||[0,0];v[1]++;if(ok)v[0]++;att[k]=v;store.set("bph_att",att);try{noteAttempt(s,chn,ok)}catch(e){}markActive();try{xpQ(ok)}catch(e){}}
+function logAttempt(s,chn,ok){const k=s+"|"+chn,v=att[k]||[0,0];v[1]++;if(ok)v[0]++;att[k]=v;store.set("bph_att",att);try{noteAttempt(s,chn,ok)}catch(e){}markActive();try{xpQ(ok)}catch(e){}try{engAfterAttempt(s,chn)}catch(e){}}
 function addMistake(id,item){mist[id]=Date.now();store.set("bph_mist",mist);if(item&&item.gen){GQ[id]=item;saveGQ()}}
 /* generated questions kept for the mistakes list: capped so storage cannot fill up; starred ones are kept first */
 const GQMAX=400;
@@ -854,10 +860,10 @@ const fmtL=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return 
 function alertBox(t){let el=document.getElementById("toast");if(!el){el=document.createElement("div");el.id="toast";el.className="toast";el.setAttribute("role","status");document.body.appendChild(el)}el.textContent=t;el.hidden=false;clearTimeout(alertBox.t);alertBox.t=setTimeout(()=>{el.hidden=true},5000)}
 function updateExMini(){document.querySelectorAll(".exmini").forEach(b=>{b.hidden=!(EX&&!EX.submitted);if(EX)b.textContent=`Test ${fmtL(EX.left)} · ${SUBJ[EX.s].name}`})}
 function exScore(){let got=0,pend=0;const by=[];EX.sections.forEach((sec,si)=>{let g=0;sec.items.forEach((it,qi)=>{const k=si+"-"+qi;if(it.o){if(EX.ans[k]===it.a)g+=sec.each}else{if(EX.self[k]===undefined)pend++;else g+=EX.self[k]}});by.push([sec,g]);got+=g});return {got,pend,by}}
-function saveHist(){const sc=exScore(),rec={k:EX.spec.key,title:EX.title,s:EX.s,at:EX.started,got:sc.got,max:EX.total,pend:sc.pend};const i=hist.findIndex(h=>h.at===EX.started&&h.k===rec.k);if(i>=0)hist[i]=rec;else hist.push(rec);hist=hist.slice(-200);store.set("bph_hist",hist);try{saveBreak(exBreak())}catch(_){}}
+function saveHist(){const sc=exScore(),rec={k:EX.spec.key,title:EX.title,s:EX.s,at:EX.started,got:sc.got,max:EX.total,pend:sc.pend};const i=hist.findIndex(h=>h.at===EX.started&&h.k===rec.k);if(i>=0)hist[i]=rec;else hist.push(rec);hist=hist.slice(-200);store.set("bph_hist",hist);try{const m=/^chap:(.+):(\d+):/.exec(rec.k);if(m)engSync(m[1],+m[2])}catch(_){}try{saveBreak(exBreak())}catch(_){}}
 function submitExam(){if(!EX||EX.submitted)return;clearInterval(EX.iv);EX.submitted=true;
   EX.sections.forEach((sec,si)=>sec.items.forEach((it,qi)=>{if(!it.o)return;const k=si+"-"+qi,ok=EX.ans[k]===it.a;logAttempt(it.s,it.chn,ok);if(!ok)addMistake(it.id,it)}));
-  saveHist();updateRevBadge();updateExMini();renderExam();window.scrollTo(0,0);saveRunsSoon()}
+  saveHist();try{const sc=exScore();engTest(EX.total?sc.got/EX.total:0)}catch(_){}updateRevBadge();updateExMini();renderExam();window.scrollTo(0,0);saveRunsSoon()}
 function renderExam(){
   const box=document.getElementById("examBox");if(!EX){box.innerHTML=`<div class="card"><p>No test running. Start one from Test series or Full papers.</p><button class="btn" data-go="builder">Open Test series</button></div>`;return}
   const s=EX.s,mcqN=EX.sections.reduce((a,x)=>a+x.items.filter(i=>i.o).length,0),answered=Object.keys(EX.ans).length;
@@ -1003,8 +1009,8 @@ function renderStats(){
 
 /* ---------- activity, streaks, badges ---------- */
 let days=store.get("bph_days",{});
-function markActive(){const k=dateKey(new Date());if(!days[k]){days[k]=1;store.set("bph_days",days);updateStreak()}}
-function streak(){let n=0;const d=new Date();if(!days[dateKey(d)])d.setDate(d.getDate()-1);while(days[dateKey(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function markActive(){const k=dateKey(new Date());if(!days[k]){try{frzCheck()}catch(e){}days[k]=1;store.set("bph_days",days);try{frzEarn()}catch(e){}updateStreak()}}
+function streak(){let n=0,k;const d=new Date(),F=(typeof FRZ==="object"&&FRZ&&FRZ.used)||{};if(!days[dateKey(d)])d.setDate(d.getDate()-1);while(days[k=dateKey(d)]||F[k]){if(days[k])n++;d.setDate(d.getDate()-1)}return n}
 function updateStreak(){const n=streak(),t=n?`${n}-day study streak`:"Start your streak today";document.querySelectorAll(".streakpill").forEach(e=>e.innerHTML=flameHTML(n)+`<span>${t}</span>`);document.querySelectorAll(".mflame").forEach(e=>{e.innerHTML=flameHTML(n)+`<b>${n}</b>`;e.setAttribute("aria-label",t)})}
 function badgeList(){
   let tot=0,ok=0;Object.values(att).forEach(v=>{ok+=v[0];tot+=v[1]});
@@ -1070,7 +1076,7 @@ function renderCorner(){
   <div class="boost"><div class="eyebrow" style="color:#c9cfe6">Today's boost</div><p class="bq">${todayMotiv()}</p><button class="btn small" style="--c:var(--hl);color:var(--hl-ink)" data-motiv="1">Another one</button></div>
   <div class="two">
    <div class="card"><h2>How are you feeling?</h2><p class="note">Pick one and get a study idea that fits.</p><div class="row">${Object.entries(MOODS).map(([k,m])=>`<button class="btn ${mood===k?"":"ghost"} small" data-mood="${k}">${m[0]}</button>`).join("")}</div>${mood?`<div class="ans" style="margin-top:12px">${MOODS[mood][1]}<div class="row" style="margin-top:10px">${MOODS[mood][2].map(([g,l])=>g==="breath"?`<button class="btn small" data-breath="1">${l}</button>`:`<button class="btn small" data-go="${g==="plan"&&CLS!=="12"?"myplan":g}">${l}</button>`).join("")}</div></div>`:""}</div>
-   <div class="card"><h2>${st?st+"-day streak":"Your streak"}</h2><p class="note">Study anything on a day (tick a chapter, answer a question, use the focus timer) to keep your streak going.</p><div class="days7">${[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return `<div class="dcell ${days[dateKey(d)]?"on":""}"><span>${d.toLocaleDateString("en-IN",{weekday:"short"})}</span></div>`}).join("")}</div></div>
+   <div class="card"><h2>${st?st+"-day streak":"Your streak"}</h2><p class="note">Study anything on a day (tick a chapter, answer a question, use the focus timer) to keep your streak going.</p><div class="days7">${[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const k=dateKey(d),fz=!days[k]&&!!(FRZ&&FRZ.used&&FRZ.used[k]);return `<div class="dcell ${days[k]?"on":fz?"frz":""}"${fz?' title="Streak freeze used"':""}>${fz?'<i aria-hidden="true">❄️</i>':""}<span>${d.toLocaleDateString("en-IN",{weekday:"short"})}</span>${fz?'<i class="vh"> (streak freeze used)</i>':""}</div>`}).join("")}</div><p class="note frzline">${frzLine()}</p></div>
   </div>
   <div class="card"><h2>Badges <small class="note">${earned} of ${b.length} earned</small></h2><div class="badges">${b.map(([i,n,d,ok])=>`<div class="badge2 ${ok?"got":""}" title="${d}"><span class="bi" aria-hidden="true">${ok?i:"🔒"}</span><b>${n}</b><small>${d}</small></div>`).join("")}</div></div>
   <div class="card" id="breathCard"><h2>2-minute brain break</h2><p class="note">Breathe in as the circle grows, out as it shrinks. Then stand up, roll your shoulders, drink some water.</p><div class="breathwrap"><div class="breath ${BR.on?"go":""}"></div><div class="btext" id="btext">${BR.on?"Breathe in…":"Ready when you are"}</div></div><div class="row" style="justify-content:center"><button class="btn small" data-breath="1">${BR.on?"Stop":"Start"}</button></div></div>
@@ -1265,8 +1271,9 @@ function saveNC(){store.set("bph_ncst",{book:NCST.book,s:NCST.s,ns:NCST.ns})}
 function ncEsc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function parseNotes(txt,book){const out=[];let cur=null;txt.split("\n").forEach(l=>{l=l.trim();if(!l)return;if(l.startsWith("## ")){cur={h:l.slice(3),pts:[],old:/^old book only/i.test(l.slice(3))};out.push(cur)}else if(l.startsWith("- ")&&cur)cur.pts.push(l.slice(2))});return book==="new"?out.filter(x=>!x.old):out}
 function ncChapters(s,book){const list=CHAP[s].map((n,i)=>({key:`${s}~${i}`,name:n,e:NCX[s].byCh[i],old:false}));if(book==="old")NCX[s].old.forEach((e,j)=>list.push({key:`${s}~o${j}`,name:e.oldName,e,old:true}));return list.filter(c=>c.e)}
-function bookToggle(attr){if(CLS!=="12")return "";return `<div class="seg" role="group" aria-label="Which NCERT book">${[["new","New book (2023 onwards)"],["old","Old book (before 2023)"]].map(([v,l])=>`<button class="${NCST.book===v?"on":""}" ${attr}="${v}" aria-pressed="${NCST.book===v}">${l}</button>`).join("")}</div>`}
-function bookNote(){if(CLS!=="12")return `<p class="note" style="margin:0">Notes follow the NCERT books for ${CLSNAME()} prescribed for 2026-27${CLS==="9"?" (the new books: Ganita Manjari, Exploration, Understanding Society, Kaveri, Ganga)":""}.</p>`;return NCST.book==="new"?`<p class="note" style="margin:8px 0 0">Showing the <b>rationalised NCERT books</b> that the 2026–27 board exam follows. Topics removed from the books are hidden.</p>`:`<p class="note" style="margin:8px 0 0">Showing <b>everything from the old books</b>, including chapters and topics that were removed in 2023. Items marked <span class="tag oldtag">Old book</span> are <b>not</b> in your board syllabus now; read them only for extra understanding.</p>`}
+function bookKind(s){const X=s&&window.XSUB&&XSUB[s];if(!s)return CLS==="12"?"12":"c";if(/11$/.test(s)||(X&&X.cls==="11"))return CLS==="12"?"11in12":"c";if(s==="sgk"||(X&&X.cls&&!/^\d+$/.test(String(X.cls))))return "exam";return CLS==="12"?"12":"c"}
+function bookToggle(attr,s){if(bookKind(s)!=="12")return "";return `<div class="seg" role="group" aria-label="Which NCERT book">${[["new","New book (2023 onwards)"],["old","Old book (before 2023)"]].map(([v,l])=>`<button class="${NCST.book===v?"on":""}" ${attr}="${v}" aria-pressed="${NCST.book===v}">${l}</button>`).join("")}</div>`}
+function bookNote(s){const bk=bookKind(s);if(bk==="exam")return `<p class="note" style="margin:0">These notes are written for the exam. This subject has no NCERT textbook.</p>`;if(bk==="11in12")return `<p class="note" style="margin:0">Notes follow the NCERT books for Class 11 prescribed for 2026-27.</p>`;if(CLS!=="12")return `<p class="note" style="margin:0">Notes follow the NCERT books for ${CLSNAME()} prescribed for 2026-27${CLS==="9"?" (the new books: Ganita Manjari, Exploration, Understanding Society, Kaveri, Ganga)":""}.</p>`;return NCST.book==="new"?`<p class="note" style="margin:8px 0 0">Showing the <b>rationalised NCERT books</b> that the 2026–27 board exam follows. Topics removed from the books are hidden.</p>`:`<p class="note" style="margin:8px 0 0">Showing <b>everything from the old books</b>, including chapters and topics that were removed in 2023. Items marked <span class="tag oldtag">Old book</span> are <b>not</b> in your board syllabus now; read them only for extra understanding.</p>`}
 
 /* search across every subject: one lower-cased line per note point, built once per subject and book */
 const NTIDX={};
@@ -1280,11 +1287,11 @@ function srchMsg(where,q,other){const w=`“${ncEsc(q)}”`;return other?`<div c
 function renderNotes(){
   const box=document.getElementById("notesBox");if(!box)return;const s=NCST.ns,q=NCST.nq.trim().toLowerCase();
   document.getElementById("notesPills").innerHTML=KEYS.map(k=>`<button class="pill ${k===s?"on":""}" style="--c:${C(k)}" data-nsubj="${k}">${SUBJ[k].name}</button>`).join("");
-  document.getElementById("notesBook").innerHTML=bookToggle("data-nbook")+bookNote();
+  document.getElementById("notesBook").innerHTML=bookToggle("data-nbook",s)+bookNote(s);
   srchHint("ntQ",KEYS,ntHits,"Search notes");
   const chs=ncChapters(s,NCST.book);
   let shown=0;const cards=chs.map(c=>{let secs=parseNotes(c.e.notes,NCST.book);if(q)secs=secs.map(x=>({h:x.h,old:x.old,pts:x.pts.filter(p=>(p+" "+x.h+" "+c.name).toLowerCase().includes(q))})).filter(x=>x.pts.length);if(!secs.length)return "";shown++;
-    return `<article class="ncard" id="nt-${c.key}" style="--c:${C(s)}"><header><h2>${c.name}</h2>${c.old?`<span class="tag oldtag">Old book only</span>`:""}</header><div class="ncols">${secs.map(x=>`<section class="nsec ${x.old?"isold":""}"><h3>${x.h}${x.old?` <span class="tag oldtag">Old book</span>`:""}</h3><ul>${x.pts.map(p=>`<li>${p}</li>`).join("")}</ul></section>`).join("")}</div><div class="row" style="margin-top:10px"><button class="btn ghost small" data-mm="1" aria-expanded="false">Mind map</button>${c.old?"":`<button class="btn ghost small" data-chgo="${c.key.replace("~","|")}|overview">Open chapter page</button>`}</div><div class="mmwrap"></div>${hingHTML(c)}${c.e.qs.length?`<div class="row" style="margin-top:10px"><button class="btn ghost small" data-ncgo="${c.key}">NCERT questions on this chapter</button></div>`:""}</article>`}).join("");
+    return `<article class="ncard" id="nt-${c.key}" style="--c:${C(s)}"><header><h2>${c.name}</h2>${c.old?`<span class="tag oldtag">Old book only</span>`:""}</header><div class="ncols">${secs.map(x=>`<section class="nsec ${x.old?"isold":""}"><h3>${x.h}${x.old?` <span class="tag oldtag">Old book</span>`:""}</h3><ul>${x.pts.map(p=>`<li>${p}</li>`).join("")}</ul></section>`).join("")}</div><div class="row" style="margin-top:10px">${ttsOK()?`<button type="button" class="btn ghost small" data-tts="1">🔊 Notes suno</button>`:""}<button class="btn ghost small" data-mm="1" aria-expanded="false">Mind map</button>${c.old?"":`<button class="btn ghost small" data-chgo="${c.key.replace("~","|")}|overview">Open chapter page</button>`}</div><div class="mmwrap"></div>${hingHTML(c)}${c.e.qs.length?`<div class="row" style="margin-top:10px"><button class="btn ghost small" data-ncgo="${c.key}">NCERT questions on this chapter</button></div>`:""}</article>`}).join("");
   document.getElementById("notesJump").innerHTML=`<label for="ntJump" class="note" style="margin:0">Jump to chapter <select id="ntJump" data-ntjump="1"><option value="">Choose…</option>${chs.map(c=>`<option value="${c.key}">${c.name}${c.old?" (old book)":""}</option>`).join("")}</select></label>`;
   const other=q?srchElse(KEYS,s,k=>ntHits(k,q),k=>`data-nsubjq="${k}"`):"";
   box.innerHTML=shown?(other?`<div class="srchalso" role="status">Also found in other subjects: ${other}</div>`:"")+cards:q?srchMsg(SUBJ[s].name+" notes",NCST.nq.trim(),other):`<div class="empty">No notes for ${SUBJ[s].name} yet.</div>`;
@@ -1299,7 +1306,7 @@ function ncQ(x,n){const a=!!NCST.ans[x.k];return `<div class="ncq ${ncDone[x.k]?
 function renderNcert(){
   const box=document.getElementById("ncertBox");if(!box)return;const s=NCST.s;
   document.getElementById("ncertPills").innerHTML=KEYS.map(k=>`<button class="pill ${k===s?"on":""}" style="--c:${C(k)}" data-ncsubj="${k}">${SUBJ[k].name}</button>`).join("");
-  document.getElementById("ncertBook").innerHTML=bookToggle("data-ncbook")+bookNote();
+  document.getElementById("ncertBook").innerHTML=bookToggle("data-ncbook",s)+bookNote(s);
   if(s==="mus"){box.innerHTML=`<div class="empty">NCERT has no Class 12 textbook for Hindustani Music, so there are no NCERT questions here. Use <button class="linkbtn" data-nsgo="mus">Short notes</button>, the Question bank and the PYQs for Music.</div>`;return}
   const chs=ncChapters(s,NCST.book).map(c=>Object.assign(c,{it:ncItems(c)})).filter(c=>c.it.ex.length+c.it.iq.length);
   if(!chs.length){box.innerHTML=`<div class="empty">${SUBJ[s].name} has no NCERT textbook, so there are no NCERT questions here. Practise it in the <button class="linkbtn" data-go="bank">Question bank</button> and revise from the <button class="linkbtn" data-nsgo="${s}">Short notes</button>.</div>`;return}
@@ -1335,10 +1342,10 @@ const CLASSINFO={
   "12":{t:"Class 12",tag:"Boards + entrance",d:"Boards 2027 plus JEE, NEET, NDA, CA, CUET and CLAT: notes, NCERT, PYQs, mocks and revision.",ic:"🎓",subs:"Medical · Non-Medical · Commerce · Arts · NDA"}};
 function renderClasses(){const box=document.getElementById("classBox");if(!box)return;
   const hl=document.getElementById("classHello");if(hl){const w=window.__WELCOME;hl.innerHTML=w?`<div class="hello">${w.kind==="new"?"Welcome":"Welcome back"}${w.name?`, <b>${escH(w.name)}</b>`:""}! Choose your class to continue.${CLASS?" Your current class is marked <b>Current</b>.":""}</div>`:""}
-  box.innerHTML=`<div class="clsgrid">${CLASSES.map(c=>{const I=CLASSINFO[c],on=CLASS===c;return `<div class="clscard c${c} ${on?"on":""}"><div class="clstop"><span class="clsic" aria-hidden="true">${I.ic}</span><span class="clsnum">${c}</span></div><h2>${I.t}</h2><div class="clstag">${I.tag}</div><p class="note">${I.d}</p><div class="clssubs">${I.subs}</div><div class="row" style="margin-top:auto"><button class="btn" data-cls="${c}">${on?"Continue in "+I.t:"Choose "+I.t}</button>${on?`<span class="tag">Current</span>`:""}</div></div>`}).join("")}</div><p class="note">Progress is saved separately for every class, so you can switch back any time.</p>`}
-function chooseClass(c){if(!CLASSES.includes(c))return;store.set("bph_class",c);let nx="streams";if(c==="9")nx="home";else if(c==="10")nx=store.get("bph_stream10",null)?"home":"streams";window.__softReload(nx)}
+  box.innerHTML=`<div class="clsgrid">${CLASSES.map(c=>{const I=CLASSINFO[c],on=CLASS===c;return `<div class="clscard c${c} ${on?"on":""}"><div class="clstop"><span class="clsic" aria-hidden="true">${I.ic}</span><span class="clsnum">${c}</span></div><h2>${I.t}</h2><div class="clstag">${I.tag}</div><p class="note">${I.d}</p><div class="clssubs">${I.subs}</div><div class="row" style="margin-top:auto"><button class="btn" data-cls="${c}">${on?"Continue in "+I.t:"Choose "+I.t}</button>${on?`<span class="tag">Current</span>`:""}</div></div>`}).join("")}</div>${trackPickHTML()}<p class="note">Your progress is saved for every subject, so you can switch any time. The JEE and NDA sections use the same Class 11 and Class 12 chapters, so work done in one counts in the other.</p>`}
+function chooseClass(c){if(!CLASSES.includes(c)&&!TRACKS.includes(c))return;store.set("bph_class",c);let nx="streams";if(TRACKS.includes(c))nx="xhome";else if(c==="9")nx="home";else if(c==="10")nx=store.get("bph_stream10",null)?"home":"streams";window.__softReload(nx)}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b.dataset.cls)chooseClass(b.dataset.cls)});
-function renderStreams(){const box=document.getElementById("streamBox");if(!box)return;const allK=CLASSKEYS();
+function renderStreams(){const box=document.getElementById("streamBox");if(!box)return;if(TRACK){box.innerHTML=trackSwitchHTML();return}const allK=CLASSKEYS();
   try{const ph=document.querySelector("#streams .pagehead");if(ph){ph.querySelector(".eyebrow").textContent="CBSE "+CLSNAME();if(CLS==="10"||CLS==="9"){ph.querySelector("h1").textContent="Your "+CLSNAME()+" subjects";ph.querySelector("p").textContent=CLS==="10"?"Pick your Hindi course, then open Class 10. Maths, Science, Social Science and English are always included.":"Class 9 has one set of subjects. Open it to start."}}}catch(e){}
   if(CLS==="10"||CLS==="9"){box.innerHTML=streams910();return}
   box.innerHTML=`<div class="stgrid">${["med","nonmed","nda","com","arts"].map(id=>{const S=STREAMS[id],on=STREAM&&STREAM.id===id;return `<div class="stcard ${on?"on":""}"><div class="sticon" aria-hidden="true">${icon({med:"neet",nonmed:"jee",nda:"nda",com:"com",arts:"arts"}[id])}</div><h2>${S.name}</h2><p class="note" style="margin:0 0 10px">${S.sub}</p><div class="stsubs">${S.keys.filter(k=>SUBJ[k]).map(k=>`<span class="stchip" style="--c:${C(k)}">${SUBJ[k].name}</span>`).join("")}${S.opt.filter(k=>SUBJ[k]).map(k=>`<label class="stopt" for="opt-${id}"><input type="checkbox" id="opt-${id}" data-stopt="${id}" ${on&&STREAM.opt?"checked":""}> + ${SUBJ[k].name} (optional)</label>`).join("")}</div><button class="btn" data-stream="${id}">${on?"Open "+S.name:"Choose "+S.name}</button>${on?`<span class="tag" style="margin-left:8px">Current</span>`:""}</div>`}).join("")}</div>
@@ -1384,13 +1391,13 @@ const EXAMS={
   cover:"About half of NEET comes from Class 11 (Physics: Mechanics, Thermodynamics, Waves; Chemistry: Mole concept, Structure of atom, Bonding, Equilibrium, Hydrocarbons; Biology: Diversity, Plant & Animal physiology, Cell, Structural organisation). Class 11 chapters are now included: mocks mix Class 11 and Class 12 roughly half and half, and Chapter practice lists both.",
   tips:["Biology is 360 of 720 marks: read every NCERT line, diagram and table — NEET lifts sentences directly.","Physics: practise numericals daily; formula sheets and worked examples help.","With −1 per wrong answer, don't guess blindly; eliminate options first.","Practise OMR-style: finish in 3 hours with 10–15 minutes left to check."]},
  nda:{name:"NDA",c11:true,short:"NDA",full:"UPSC NDA & NA (Army, Navy, Air Force)",by:"UPSC",site:"https://upsc.gov.in",pool:"50,000+ (Maths ~36,900 · Science ~14,000 · English and GK)",
-  facts:[["Papers","Mathematics (300) + General Ability Test, GAT (600) = 900; then SSB interview (900)"],["Maths","120 questions · 2.5 marks each · −0.83 per wrong · 2 h 30 min"],["GAT","150 questions · English 200 marks + General Knowledge 400 marks · 4 marks each · −1.33 per wrong · 2 h 30 min"],["Age","16½ to 19½ years on the cut-off date; girls can apply"],["Education","Army: Class 12 any stream. Air Force & Navy: Class 12 with Physics and Maths"],["Exams","Twice a year: NDA (I) and NDA (II)"]],
-  papers:[{id:"maths",name:"Maths paper",mins:150,pos:2.5,neg:0.83,parts:[["math","Mathematics",120]]},{id:"mathsmini",name:"Maths mini",mins:40,pos:2.5,neg:0.83,parts:[["math","Mathematics",30]]},{id:"gat",name:"GAT paper",mins:150,pos:4,neg:1.33,parts:[["eng","English",50],["gk","General Knowledge",100]]},{id:"gatmini",name:"GAT mini",mins:40,pos:4,neg:1.33,parts:[["eng","English",15],["gk","General Knowledge",25]]}],
-  daily:[["math","Mathematics",8],["eng","English",4],["gk","General Knowledge",8]],subs:["math"],
+  facts:[["Papers","Mathematics (300) + General Ability Test, GAT (600) = 900; then SSB interview (900)"],["Maths","120 questions · 2.5 marks each · −0.83 per wrong · 2 h 30 min"],["GAT","150 questions · English 200 marks + General Knowledge 400 marks · 4 marks each · −1.33 per wrong · 2 h 30 min"],["Age","16½ to 19½ years on the cut-off date; girls can apply"],["Education","Army: Class 12 in any stream. Air Force, Navy and Naval Academy: Class 12 with Physics, Chemistry and Maths. You can apply while in Class 12."],["Exams","Twice a year: NDA (I) and NDA (II)"]],
+  papers:[{id:"maths",name:"Maths paper",mins:150,pos:2.5,neg:0.83,parts:[["math","Mathematics",120]]},{id:"mathsmini",name:"Maths mini",mins:40,pos:2.5,neg:0.83,parts:[["math","Mathematics",30]]},{id:"gat",name:"GAT paper",mins:150,pos:4,neg:1.33,parts:[["ndaeng","English",50],["gk","General Knowledge",100]]},{id:"gatmini",name:"GAT mini",mins:40,pos:4,neg:1.33,parts:[["ndaeng","English",15],["gk","General Knowledge",25]]}],
+  daily:[["math","Mathematics",8],["ndaeng","English",4],["gk","General Knowledge",8]],subs:["math"],
   hi:{math:[2,3,4,5,6,9,10,12]},
   past:{label:"NDA",url:"https://upsc.gov.in/examinations/previous-question-papers",sessions:Object.fromEntries([2016,2017,2018,...YRS].map(y=>[y,y===2020?["NDA I & II (held together)"]:["NDA (I)","NDA (II)"]])),note:"UPSC publishes the question papers of every NDA exam under 'Previous Question Papers' on its website."},
   rep:{math:[["Matrices and determinants",2],["Derivatives: rate, maxima–minima",5],["Definite and indefinite integrals",6],["Differential equations: order, degree, solution",8],["Vectors: dot and cross product",9],["Probability and Bayes",12],["Inverse trigonometric functions",1]]},
-  cover:"NDA Maths also covers Class 11 topics (Sets, Trigonometry, Complex numbers, Sequences, P&C, Binomial, Straight lines, Conics, Statistics). Class 11 Maths chapters are included here. GAT General Knowledge practice uses Physics, Chemistry, Biology, History, Geography, Polity and static GK questions. Current events are not included — see the GK & current affairs page for official sources.",
+  cover:"NDA Maths also covers Class 11 topics (Sets, Trigonometry, Complex numbers, Sequences, P&C, Binomial, Straight lines, Conics, Statistics). Class 11 Maths chapters are included here. GAT English practice uses NDA-style questions: spotting errors, sentence improvement, vocabulary, ordering and comprehension. GAT General Knowledge practice uses Physics, Chemistry, Biology, History, Geography, Polity and static GK questions. Current events are not included — see the GK & current affairs page for official sources.",
   tips:["Maths has 120 questions in 150 minutes: about 75 seconds each — practise speed with the Maths mini test.","GAT carries 600 marks: revise NCERT Science and Social Science and follow current events.","Negative marking is one-third of the marks: guess only if you can cut two options.","Start physical fitness and SSB preparation (communication, group tasks) alongside the written exam."]},
  ca:{name:"CA Foundation",short:"CA",full:"Chartered Accountancy — CA Foundation (entry level)",by:"ICAI",site:"https://www.icai.org",pool:"Thousands (Business Maths, Reasoning, Statistics generated · Accounts, Laws, Economics MCQs)",
   facts:[["Papers","4 papers × 100 marks = 400: Paper 1 Accounting, Paper 2 Business Laws, Paper 3 Quantitative Aptitude, Paper 4 Business Economics"],["Type","Papers 1 & 2 subjective (3 hours each, no negative marking) · Papers 3 & 4 objective MCQ (2 hours each, ¼ mark negative per wrong answer)"],["Attempts","Three times a year: January, May/June and September"],["Who","Students who have appeared in or passed Class 12 (register with ICAI)"],["Pass","Check the current passing criteria on icai.org (minimum per paper and aggregate)"]],
@@ -1428,7 +1435,7 @@ function mockGens(k,ch){const ks=k==="gk"?["bio","chem","phy","sgk"]:[k];return 
 function mockPick(k,n,ch,opt){opt=opt||{};if(CLS==="11"&&SUBJ[k+"11"]){k=k+"11";opt=Object.assign({},opt,{c11:false,hi:null})}if(opt.c11&&ch==null&&!opt.only&&SUBJ[k+"11"]){const h=Math.ceil(n/2);return shuffle(mockPick(k,h,null,Object.assign({},opt,{only:1})).concat(mockPick(k+"11",n-h,null,Object.assign({},opt,{only:1,hi:null}))))}let rows=mockRows(k).filter(x=>ch==null||x.ch===ch);if(opt.hard)rows=rows.filter(x=>x.d>=2);
   const gens=mockGens(k,ch),out=[],seen=new Set();const W=opt.hi?(c=>opt.hi.includes(c)?3:1):null;
   rows=shuffle(rows);let ri=0,t=0;
-  while(out.length<n&&t<n*12){t++;const useGen=gens.length&&(ri>=rows.length||Math.random()<(k==="bio"||k==="eng"||k==="gk"?0.35:0.7));
+  while(out.length<n&&t<n*12){t++;const useGen=gens.length&&(ri>=rows.length||Math.random()<(k==="bio"||k==="eng"||k==="ndaeng"||k==="gk"?0.35:0.7));
     let it;if(useGen){let g=GENLIB.pick(gens);if(W){const hg=gens.filter(x=>W(x.ch)>1);if(hg.length&&Math.random()<0.75)g=GENLIB.pick(hg)}it=GENLIB.make(g,opt.hard?3:1+Math.floor(Math.random()*3),"mcq");it.src="Generated";it.chn=ALLCH(it.s)[it.ch]}
     else if(ri<rows.length){it=rows[ri++];if(W&&W(it.ch)===1&&Math.random()<0.5)continue}else break;
     if(seen.has(it.q))continue;seen.add(it.q);out.push(it)}
@@ -1480,7 +1487,7 @@ function submitMock(){if(!MK||MK.done)return;const ne=document.getElementById("m
       if(q.t==="num"||q.t==="multi")addMistake(q.id,{id:q.id,s:q.s,ch:q.ch,chn:q.chn,t:"sa",m:2,d:q.d||2,q:q.t==="multi"?q.q+"<br>"+q.o.map((o,j)=>L(j)+". "+o).join("<br>"):q.q,o:null,a:null,sol:q.t==="multi"?`Correct options: ${q.a.map(L).join(", ")}.<br>${q.sol}`:`${q.sol} <b>Answer: ${q.ans}.</b>`,gen:true});
       else if(BYID[q.id]||q.gen)addMistake(q.id,q)}});
   MK.score=Math.round(tot*100)/100;MK.per=per;MK.c=c;MK.w=w;MK.p=pp2;
-  mkHist.push({ex:MK.ex,pid:MK.pid,title:MK.title,score:MK.score,max:MK.max,c,w,n:MK.qs.length,at:Date.now()});store.set("bph_mocks",mkHist.slice(-80));try{saveBreak(mkBreak())}catch(_){}
+  mkHist.push({ex:MK.ex,pid:MK.pid,title:MK.title,score:MK.score,max:MK.max,c,w,n:MK.qs.length,at:Date.now()});store.set("bph_mocks",mkHist.slice(-80));try{engTest(MK.max?MK.score/MK.max:0)}catch(_){}try{saveBreak(mkBreak())}catch(_){}
   if(MK.daily){(dailyD[MK.ex]=dailyD[MK.ex]||{})[MK.daily]=[MK.score,MK.max];store.set("bph_daily",dailyD)}
   markActive();updateRevBadge();renderMock();try{scrollTo(0,0)}catch(e){}saveRunsSoon()}
 function chapterAnalysis(){if(!MK||!MK.res)return "";const m={};MK.qs.forEach((q,i)=>{const k=(q.chn||"General")+"|"+q.s;const r=MK.res[i]||{st:"u"};const v=m[k]||(m[k]={n:q.chn||"General",s:q.s,c:0,w:0,u:0,p:0});v[r.st]++});const rows=Object.values(m);if(rows.length<2)return "";
@@ -1507,7 +1514,7 @@ function renderX(page){const box=document.getElementById(page);if(!box||MODE==="
   const pts=Object.entries(E.past.sessions),solved=pts.reduce((a,[y,ss])=>a+ss.filter(s=>pastD[`${ex}|${y}|${s}`]).length,0),tot=pts.reduce((a,[,ss])=>a+ss.length,0);
   const dd=(dailyD[ex]||{})[todayKey()],dn=E.daily?E.daily.reduce((a,x)=>a+x[2],0):0;
   let body="";
-  if(page==="xhome"){const last=h[0],dset=exDates[ex];let dl=null;if(dset){const t0=new Date();t0.setHours(0,0,0,0);dl=Math.round((new Date(dset+"T00:00:00")-t0)/864e5)}
+  if(page==="xhome"){const last=h[0],offi=TRACK&&!exDates[ex]?trkNext(ex):null,dset=exDates[ex]||(offi&&(trkDays(offi.d)<0?dateKey(trkD0()):offi.d));let dl=null;if(dset){const t0=new Date();t0.setHours(0,0,0,0);dl=Math.round((new Date(dset+"T00:00:00")-t0)/864e5)}
     let due=0;try{due=dueList().length}catch(e){}
     const wk=Date.now()-7*864e5,mockWk=mkHist.some(x=>x.ex===ex&&x.at>wk&&E.papers.some(p=>p.id===x.pid));
     const todo=[[dd?`Daily practice done: <b>${dd[0]}/${dd[1]}</b>`:`Daily practice: <b>${dn} questions</b> ready`,dd?"Retake":"Start",`data-exdaily="${ex}"`]];
@@ -1515,11 +1522,11 @@ function renderX(page){const box=document.getElementById(page);if(!box||MODE==="
     {const r=todayRota()[0];if(r)todo.push(r)}
     todo.push(mockWk?["Practise one weak chapter","Open",`data-go="xchap"`]:["Take one full mock test this week","Pick",`data-go="xmock"`]);
     const tiles=XPAGES.slice(1).filter(([id])=>id!=="xtopics"||E.rep).filter(([id])=>!(id==="xpredict"&&!E.hi||Object.keys(E.hi).length===0&&id==="xpredict"));
-    const dlTxt=dl===null?`Add your exam date to start the countdown. <button class="linkbtn hs-set" data-go="examinfo">Set date</button>`:dl>=0?`days to <b>${E.name}</b> on ${new Date(dset+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}`:`Your exam date has passed. <button class="linkbtn hs-set" data-go="examinfo">Change date</button>`;
+    const dlTxt=dl===null?`Add your exam date to start the countdown. <button class="linkbtn hs-set" data-go="examinfo">Set date</button>`:dl>=0?`days to <b>${offi?offi.n:E.name}</b> on ${new Date(dset+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}${offi?" (official date)":""}`:`Your exam date has passed. <button class="linkbtn hs-set" data-go="examinfo">Change date</button>`;
     body=homeTopHTML()+xhead(page,`${MODE==="jee"?"JEE Main & Advanced":E.name}`,"")+
     `<div class="hero hero-s"><div class="hs-main"><div class="eyebrow" style="color:#c9cfe6">Countdown</div><div class="hs-row">${dl===null?"":`<div class="big" data-count="${Math.max(0,dl)}">${Math.max(0,dl)}</div>`}<div class="lbl">${dlTxt}</div></div></div>
     <div class="hs-chips"><span class="hs-chip">${flameHTML(dailyStreak(ex))}<b>${dailyStreak(ex)}</b> day streak</span><span class="hs-chip">Last test <b>${last?last.score+"/"+last.max:"—"}</b></span><span class="hs-chip">Papers solved <b>${solved} of ${tot}</b></span></div></div>
-    ${contHTML()}<div class="card today"><div class="today-h"><h2>Today</h2><span class="note">${new Date().toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})}</span></div><ul class="todo">${todo.map(([t,a,at])=>`<li>${todoIc(at)}<span class="tt">${t}</span><button class="btn small" ${at}>${a}</button></li>`).join("")}</ul></div>
+    <div id="engBoxX">${engCardHTML()}</div>${TRACK?trackHomeHTML():""}${contHTML()}<div class="card today"><div class="today-h"><h2>Today</h2><span class="note">${new Date().toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})}</span></div><ul class="todo">${todo.map(([t,a,at])=>`<li>${todoIc(at)}<span class="tt">${t}</span><button class="btn small" ${at}>${a}</button></li>`).join("")}</ul></div>
     <div class="qgrid">${tiles.map(([id,l])=>`<button class="qt3" data-go="${id}">${icon(id)}<b>${l}</b></button>`).join("")}</div>
     ${h.length?`<div class="card"><div class="today-h"><h2>Recent tests</h2><button class="linkbtn" data-go="results">All results</button></div><ul class="reslist">${h.slice(0,3).map(r=>`<li><span>${r.title} · ${new Date(r.at).toLocaleDateString("en-IN",{day:"numeric",month:"short"})}</span><b>${r.score}/${r.max}</b></li>`).join("")}</ul></div>`:""}
     <div class="dh-foot"><button class="sc" data-go="examinfo">${E.name}: pattern &amp; exam info</button><button class="sc" data-go="about">About this app</button></div>`}
@@ -1533,7 +1540,7 @@ function renderX(page){const box=document.getElementById(page);if(!box||MODE==="
 function renderAllX(){XPAGES.forEach(([id])=>renderX(id))}
 /* ---------- choose board or exam ---------- */
 const MODEINFO={board:CLS==="11"||CLS==="9"?[`Class ${CLS} school exams`,`CBSE Class ${CLS} preparation: chapter checklists, notes, NCERT, question bank, chapter tests and full practice papers.`]:[`Class ${CLS==="10"?"10":"12"} Board exam`,"CBSE board preparation: chapter checklists, notes, NCERT, question bank, chapter tests and full board papers."],neet:["NEET UG","Medical entrance: daily practice, NEET-pattern mocks, predicted paper, repeated topics and year-wise papers."],jee:["JEE Main & Advanced","Engineering entrance: daily practice, JEE-pattern mocks, predicted paper, repeated topics and year-wise papers."],nda:["NDA","Defence entrance: Maths and GAT practice, NDA-pattern mocks and year-wise papers."],ca:["CA Foundation","Chartered Accountancy: exam pattern, CA stages, practice for Paper 3 (maths) and Paper 4 (economics)."],cuet:["CUET UG","University entrance: 50-question domain tests for your subjects, +5/−1 marking, year-wise papers."],clat:["CLAT","Law entrance: pattern, sections, English and GK practice, year-wise papers."]};
-function renderModes(){const box=document.getElementById("modeBox");if(!box)return;const st=STREAM&&STREAMS[STREAM.id];
+function renderModes(){const box=document.getElementById("modeBox");if(!box)return;if(TRACK){box.innerHTML=trackSwitchHTML();return}const st=STREAM&&STREAMS[STREAM.id];
   if(!st){box.innerHTML=`<div class="empty">Choose a stream first. <button class="linkbtn" data-go="streams">Choose stream</button></div>`;return}
   const ms=MODES[STREAM.id]||["board"];
   box.innerHTML=`<p class="note" style="margin-top:0">${st.name} stream. Pick one — each opens its own separate section, so board and entrance preparation never mix. You can switch any time from the button at the top of the menu.</p><div class="stgrid">${ms.map(m=>{const on=STREAM.mode===m||(!STREAM.mode&&false);return `<div class="stcard ${MODE===m&&STREAM.mode?"on":""}"><div class="sticon" aria-hidden="true">${icon(m==="board"?"home":m==="jee"?"jee":m==="neet"?"neet":m==="nda"?"nda":m==="ca"?"com":m==="cuet"?"ncert":"tips")}</div><h2>${MODEINFO[m][0]}</h2><p class="note" style="margin:0 0 14px">${MODEINFO[m][1]}</p><button class="btn" data-mode="${m}">${MODE===m&&STREAM.mode?"Continue":"Open "+MODEINFO[m][0]}</button></div>`}).join("")}</div><div class="row" style="margin-top:14px"><button class="btn ghost small" data-go="streams">Change stream</button></div>`}
@@ -1563,7 +1570,7 @@ document.addEventListener("change",e=>{const d=e.target.dataset;if(d.pastpaper){
 
 /* ---------- extra pages: flashcards, saved questions, weak chapters, GK & current affairs ---------- */
 EXAMS.brd={name:"Practice",papers:[{id:"x",name:"Practice",mins:15,pos:1,neg:0,parts:[]}],hi:{},daily:[]};
-function modeSubjects(){if(MODE==="board")return KEYS.filter(k=>SUBJ[k]);const E=EXAMS[CUREX()],set=[];const add=k=>{if(k==="gk")k="sgk";if(CLS==="11"&&SUBJ[k+"11"])k=k+"11";if(SUBJ[k]&&!set.includes(k))set.push(k)};(E.subs||[]).forEach(add);(E.papers||[]).forEach(p=>p.parts.forEach(x=>add(x[0])));if(E.c11)set.slice().forEach(k=>add(k+"11"));if(MODE==="jee"){["phy","chem","math"].forEach(k=>{add(k);add(k+"11")})}return set}
+function modeSubjects(){if(MODE==="board"||TRACK)return KEYS.filter(k=>SUBJ[k]);const E=EXAMS[CUREX()],set=[];const add=k=>{if(k==="gk")k="sgk";if(CLS==="11"&&SUBJ[k+"11"])k=k+"11";if(SUBJ[k]&&!set.includes(k))set.push(k)};(E.subs||[]).forEach(add);(E.papers||[]).forEach(p=>p.parts.forEach(x=>add(x[0])));if(E.c11)set.slice().forEach(k=>add(k+"11"));if(MODE==="jee"){["phy","chem","math"].forEach(k=>{add(k);add(k+"11")})}return set}
 /* flashcards */
 let flashD=store.get("bph_flash",{}),FL={s:null,deck:[],i:0,flip:false,done:0};
 function flashDeck(s){return fsData(s).flatMap((c,ci)=>c[1].map((r,ri)=>({k:`${s}|${ci}|${ri}`,t:c[0],f:r[0],b:r[1]})))}
@@ -1667,7 +1674,7 @@ let BKPEND=null;
 /* Moving progress between devices, without any server.
    Combine: keeps everything from both devices (ticks, scores, study days, logs); device settings and this phone's paper files stay as they are.
    Codes: "SH2." + compressed data (much shorter to paste in WhatsApp); old plain codes still restore. */
-const BK_LOCAL=new Set(["bph_class","bph_stream","bph_stream9","bph_stream10","bph_stream11","bph_plhours","bph_hyset","bph_ncst","bph_lastch","bph_fstar_v2","bph_libidx","bph_bkat","bph_bksnooze","bph_aiok","bph_aiday","bph_ailang","bph_aitab","bph_srecent"]);
+const BK_LOCAL=new Set(["bph_class","bph_stream","bph_stream9","bph_stream10","bph_stream11","bph_plhours","bph_hyset","bph_ncst","bph_lastch","bph_fstar_v2","bph_libidx","bph_bkat","bph_bksnooze","bph_aiok","bph_aiday","bph_ailang","bph_aitab","bph_srecent","bph_sess_cur","bph_snd","bph_ttsrate","bph_soc","bph_socme"]);
 function bkId(x){return x&&typeof x==="object"&&!Array.isArray(x)&&typeof x.at==="number"?"at:"+x.at+"|"+String(x.t||x.k||x.title||x.pid||""):JSON.stringify(x)}
 function bkMergeVal(a,b){if(a===undefined||a===null)return b;if(b===undefined||b===null)return a;
   if(Array.isArray(a)&&Array.isArray(b)){
@@ -1711,7 +1718,7 @@ function bkAsk(o,boxId){const c=cleanBackup(o&&o.data?o.data:o);const box=docume
   const f=box.querySelector("button");if(f)f.focus()}
 /* ---- study plan ---- */
 let plan2=store.get("bph_plan2",null),plan2done=store.get("bph_plan2done",{});
-function defaultTarget(){if(MODE!=="board"){const d=(typeof exDates!=="undefined"&&exDates[CUREX()]);if(d)return d}const bd=store.get("bph_dates",{});const ds=Object.values(bd).filter(Boolean).sort();if(ds.length)return ds[0];const t=new Date();t.setDate(t.getDate()+90);return dateKey(t)}
+function defaultTarget(){if(MODE!=="board"){const d=(typeof exDates!=="undefined"&&exDates[CUREX()])||(TRACK&&(trkNext(CUREX())||{}).d);if(d)return d}const bd=store.get("bph_dates",{});const ds=Object.values(bd).filter(Boolean).sort();if(ds.length)return ds[0];const t=new Date();t.setDate(t.getDate()+90);return dateKey(t)}
 function makePlan(target,hours,subs){const t0=new Date();t0.setHours(0,0,0,0);const end=new Date(target+"T00:00:00");const D=Math.round((end-t0)/864e5);if(!(D>=3))return null;
   const rev=Math.max(2,Math.round(D*0.15)),studyDays=D-rev;const perDay=Math.max(1,Math.round(hours/1.5));
   const acc=k=>{const v=att[k];return v&&v[1]>=3?v[0]/v[1]:null};
@@ -1851,20 +1858,31 @@ function renderFound(){const box=document.getElementById("foundBox");if(!box)ret
   box.innerHTML=`<div class="card found"><div class="today-h"><h2>🚀 Foundation challenge</h2><span class="note">JEE · NEET · Olympiad level</span></div><p class="note" style="margin-top:0">Hard questions from your Class 10 chapters, mixed with fresh numericals. 15 questions, timed. A good way to build the base for JEE and NEET.</p><div class="row">${ks.map(k=>`<button class="btn ${k==="m10"?"":"ghost"}" data-found="${k}">${SUBJ[k].name} challenge</button>`).join("")}</div>${ks.map(k=>{const r=(typeof hist!=="undefined"?hist:[]).filter(h=>h.k===`found:${k}`&&h.max);if(!r.length)return "";const b=Math.max(...r.map(h=>Math.round(h.got*100/h.max)));return `<p class="note" style="margin:6px 0 0">${SUBJ[k].name} best: <b>${b}%</b> in ${r.length} attempt${r.length>1?"s":""}</p>`}).join("")}</div>`}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!b.dataset.found)return;const k=b.dataset.found;if(!SUBJ[k]||!CHAP[k])return;const chs=CHAP[k].map((_,i)=>i).filter(i=>hasQ(k,i));startExam(Object.assign(customSpec(k,chs,"3","mcq","15"),{title:`${SUBJ[k].name}: foundation challenge`,key:`found:${k}`}),"home")});
 /* ---------- CLASS 9: XP, levels, daily missions, quiz battle ---------- */
-let XP9=store.get("bph_xp9",null);if(!XP9||typeof XP9!=="object"||typeof XP9.t!=="number")XP9={t:0,d:{},once:{}};XP9.d=XP9.d||{};XP9.once=XP9.once||{};
+/* XP, levels and daily missions for every class. Class 9 keeps its playful levels and missions (saved in bph_xp9 as before);
+   Classes 10-12 and the JEE / NDA sections have their own (saved in bph_xp). */
+const XPK=CLS==="9"?"bph_xp9":"bph_xp";
+let XP9=store.get(XPK,null);if(!XP9||typeof XP9!=="object"||typeof XP9.t!=="number")XP9={t:0,d:{},once:{}};XP9.d=XP9.d||{};XP9.once=XP9.once||{};if(!XP9.ever||typeof XP9.ever!=="object")XP9.ever={};
 const LV9=[[0,"Curious Cub","🐣"],[100,"Smart Sparrow","🐦"],[250,"Clever Fox","🦊"],[500,"Brainy Owl","🦉"],[900,"Rocket Rider","🚀"],[1400,"Science Ninja","🥷"],[2000,"Maths Magician","🪄"],[2800,"History Hero","🛡️"],[3800,"Galaxy Genius","🌌"],[5000,"Legend","👑"]];
-function lv9(x){let i=0;LV9.forEach((l,k)=>{if(x>=l[0])i=k});const c=LV9[i],n=LV9[i+1];return {i,name:c[1],ic:c[2],to:n?n[0]:null,next:n?n[2]+" "+n[1]:null,pct:n?Math.round((x-c[0])*100/(n[0]-c[0])):100}}
-function xpDay(){const k=todayKey();if(!XP9.d[k])XP9.d[k]={q:0,ok:0,story:0,game:0,xp:0};return XP9.d[k]}
+const LVX=[[0,"Starter","🌱"],[250,"Learner","📘"],[700,"Practiser","✏️"],[1500,"Focused","🎯"],[3000,"Achiever","🔥"],[5000,"Scholar","🧠"],[8000,"Expert","🏅"],[12000,"Topper","🚀"],[17000,"Champion","🏆"],[24000,"Legend","👑"]];
+function lv9(x){if(CLS!=="9")return lvX(x);let i=0;LV9.forEach((l,k)=>{if(x>=l[0])i=k});const c=LV9[i],n=LV9[i+1];return {i,name:c[1],ic:c[2],to:n?n[0]:null,next:n?n[2]+" "+n[1]:null,pct:n?Math.round((x-c[0])*100/(n[0]-c[0])):100}}
+function lvX(x){const T=LVX,top=T[T.length-1];if(x>=top[0]){const S=8000,n=Math.floor((x-top[0])/S),base=top[0]+n*S;return {i:T.length-1+n,name:n?"Legend ★"+n:"Legend",ic:"👑",to:base+S,next:"👑 Legend ★"+(n+1),pct:Math.round((x-base)*100/S)}}
+  let i=0;T.forEach((l,k)=>{if(x>=l[0])i=k});const c=T[i],nx=T[i+1];return {i,name:c[1],ic:c[2],to:nx[0],next:nx[2]+" "+nx[1],pct:Math.round((x-c[0])*100/(nx[0]-c[0]))}}
+function xpDay(){const k=todayKey();if(!XP9.d[k]||typeof XP9.d[k]!=="object")XP9.d[k]={q:0,ok:0,story:0,game:0,xp:0};const t=XP9.d[k];["q","ok","story","game","xp","min","step","test","rnd"].forEach(f=>{if(typeof t[f]!=="number")t[f]=0});return t}
 const MISS9=[["story","Read 1 chapter story 🎬",t=>t.story>=1,20,"Any chapter → Story tab"],["q","Answer 10 questions ✍️",t=>t.q>=10,30,"Quiz, question bank, tests or battle"],["game","Play 1 game 🎮",t=>t.game>=1,20,"Masti zone or Quiz battle"]];
-function xpSave(){const ks=Object.keys(XP9.d).sort();while(ks.length>40)delete XP9.d[ks.shift()];const os=Object.keys(XP9.once);if(os.length>400)os.slice(0,os.length-400).forEach(k=>delete XP9.once[k]);store.set("bph_xp9",XP9)}
-function xpAdd(n,kind){if(CLS!=="9"||!n)return;const before=lv9(XP9.t).i,t=xpDay();XP9.t+=n;t.xp+=n;if(kind&&t[kind]!==undefined)t[kind]++;
-  let bonus=0;const k=todayKey();MISS9.forEach(([id,,f,b])=>{const key=k+"|mission|"+id;if(f(t)&&!XP9.once[key]){XP9.once[key]=1;bonus+=b}});if(bonus){XP9.t+=bonus;t.xp+=bonus}
-  xpSave();xpToast(n+bonus);const L=lv9(XP9.t);
-  if(L.i>before)setTimeout(()=>{try{alertBox("Level up! Ab tum ho "+L.ic+" "+L.name+" 🎉")}catch(e){}},500);else if(bonus)setTimeout(()=>{try{alertBox("Mission complete! +"+bonus+" bonus XP 🎉")}catch(e){}},500);
-  try{renderMasti()}catch(e){}}
-function xpOnce(key,n){if(CLS!=="9")return;const k=todayKey()+"|"+key;if(XP9.once[k])return;XP9.once[k]=1;xpAdd(n,key.split("|")[0])}
-function xpQ(ok){if(CLS!=="9")return;const t=xpDay();t.q++;if(ok)t.ok++;xpAdd(ok?10:2,"")}
-function xpToast(n){if(!n)return;try{const el=document.createElement("div");el.className="xptoast";el.setAttribute("aria-hidden","true");el.textContent="+"+n+" XP";el.style.bottom=(90+document.querySelectorAll(".xptoast").length*44)+"px";document.body.appendChild(el);setTimeout(()=>el.remove(),RMOT()?900:1400)}catch(e){}}
+const MISSX=[["q","Answer 20 questions ✍️",t=>t.q>=20,40,"Practice, quiz, tests or a study session"],["goal",()=>"Study "+fmtMin(GOALM())+" today ⏱️",t=>timeToday()>=GOALM()*60,60,"Time counts while you study in the app"],["step","Finish 2 course steps 📘",t=>t.step>=2,30,"Steps of any chapter's course"]];
+const MISS=()=>CLS==="9"?MISS9:MISSX;
+function xpSave(){const ks=Object.keys(XP9.d).sort();while(ks.length>40)delete XP9.d[ks.shift()];const os=Object.keys(XP9.once);if(os.length>400)os.slice(0,os.length-400).forEach(k=>delete XP9.once[k]);store.set(XPK,XP9)}
+function xpAdd(n,kind,quiet){if(!n)return;const before=lv9(XP9.t).i,t=xpDay();XP9.t+=n;t.xp+=n;if(kind&&t[kind]!==undefined)t[kind]++;
+  const k=todayKey(),M=MISS();let bonus=0;M.forEach(([id,,f,b])=>{const key=k+"|mission|"+id;if(f(t)&&!XP9.once[key]){XP9.once[key]=1;bonus+=b}});if(bonus){XP9.t+=bonus;t.xp+=bonus}
+  xpSave();if(!quiet)xpToast(n+bonus);else if(bonus)xpToast(bonus);const L=lv9(XP9.t);
+  if(L.i>before)try{celebrate({ic:L.ic,t:"Level up!",s:(CLS==="9"?"Ab tum ho ":"You are now ")+L.name,big:1})}catch(e){}
+  if(bonus){const all=M.every(([id])=>XP9.once[k+"|mission|"+id]);try{if(all)celebrate({ic:"🏆",t:"All of today's missions done!",s:"+"+bonus+" bonus XP"});else setTimeout(()=>{try{alertBox("Mission complete! +"+bonus+" bonus XP 🎉")}catch(e){}},500)}catch(e){}}
+  try{renderMasti()}catch(e){}try{engPaint()}catch(e){}}
+function xpOnce(key,n){const k=todayKey()+"|"+key;if(XP9.once[k])return;XP9.once[k]=1;xpAdd(n,key.split("|")[0])}
+function xpQ(ok){const t=xpDay();t.q++;if(ok)t.ok++;xpAdd(CLS==="9"?(ok?10:2):(ok?5:1),"")}
+/* "+n XP" bubbles: answers given quickly one after another (or a whole test) add up in one bubble */
+function xpToast(n){if(!n)return;try{const now=Date.now(),last=xpToast.el;if(last&&last.isConnected&&now-xpToast.at<900){xpToast.n+=n;xpToast.at=now;last.textContent="+"+xpToast.n+" XP";return}
+  const el=document.createElement("div");el.className="xptoast";el.setAttribute("aria-hidden","true");el.textContent="+"+n+" XP";const mob=document.body.classList.contains("hastabs")&&innerWidth<=900,hud=document.body.classList.contains("hashud");el.style.bottom=((mob?(hud?214:150):(hud?150:90))+document.querySelectorAll(".xptoast").length*44)+"px";document.body.appendChild(el);xpToast.el=el;xpToast.n=n;xpToast.at=now;setTimeout(()=>el.remove(),RMOT()?900:1500)}catch(e){}}
 function fun9All(){const out={facts:[],jokes:[]};KEYS.forEach(k=>{const X=window.XSUB&&XSUB[k];(X&&X.fun||[]).forEach(f=>{(f.facts||[]).forEach(x=>out.facts.push(x));if(f.joke)out.jokes.push(f.joke)})});return out}
 /* ---------- Journal Entry Lab: run a small shop for three months, pass every entry, watch the ledger and trial balance ---------- */
 const JL_AC={cash:["Cash","asset"],bank:["Bank","asset"],capital:["Capital","capital"],purchases:["Purchases","expense"],sales:["Sales","revenue"],furniture:["Furniture","asset"],rent:["Rent","expense"],salary:["Salaries","expense"],commrec:["Commission received","revenue"],ravi:["Ravi (supplier)","liability"],mohan:["Mohan (customer)","asset"],purret:["Purchases returns","purret"],salret:["Sales returns","salret"],drawings:["Drawings","drawings"],loan:["Loan from SBI","liability"],computer:["Computer","asset"],intpaid:["Interest on loan","expense"],elec:["Electricity","expense"],intrec:["Interest received","revenue"]};
@@ -2542,7 +2560,7 @@ function renderAccount(where){const gs=document.getElementById("gate"),G=where==
   if(ACCT_TAB==="forgot")f=`<form class="authform" data-acctform="forgot" novalidate><p class="note" style="margin:0">Use the recovery code you wrote down when you created the account.</p>${acctField("afUser","Username","text",'autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="40" required')}${acctField("afCode","Recovery code (like ABCD-EFGH-JKLM)","text",'autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" required')}${pwField("afPw","New password (8 or more characters)","new-password")}${pwField("afPw2","Type the new password again","new-password")}${amsg}<button class="btn" type="button" data-fsubmit="1">Set new password</button></form>`;
   box.innerHTML=`${ok?`<p class="amsg ok" role="status">${escH(ok)}</p>`:""}<div class="${G?"":"card"}">${G?`<h2 class="gateh">${ACCT_TAB==="signup"?"Create your account":ACCT_TAB==="forgot"?"Reset your password":"Log in to continue"}</h2>`:""}<div class="seg" role="tablist" aria-label="Account options">${tabs.map(([k,l])=>`<button type="button" role="tab" aria-selected="${ACCT_TAB===k}" class="${ACCT_TAB===k?"on":""}" data-accttab="${k}">${l}</button>`).join("")}</div>${f}</div>
   ${G?"":`<div class="card"><h2>About accounts</h2><ul><li>Each student using this phone or computer gets their own progress, test marks and study plan.</li><li>For now, accounts and progress are stored only on this device. Nothing is sent over the internet.</li><li>Saving across devices comes with the cloud update.</li></ul></div>`}`}
-function acctHome(st,md){return !window.CLASS?"classes":!st?"streams":(md&&md!=="board"?"xhome":"home")}
+function acctHome(st,md){return !window.CLASS?"classes":window.TRACK?"xhome":!st?"streams":(md&&md!=="board"?"xhome":"home")}
 function acctReload(page,toast){window.__softReload();try{let pg=page||"home";if(pg==="home")pg=acctHome(window.STREAM,window.MODE);window.go&&window.go(pg)}catch(e){}if(toast)setTimeout(()=>{try{alertBox(toast)}catch(e){}},50)}
 function acctErr(form,e){const m=form.querySelector(".amsg");if(m){m.textContent=(e&&e.message)||"Something went wrong. Please try again.";m.hidden=false}const b=form.querySelector("button[data-fsubmit]");if(b){b.disabled=false;b.textContent=b.dataset.label||b.textContent}}
 function acctSubmit(form){if(!form||!ACCT_OK())return;try{
@@ -2713,7 +2731,7 @@ function resCardHTML(){const R=resAll(),B=MODE==="board";
 function homeTopHTML(){const c=ACCT_OK()&&window.BPHAuth&&BPHAuth.current(),hr=new Date().getHours(),hi=hr<12?"Good morning":hr<17?"Good afternoon":"Good evening",who=c?escH(String(c.name).split(" ")[0]):"";
   const what=MODE==="board"?(CLS==="9"||CLS==="11"?"School exams":"Board exams"):((EXAMS[CUREX()]||{}).name||"");
   const acct=ACCT_OK()?(c?`<button type="button" class="linkbtn" data-go="account" data-nomath>@${escH(c.username)}</button>`:`<span class="hguest">Guest · <button type="button" class="linkbtn" data-go="account">Log in</button> to keep your own progress</span>`):"";
-  return `<div class="htop"><div class="hgreet"><b>${hi}${who?", "+who:""} 👋</b><span>${escH(CLSNAME())}${STREAM&&STREAMS[STREAM.id]&&CLS!=="9"&&CLS!=="10"?" · "+escH(STREAMS[STREAM.id].name):""}${what?" · "+escH(what):""}</span>${acct}</div>
+  return `<div class="htop"><div class="hgreet"><b>${hi}${who?", "+who:""} 👋</b><span>${TRACK?escH(TRACKINFO[TRACK].sec)+(what?" · "+escH(what):""):escH(CLSNAME())+(STREAM&&STREAMS[STREAM.id]&&CLS!=="9"&&CLS!=="10"?" · "+escH(STREAMS[STREAM.id].name):"")+(what?" · "+escH(what):"")}</span>${acct}</div>
   <button type="button" class="hsearch" data-search="1">${icon("search")}<span>Search chapters, formulas, questions…</span></button></div>`}
 function contHTML(){const subs=gsSubs().filter(k=>CHAP[k]&&CHAP[k].length);if(!subs.length)return "";let L=store.get("bph_lastch",null),fresh=false;
   if(!(L&&subs.includes(L.s)&&CHAP[L.s][+L.g])){const s=subs.find(k=>SUBJ[k].units)||subs[0];let g=0;try{g=nextCh(s)}catch(e){}L={s,g:CHAP[s][g]?g:0};fresh=true}
@@ -2734,7 +2752,7 @@ function renderHomeX(){const t=document.getElementById("homeTop");if(t)t.innerHT
    the rest have a "Mark as done" button. Finishing every step ticks the chapter's syllabus boxes too. */
 let course=store.get("bph_course",{});if(!course||typeof course!=="object"||Array.isArray(course))course={};
 const CSC={},CNC={};
-const chVid=s=>!!CHAP[s]&&!/^(lr|qt|sgk|stat|law|legal|gk|mus|apt)$/.test(s);
+const chVid=s=>!!CHAP[s]&&!/^(lr|qt|sgk|stat|law|legal|gk|mus|apt|ndaeng)$/.test(s);
 const CSTEPL=(s,k)=>({story:"Story",topics:"Topics",notes:"Notes",video:"Video lesson",formulas:"Formulas",facts:"Key facts",ncert:"NCERT questions",practice:"Practice",pyq:realPyq(s)?"Board PYQs":"Exam questions",test:"Chapter test"}[k]||k);
 function chMeta(s,g){const tl=chTopics(s,g)||[],bank=chBank(s,g),c=chNC(s,g),it=c&&s!=="mus"?ncItems(c):{ex:[],iq:[]},nc=it.ex.concat(it.iq),rep=chRep(s,g),pq=chPyq(s,g),F=FORMULAS[s]&&FORMULAS[s][g]?FORMULAS[s][g][1]:[],bq=chBoardQ(s,g,bank),facts=F.length?[]:chFacts(s,g);return {tl,bank,c,it,nc,rep,pq,F,bq,facts}}
 function chSteps(s,g,m){const key=s+"|"+g;if(CSC[key])return CSC[key];m=m||chMeta(s,g);const st=[];
@@ -2757,18 +2775,20 @@ function chStepDone(s,g,k){const r=course[s+"|"+g];if(r&&r[k])return true;
   return false}
 /* subject rows: course progress filled in small slices after start-up (each chapter builds its bank once) */
 var CPQ=[],CPT=0,CPF=false;
-function cprogLine(s,g){try{const P=chProg(s,g);return P.n?`Course ${P.d} of ${P.n} steps · `:""}catch(e){return ""}}
-function cprogSet(key){const i=key.lastIndexOf("|"),s=key.slice(0,i),g=+key.slice(i+1),t=cprogLine(s,g);document.querySelectorAll(`[data-cprog="${key}"]`).forEach(el=>{el.textContent=t})}
+function cprogLine(s,g){try{const P=chProg(s,g),md=medalOf(s,g);return P.n?(md?MEDI[md]+" "+MEDN[md]+" · ":"")+`Course ${P.d} of ${P.n} steps · `:""}catch(e){return ""}}
+function cprogPaint(el,P){let md=0;try{const k=el.dataset.cprog,i=k.lastIndexOf("|");md=medalOf(k.slice(0,i),+k.slice(i+1))}catch(e){}if(el.dataset.cfmt==="ab"){const st=!P||!P.n?"":P.d>=P.n?"done":P.d>0?"part":"none";el.textContent=(md?MEDI[md]+" ":"")+(P&&P.n?P.d+"/"+P.n:"–");const r=el.closest(".tsrow");if(r)r.dataset.st=st;return}el.textContent=P&&P.n?(md?MEDI[md]+" "+MEDN[md]+" · ":"")+`Course ${P.d} of ${P.n} steps · `:""}
+function cprogSet(key){const i=key.lastIndexOf("|"),s=key.slice(0,i),g=+key.slice(i+1);let P=null;try{P=chProg(s,g)}catch(e){}document.querySelectorAll(`[data-cprog="${key}"]`).forEach(el=>cprogPaint(el,P))}
 function cprogKick(d,force){if(force)CPF=true;clearTimeout(CPT);CPT=setTimeout(cprogRun,d)}
 function cprogRun(){CPT=0;if(window.__RUNID!==RUNID)return;if(!CPF&&typeof INITQ!=="undefined"&&INITQ&&INITQ.length){cprogKick(150);return}
   const t=performance.now();while(CPQ.length&&performance.now()-t<10)cprogSet(CPQ.shift());
-  if(CPQ.length)cprogKick(CPF?0:40);else CPF=false}
+  try{trkSum()}catch(e){}if(CPQ.length)cprogKick(CPF?0:40);else CPF=false}
 function cprogTxt(s,g){const key=s+"|"+g;if(CSC[key])return `<span data-cprog="${key}">${cprogLine(s,g)}</span>`;
   if(!CPQ.includes(key)){CPQ.push(key);if(!CPT)cprogKick(150)}return `<span data-cprog="${key}"></span>`}
-function cprogShow(s){const n=(CHAP[s]||[]).length;let q=false;for(let g=n-1;g>=0;g--){const key=s+"|"+g;if(CSC[key])cprogSet(key);else{const i=CPQ.indexOf(key);if(i>=0)CPQ.splice(i,1);CPQ.unshift(key);q=true}}if(q)cprogKick(0,true)}
+function cprogShowKeys(keys){let q=false;for(let j=keys.length-1;j>=0;j--){const key=keys[j];if(CSC[key])cprogSet(key);else{const i=CPQ.indexOf(key);if(i>=0)CPQ.splice(i,1);CPQ.unshift(key);q=true}}if(q)cprogKick(0,true)}
+function cprogShow(s){const n=(CHAP[s]||[]).length;cprogShowKeys(Array.from({length:n},(_,g)=>s+"|"+g))}
 function chProg(s,g,m){const st=chSteps(s,g,m),dn=st.map(k=>chStepDone(s,g,k)),d=dn.filter(Boolean).length;return {st,dn,d,n:st.length,p:st.length?Math.round(d*100/st.length):0,next:st.find((k,i)=>!dn[i])||null}}
 function chMark(s,g,k,on){const key=s+"|"+g,r=Object.assign({},course[key]||{});if(on)r[k]=Date.now();else delete r[k];course[key]=r;store.set("bph_course",course);
-  if(on){try{xpOnce("course|"+key+"|"+k,10)}catch(e){}const P=chProg(s,g);if(P.n&&P.d===P.n){const u=chUnit(s,g);if(u){SUBJ[s].cols.forEach((_,c2)=>{done[ck(s,u.ui,u.ci,c2)]=true});store.set("bph_done",done)}}}}
+  if(on){const P=chProg(s,g);if(P.n&&P.d===P.n){const u=chUnit(s,g);if(u){SUBJ[s].cols.forEach((_,c2)=>{done[ck(s,u.ui,u.ci,c2)]=true});store.set("bph_done",done)}}}}
 function chStepFoot(s,g,tab,P){const i=P.st.indexOf(tab);if(i<0)return "";const k=tab,ok=P.dn[i],prev=P.st[i-1],nx=P.st[i+1],man=!!((course[s+"|"+g]||{})[k]),L=t=>CSTEPL(s,t);
   let act;
   if(ok)act=nx?`<button type="button" class="btn small" data-chtab="${nx}">Next: ${L(nx)} ›</button>`:`<button type="button" class="btn small" data-chtab="overview">See the course ›</button>`;
@@ -2776,15 +2796,10 @@ function chStepFoot(s,g,tab,P){const i=P.st.indexOf(tab);if(i<0)return "";const 
   else act=`<button type="button" class="btn small" data-cdone="${k}">✓ Mark as done${nx?` · next: ${L(nx)}`:""}</button>`;
   return `<div class="cstepf" role="group" aria-label="Course step ${i+1} of ${P.n}"><div class="cs-info"><b>Step ${i+1} of ${P.n}</b><span>${L(k)}${ok?" · done ✓":""}</span></div><div class="cs-act">${prev?`<button type="button" class="btn ghost small" data-chtab="${prev}">‹ ${L(prev)}</button>`:""}${act}${ok&&man?`<button type="button" class="linkbtn" data-cundo="${k}">Undo</button>`:""}</div></div>`}
 function chPathHTML(s,g,P){if(!P.n)return "";const nch=CHAP[s].length,nx=P.next,L=k=>CSTEPL(s,k);
-  return `<div class="card cpath"><div class="today-h"><h2>Chapter course</h2><span class="note" data-nomath>${P.d} of ${P.n} steps · ${P.p}%</span></div><div class="bar"><i style="width:${P.p}%"></i></div>
+  return `<div class="card cpath"><div class="today-h"><h2>Chapter course</h2>${medalHTML(s,g)}<span class="note" data-nomath>${P.d} of ${P.n} steps · ${P.p}%</span></div><div class="bar"><i style="width:${P.p}%"></i></div>
   <ol class="cplist">${P.st.map((k,i)=>`<li class="${P.dn[i]?"done":k===nx?"next":""}"><button type="button" data-chtab="${k}"><span class="cpn" aria-hidden="true">${P.dn[i]?"✓":i+1}</span><span class="cpl">${L(k)}</span><span class="cps">${P.dn[i]?"Done":k===nx?"Up next":""}</span></button></li>`).join("")}</ol>
-  ${nx?`<button type="button" class="btn" data-chtab="${nx}">${P.d?"Continue":"Start"}: ${L(nx)} ›</button>`:`<div class="cpdone"><b>🎉 Chapter complete!</b> You finished every step of this chapter.</div>${g<nch-1?`<button type="button" class="btn" data-chgo="${s}|${g+1}|overview">Next chapter: ${CHAP[s][g+1]} ›</button>`:""}`}</div>`}
-const chVidQ=(s,g)=>`Class ${CLS} ${String(SUBJ[s].name).replace(/\s*\([^)]*\)/g,"").trim()} ${CHAP[s][g]}`;
-function chVideoHTML(s,g,name){const q=chVidQ(s,g),yt="https://www.youtube.com/@ncertofficial/search?query="+encodeURIComponent(q);
-  return `<div class="card cvid"><h2>Video lesson: ${name}</h2><p class="note" style="margin-top:0">Free videos made by NCERT. They open on YouTube or in the DIKSHA app. This app does not host the videos.</p>
-  <a class="vidbtn" href="${yt}" target="_blank" rel="noopener"><span class="vic" aria-hidden="true">▶</span><span class="vtx"><b>Watch on the NCERT Official channel</b><small>YouTube search: ${escH(q)}</small></span><span class="hgo" aria-hidden="true">↗</span></a>
-  <div class="vidqr"><b>From your NCERT book (DIKSHA)</b><p>Most NCERT textbooks have a QR code at the start of each chapter. Scan it with the DIKSHA app or Google Lens to open NCERT's own videos for this chapter.</p><a href="https://diksha.gov.in/" target="_blank" rel="noopener">Open DIKSHA ↗</a></div>
-  <p class="note">Watched it? Tap <b>Mark as done</b> below to go to the next step.</p></div>`}
+  ${nx?`<button type="button" class="btn" data-chtab="${nx}">${P.d?"Continue":"Start"}: ${L(nx)} ›</button>`:`<div class="cpdone"><b>🎉 Chapter complete!</b> You finished every step of this chapter.</div>${g<nch-1?`<button type="button" class="btn" data-chgo="${s}|${g+1}|overview">Next chapter: ${CHAP[s][g+1]} ›</button>`:""}`}<div class="cpsess"><p class="note" data-nomath>${medalNext(s,g,P)}</p><button type="button" class="btn ghost small" data-sessgo="${s}|${g}">📚 Study this chapter in a session</button></div></div>`}
+const chVidQ=(s,g)=>`Class ${(window.XSUB&&XSUB[s]&&/^\d+$/.test(String(XSUB[s].cls||"")))?XSUB[s].cls:CLS} ${String(SUBJ[s].name).replace(/\s*\([^)]*\)/g,"").trim()} ${CHAP[s][g]}`;
 function chTestHTML(s,g,name,m){const mc=m.bank.filter(x=>x.t==="mcq"||x.t==="ar").length,wr=m.bank.length-mc,T=chTests(s,g).slice().sort((a,b)=>b.at-a.at),best=T.reduce((a,h)=>Math.max(a,h.max?Math.round(h.got*100/h.max):0),0);
   return `<div class="card ctest"><h2>Chapter test</h2><p class="note" style="margin-top:0">The last step: a short timed test on ${name} only. Afterwards you see your score, the right answers and where you lost marks.</p>
   <div class="row">${mc>=5?`<button type="button" class="btn" data-chtest="mcq" data-chn="${Math.min(10,mc)}">${Math.min(10,mc)} MCQs · 10 min</button>`:""}${mc>=8&&wr>=5?`<button type="button" class="btn ghost" data-chtest="mixed">25-mark test · 45 min</button>`:""}</div>
@@ -2879,6 +2894,166 @@ document.addEventListener("keydown",e=>{const ov=document.getElementById("gs"),o
   if(e.key==="Tab"){const f=[...ov.querySelectorAll("button,input,[href],[tabindex]:not([tabindex='-1'])")].filter(x=>!x.disabled&&x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];
     if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 
+/* ---------- JEE and NDA SECTIONS: for droppers and students who prepare only for the exam ----------
+   Picked on the class page next to Class 9–12. They use the Class 12 data with the exam mode fixed, have the
+   Class 11 and Class 12 subjects as full subjects, no board pages, and four extra pages:
+   tguide (official dates + eligibility), tplan (drop-year roadmap), tsyl (full syllabus) and tssb (NDA: SSB + fitness).
+   Official dates checked on 11 Dec 2026: NTA JEE (Main) 2027 notice and information bulletin (jeemain.nta.nic.in),
+   jeeadv.ac.in (IIT Delhi), UPSC NDA & NA (I) 2027 page and the UPSC calendar 2027 (NDA & NA (II)). */
+const TRKCAL={
+  jee:[{ex:"jee",d:"2027-01-20",e:"2027-01-28",n:"JEE Main 2027 · Session 1",t:"20, 21, 22, 23, 24 and 28 January 2027"},
+    {ex:"jee",d:"2027-04-02",e:"2027-04-07",n:"JEE Main 2027 · Session 2",t:"2 to 7 April 2027"},
+    {ex:"jeeadv",d:"2027-05-23",e:"2027-05-23",n:"JEE Advanced 2027",t:"Sunday 23 May 2027 · organised by IIT Delhi"}],
+  nda:[{ex:"nda",d:"2026-12-22",e:"2026-12-22",n:"NDA & NA (I) 2027 · last date to apply",t:"22 December 2026, 6:00 PM, only on upsconline.nic.in",apply:1},
+    {ex:"nda",d:"2027-04-11",e:"2027-04-11",n:"NDA & NA (I) 2027 · written exam",t:"Sunday 11 April 2027"},
+    {ex:"nda",d:"2027-05-12",e:"2027-06-01",n:"NDA & NA (II) 2027 · applications",t:"Notice on 12 May 2027 · apply by 1 June 2027 (UPSC calendar)",apply:1},
+    {ex:"nda",d:"2027-09-19",e:"2027-09-19",n:"NDA & NA (II) 2027 · written exam",t:"Sunday 19 September 2027 (UPSC calendar)"}]};
+const TRKHI={jee:{phy11:[1,2,3,4,5,6,10,13],chem11:[0,1,3,5,7,8],math11:[0,2,5,6,7,8,9,11]},nda:{math11:[0,2,3,5,6,7,8,9,12]}};
+const TRKPICK={
+  jee:{t:"JEE section",tag:"Droppers · only JEE",d:"JEE Main and Advanced: Physics, Chemistry and Maths of Class 11 and Class 12 in one place, with no school or board pages.",
+    f:["Full syllabus tracker, Class 11 + 12","Drop-year roadmap to exam day","Official 2027 dates and an eligibility check","Mocks with the real marking, papers by year"]},
+  nda:{t:"NDA section",tag:"Droppers · only NDA",d:"NDA & NA (UPSC): Maths of Class 11 and 12 and the GAT paper (English for NDA and General Knowledge), with help for the SSB interview.",
+    f:["English in the NDA style: errors, vocabulary, comprehension","Maths 11 + 12 and GK with full mocks","SSB interview guide and a fitness log","Official 2027 dates and an age check"]}};
+const trkD0=()=>{const t=new Date();t.setHours(0,0,0,0);return t};
+const trkDays=d=>Math.round((new Date(d+"T00:00:00")-trkD0())/864e5);
+const trkFmt=d=>new Date(d+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+const trkAdd=(d,n)=>{const x=new Date(d+"T00:00:00");x.setDate(x.getDate()+n);return dateKey(x)};
+function trkNext(ex,t){const L=(TRKCAL[t||TRACK]||[]).filter(x=>!x.apply&&(!ex||x.ex===ex)&&trkDays(x.e)>=0);return L[0]||null}
+function trkHi(s,g){const t=TRACK||"jee",own=(TRKHI[t]||{})[s];if(own)return own.includes(g);const E=EXAMS[t==="nda"?"nda":"jee"];return !!(E&&E.hi&&E.hi[s]&&E.hi[s].includes(g))}
+const trkCls=s=>/11$/.test(s)?"11":["phy","chem","math","bio"].includes(s)?"12":"GAT";
+function trkLeft(x){const n=trkDays(x.d),e=trkDays(x.e);return e<0?"Done":n>1?n+" days":n===1?"Tomorrow":n===0?"Today":"On now"}
+
+/* class page: the two sections, after the class cards */
+function trackPickHTML(){return `<div class="trk"><div class="trk-h"><h2>Preparing only for an exam?</h2><p class="note">Taking a drop year, or studying only for JEE or NDA? Pick a section. It has the Class 11 and Class 12 syllabus together, and nothing from school or board exams.</p></div>
+  <div class="trkgrid">${TRACKS.map(t=>{const I=TRKPICK[t],K=TRACKINFO[t],on=CLASS===t,nx=trkNext(null,t);
+    return `<div class="trkcard t-${t} ${on?"on":""}"><div class="trktop"><span class="trkic" aria-hidden="true">${K.ic}</span><div class="trkt"><h3>${I.t}</h3><span class="clstag">${I.tag}</span></div>${on?`<span class="tag">Current</span>`:""}</div>
+    <p class="note">${I.d}</p><ul class="trkfeat">${I.f.map(x=>`<li>${x}</li>`).join("")}</ul>
+    ${nx?`<p class="trknx">Next: <b>${nx.n}</b> · ${trkFmt(nx.d)} · ${trkLeft(nx)}</p>`:""}
+    <div class="row"><button class="btn" data-cls="${t}">${on?"Continue in the "+I.t:"Choose the "+I.t}</button></div></div>`}).join("")}</div></div>`}
+/* streams / exam pages do not apply inside a section */
+function trackSwitchHTML(){const I=TRACKINFO[TRACK];return `<div class="card"><h2>You are in the ${I.sec}</h2><p class="note" style="margin-top:0">The ${I.sec} has no streams and no board part. For school or board exams, choose your class instead.</p><div class="row"><button class="btn" data-go="xhome">Go to ${I.name} home</button><button class="btn ghost" data-go="classes">Change class or section</button></div></div>`}
+/* the section card on the Home page */
+function trackHomeHTML(){const I=TRACKINFO[TRACK],up=(TRKCAL[TRACK]||[]).filter(x=>trkDays(x.e)>=0).slice(0,3);
+  const tiles=[["tsyl","Full syllabus","Class 11 + 12 chapters"],["tplan","Drop-year roadmap","Phases to exam day"],["tguide","Dates & eligibility","Official 2027 dates"],...(TRACK==="nda"?[["tssb","SSB & fitness","Interview + fitness log"]]:[])];
+  return `<div class="card trkhome"><div class="trkhome-h"><span class="trkic" aria-hidden="true">${I.ic}</span><div class="trkt"><b>${I.sec} · droppers</b><small>${I.full} · Class 11 + 12</small></div><button type="button" class="linkbtn" data-go="classes">Change</button></div>
+  ${up.length?`<ul class="trkcal">${up.map(x=>`<li class="${x.apply?"apply":""}"><span><b>${x.n}</b><small>${x.t}</small></span><em>${trkLeft(x)}</em></li>`).join("")}</ul>`:`<p class="note">The official dates of the next exams are not out yet. Add your own date on the exam info page.</p>`}
+  <div class="trktiles">${tiles.map(([id,l,d],i)=>`<button type="button" class="trktile" data-go="${id}" style="--i:${i}">${icon(id)}<span><b>${l}</b><small>${d}</small></span></button>`).join("")}</div></div>`}
+
+function trkHead(title,desc){return `<div class="pagehead"><div class="eyebrow">${TRACKINFO[TRACK].sec} · droppers</div><h1>${title}</h1>${desc?`<p>${desc}</p>`:""}</div>`}
+function renderTrack(id){const box=document.getElementById(id);if(!box)return;
+  if(!TRACK){box.innerHTML=`<div class="stack"><div class="pagehead"><div class="eyebrow">JEE and NDA sections</div><h1>Only for the JEE and NDA sections</h1></div><div class="card"><p style="margin-top:0">This page is part of the JEE and NDA sections for droppers and exam-only students. Pick one on the class page.</p><button class="btn" data-go="classes">Open the class page</button></div></div>`;return}
+  if(id==="tsyl")tSyl(box);else if(id==="tplan")tPlan(box);else if(id==="tguide")tGuide(box);else if(id==="tssb")tSsb(box)}
+
+/* ----- exam dates & eligibility ----- */
+const TRKEL={jee:{
+  "2027":[1,1,"Taking Class 12 in 2027: you can take JEE Main 2027.","Allowed by the Class 12 rule (first time in 2027). You also need a top 2,50,000 rank in JEE Main 2027 and to meet the age rule."],
+  "2026":[1,1,"Class 12 in 2026: you can take JEE Main 2027.","Allowed by the Class 12 rule (first time in 2026). If you also took JEE Advanced 2026, 2027 is your second and last attempt."],
+  "2025":[1,0,"Passed Class 12 in 2025: you can take JEE Main 2027 (2025 is the earliest year allowed).","Not allowed if you first took Class 12 in 2025. One exception: if your board declared its 2024-25 results on or after 12 June 2025, read the brochure."],
+  "2024":[0,0,"Passed Class 12 in 2024 or earlier: not allowed for JEE Main 2027.","Not allowed."]}};
+const TRKRULES={jee:[["JEE Main 2027",["No age limit.","Class 12 passed in 2025 or 2026, or taking it in 2027.","Two sessions (January and April); your better score counts."]],
+    ["JEE Advanced 2027",["Be in the top 2,50,000 of JEE Main 2027 (B.E./B.Tech paper).","Born on or after 1 October 2002 (SC, ST and PwD: on or after 1 October 1997).","At most two attempts, in two years in a row.","First took Class 12 in 2026 or 2027, with Physics, Chemistry and Maths.","Not admitted to an IIT earlier (details in the brochure)."]]],
+  nda:[["NDA & NA (I) 2027",["Unmarried men and women.","Born from 1 July 2008 to 1 July 2011 (both dates included).","Army wing: Class 12 in any stream. Air Force, Navy and Naval Academy: Class 12 with Physics, Chemistry and Maths.","You can apply while you are in Class 12.","Apply only on upsconline.nic.in, by 22 December 2026, 6:00 PM."]],
+    ["NDA & NA (II) 2027",["Its own date-of-birth window comes in its notice on 12 May 2027: check it there."]]]};
+const TRKLINKS={jee:[["JEE (Main) · NTA","https://jeemain.nta.nic.in"],["JEE (Advanced) 2027","https://jeeadv.ac.in"],["JoSAA counselling","https://josaa.nic.in"]],
+  nda:[["UPSC","https://upsc.gov.in"],["UPSC online application","https://upsconline.nic.in"],["Indian Army","https://joinindianarmy.nic.in"],["Indian Navy","https://www.joinindiannavy.gov.in"]]};
+let TRKY="";
+function trkJeeRes(y){const r=TRKEL.jee[y];if(!r)return "";const L=(ok,t,x)=>`<li class="${ok?"ok":"no"}"><span aria-hidden="true">${ok?"✓":"✗"}</span><span><b>${t}</b> ${x}</span></li>`;
+  return `<ul class="trkres">${L(r[0],"JEE Main 2027:",r[2])}${L(r[1],"JEE Advanced 2027:",r[3])}</ul><p class="note">A quick check only. Read the official brochure before you fill the form.</p>`}
+function trkDobRes(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(v||""))return "";const ok=v>="2008-07-01"&&v<="2011-07-01",old=v<"2008-07-01";
+  return `<ul class="trkres"><li class="${ok?"ok":"no"}"><span aria-hidden="true">${ok?"✓":"✗"}</span><span><b>NDA & NA (I) 2027:</b> ${ok?"your date of birth is inside the window (1 July 2008 to 1 July 2011).":old?"born before 1 July 2008, so over the age limit for this exam.":"born after 1 July 2011, so under the age limit for this exam. A later NDA exam may fit."}</span></li></ul><p class="note">Only the date-of-birth rule is checked here; the notice has the other conditions.</p>`}
+function tGuide(box){const T=TRACK,cal=TRKCAL[T];
+  const rows=cal.map(x=>{const past=trkDays(x.e)<0,set=!x.apply&&exDates[x.ex]===x.d;return `<li class="${past?"past":""} ${x.apply?"apply":""}"><span class="tgn"><b>${x.n}</b><small>${x.t}</small></span><span class="tgd">${trkLeft(x)}</span>${!x.apply&&!past?`<button type="button" class="btn ghost small" data-trkdate="${x.ex}|${x.d}" aria-pressed="${set}">${set?"Countdown set ✓":"Use for countdown"}</button>`:""}</li>`}).join("");
+  const check=T==="jee"?`<label for="trkY">When did you first take the Class 12 board exam?</label><select id="trkY"><option value="">Choose a year</option>${[["2027","2027 (taking it now)"],["2026","2026"],["2025","2025"],["2024","2024 or earlier"]].map(([v,l])=>`<option value="${v}" ${TRKY===v?"selected":""}>${l}</option>`).join("")}</select><div id="trkRes" aria-live="polite">${trkJeeRes(TRKY)}</div>`
+    :`<label for="trkDob">Your date of birth (as in your Class 10 certificate)</label><input type="date" id="trkDob" min="2000-01-01" max="2016-12-31"><div id="trkRes" aria-live="polite"></div>`;
+  box.innerHTML=`<div class="stack">${trkHead("Exam dates & eligibility","The official 2027 dates and the rules for who can take the exam. Checked on 11 December 2026 from the official websites. Dates can change, so check the official site before you apply.")}
+  <div class="card"><h2>Official calendar</h2><ul class="tglist">${rows}</ul><p class="note" style="margin-bottom:0">“Use for countdown” puts that date on your Home countdown.</p></div>
+  <div class="card trkck"><h2>${T==="jee"?"Can I take JEE Main and Advanced in 2027?":"Does my age fit NDA (I) 2027?"}</h2>${check}</div>
+  ${TRKRULES[T].map(([h,L])=>`<div class="card"><h2>${h}: who can take it</h2><ul class="trkrules">${L.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}
+  <div class="card"><h2>Official websites</h2><ul class="reslist">${TRKLINKS[T].map(([n,u])=>`<li><span><b>${n}</b><br><small class="note">${u.replace(/^https:\/\/(www\.)?/,"")}</small></span><a class="btn ghost small" href="${u}" target="_blank" rel="noopener">Open</a></li>`).join("")}</ul><p class="note" style="margin-bottom:0">Pay fees and fill forms only on these sites. Ignore “direct link” messages on WhatsApp.</p></div></div>`}
+
+/* ----- drop-year roadmap ----- */
+const TRKPH={
+  c11:{t:"Class 11 syllabus",jee:["Physics: mechanics first (motion, laws of motion, work and energy, rotation, gravitation), then heat and waves","Chemistry: mole concept, atomic structure, bonding, equilibrium, organic basics (GOC), hydrocarbons","Maths: sets, trigonometry, sequences, P&C, binomial, straight lines, conics, limits","Every chapter: finish its course steps and the chapter test"],
+    nda:["Maths Class 11: sets, trigonometry, complex numbers, P&C, binomial, sequences, straight lines, conics, statistics","English for NDA: one chapter every three or four days","GK: one area a week (polity, geography, history, science)","Fitness: easy runs, three days a week"],ch:t=>t==="jee"?["phy11","chem11","math11"]:["math11","ndaeng"]},
+  c12:{t:"Class 12 syllabus",jee:["Physics: electrostatics, current, magnetism, EMI and AC, optics, modern physics","Chemistry: solutions, electrochemistry, kinetics, coordination compounds, organic reactions","Maths: calculus (the biggest part), vectors and 3D, matrices and determinants, probability","Keep Class 11 alive: one old chapter test every week"],
+    nda:["Maths Class 12: matrices, determinants, calculus, vectors, 3D, probability","GK: current events every day, static GK chapters","English: revise the rules, learn words every day","Fitness: four days a week"],ch:t=>t==="jee"?["phy","chem","math"]:["math","sgk"]},
+  hi:{t:"High-weight chapters first (Class 11 + 12)",jee:["Start with the ★ chapters in Full syllabus","One subject block a day: Physics → Chemistry → Maths","A chapter test after every chapter","One full mock every Sunday"],nda:["Start with the ★ Maths chapters in Full syllabus","English and GK every day","One Maths paper and one GAT paper a week","Fitness four days a week"],hi:1},
+  mock:{t:"Full mocks and previous papers",jee:["Two full mocks a week, with the real timing and marking","Spend as long on the analysis as on the test","Solve previous years' papers (Papers by year)","Re-do your Revision list every day"],nda:["One Maths paper and one GAT paper a week","Previous years' papers (Papers by year)","Re-do your Revision list every day","Practise the 2.4 km run four days a week"]},
+  sprint:{t:"Sprint: high-weight chapters and mocks",jee:["Only the ★ chapters you have not finished","Two full mocks a week","Formula sheets and key facts every day","No brand-new long topics now"],nda:["Only the ★ Maths chapters you have not finished","A GAT mini test every second day","Key facts and GK every day","No brand-new long topics now"],hi:1},
+  rev:{t:"Final revision",jee:["Formula sheets, key facts and flashcards","Revision list: re-do every wrong question","One mock every two or three days, at the real exam time","Sleep well and keep the same daily routine"],nda:["Maths formulas and key facts, GK flashcards","Revision list: re-do every wrong question","One Maths and one GAT paper every few days, at exam time","Sleep well; keep up light fitness"]}};
+const TRKGAP={jee:{"jee>jee":{t:"Between the two sessions",g:["Check your Session 1 score and the answer key on the NTA site","Finish the chapters you skipped","Three mocks a week and JEE Main papers by year","Keep two hours a day for Advanced-level problems"]},
+    "jee>jeeadv":{t:"JEE Advanced preparation",g:["Only if you are in the top 2,50,000 of JEE Main","Multi-correct, numerical and matching-list questions","Paper 1 and Paper 2 style mocks every week","Register for JEE Advanced on time on jeeadv.ac.in"]}},
+  nda:{"nda>nda":{t:"After NDA (I): SSB and the next attempt",g:["If you clear the written exam: prepare for the SSB interview (SSB & fitness page)","If not: NDA (II) is next, so keep studying (check that your age fits its notice)","Fitness every day","Read a newspaper every day for GK and the interview"]}}};
+function trkChaps(subs,hiOnly){return subs.filter(s=>CHAP[s]).flatMap(s=>CHAP[s].map((n,g)=>[s,g,n]).filter(([s2,g2])=>!hiOnly||trkHi(s2,g2)))}
+function trkPhases(){const T=TRACK,today=dateKey(trkD0()),up=(TRKCAL[T]||[]).filter(x=>!x.apply&&trkDays(x.e)>=0);if(!up.length)return null;
+  const P=[],add=(k,from,to,list,chs)=>{const n=Math.round((new Date(to+"T00:00:00")-new Date(from+"T00:00:00"))/864e5)+1;if(n>0)P.push({k,t:TRKPH[k]?TRKPH[k].t:k,from,to,n,goals:list,chs})};
+  const D=trkDays(up[0].d);
+  if(D>0){const segs=D>=150?[[.35,"c11"],[.35,"c12"],[.2,"mock"],[.1,"rev"]]:D>=60?[[.55,"hi"],[.3,"mock"],[.15,"rev"]]:D>=21?[[.65,"sprint"],[.35,"rev"]]:[[1,"rev"]];
+    let st=0;segs.forEach(([f,k],i)=>{const len=i===segs.length-1?D-st:Math.max(1,Math.round(D*f));const ph=TRKPH[k],subs=ph.ch?ph.ch(T):TRACKINFO[T].keys;
+      add(k,trkAdd(today,st),trkAdd(today,st+len-1),ph[T],(ph.ch||ph.hi)?trkChaps(subs,!!ph.hi):null);st+=len})}
+  up.forEach((x,i)=>{P.push({k:"exam",t:x.n,from:x.d,to:x.e,n:0,exam:1,goals:[x.t]});const nx=up[i+1];if(!nx)return;
+    const gp=(TRKGAP[T]||{})[x.ex+">"+nx.ex];if(!gp)return;let from=trkAdd(x.e,1);if(from<today)from=today;const to=trkAdd(nx.d,-1);if(to>=from){const n=Math.round((new Date(to+"T00:00:00")-new Date(from+"T00:00:00"))/864e5)+1;P.push({k:"gap",t:gp.t,from,to,n,goals:gp.g})}});
+  return P}
+const TRKWEEK={jee:["Monday to Saturday: three study blocks a day, one per subject, about 90 minutes each","Every day: 30 minutes on the Revision list (your mistakes)","Sunday: one full mock at the real exam time, then the analysis","Sleep 7–8 hours; take a short break every hour"],
+  nda:["Maths: two hours a day","English for NDA: 45 minutes · GK: one hour (newspaper + static GK)","Fitness: 45 minutes, early morning","Sunday: one Maths paper and one GAT paper"]};
+function tPlan(box){const T=TRACK,P=trkPhases(),today=dateKey(trkD0()),nx=trkNext(null);
+  const chips=chs=>chs&&chs.length?`<details class="trkchs"><summary>Chapters in this phase (${chs.length})</summary><div class="chiprow">${chs.map(([s,g,n])=>`<button type="button" class="trkchip" data-chgo="${s}|${g}|overview"><small>${trkCls(s)}</small>${escH(n)}${trkHi(s,g)?" ★":""}</button>`).join("")}</div></details>`:"";
+  const ph=P?P.map(p=>{const now=!p.exam&&p.from<=today&&p.to>=today,past=p.to<today;return `<li class="trkph ${p.exam?"exam":""} ${now?"now":""} ${past?"past":""}"><div class="trkph-h"><b>${p.t}</b><span>${p.exam?(p.from===p.to?trkFmt(p.from):trkFmt(p.from)+" – "+trkFmt(p.to)):trkFmt(p.from)+" – "+trkFmt(p.to)+" · "+p.n+" day"+(p.n===1?"":"s")}${now?" · <em>now</em>":""}</span></div>${p.exam?`<p class="note" style="margin:0">${p.goals[0]}</p>`:`<ul>${p.goals.map(g=>`<li>${g}</li>`).join("")}</ul>${chips(p.chs)}`}</li>`}).join(""):"";
+  box.innerHTML=`<div class="stack">${trkHead("Drop-year roadmap","Your time till the exam, cut into phases. It uses the official 2027 dates and moves on by itself as the days pass. For a day-by-day list of chapters, use My study plan.")}
+  ${P?`<div class="card trkplan-top"><div><b>${nx?trkLeft(nx):"—"}</b><span>${nx?"to "+nx.n:""}</span></div><div><b>${TRACKINFO[T].keys.filter(s=>CHAP[s]).reduce((a,s)=>a+CHAP[s].length,0)}</b><span>chapters in the syllabus</span></div><div class="row"><button type="button" class="btn small" data-go="myplan">Make my day-by-day plan</button><button type="button" class="btn ghost small" data-go="tsyl">Full syllabus</button></div></div>
+  <ol class="trkphases">${ph}</ol>`:`<div class="card"><p style="margin-top:0">The official dates for the next exams are not out yet. Set your own target date in My study plan.</p><button class="btn" data-go="myplan">My study plan</button></div>`}
+  <div class="card"><h2>A good week</h2><ul class="trkrules">${TRKWEEK[T].map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`}
+
+/* ----- full syllabus (Class 11 + 12) ----- */
+let TSYF="all";
+const TSYG={jee:[["Physics",["phy11","phy"]],["Chemistry",["chem11","chem"]],["Maths",["math11","math"]]],nda:[["Maths",["math11","math"]],["English for NDA (GAT)",["ndaeng"]],["General Knowledge (GAT)",["sgk"]]]};
+function trkSum(){const w=document.querySelector("#tsyl .tsyl");if(!w)return;const rows=[...w.querySelectorAll(".tsrow")],c={done:0,part:0,none:0};rows.forEach(r=>{if(c[r.dataset.st]!=null)c[r.dataset.st]++});
+  const left=rows.length-c.done-c.part-c.none,el=w.querySelector(".tssum");
+  if(el)el.innerHTML=`<b>${c.done}</b> of ${rows.length} chapters complete · <b>${c.part}</b> in progress · <b>${c.none}</b> not started${left?` <small class="note">(${left} still being counted)</small>`:""}`;
+  const bar=w.querySelector(".tsbar i");if(bar)bar.style.width=(rows.length?Math.round((c.done+c.part*.5)*100/rows.length):0)+"%";
+  w.querySelectorAll(".tsgrp").forEach(g=>{const r=[...g.querySelectorAll(".tsrow")],d=r.filter(x=>x.dataset.st==="done").length,h=g.querySelector(".tsgn");if(h)h.textContent=`${d} of ${r.length} complete`})}
+function tSyl(box){const T=TRACK,keys=[],F=[["all","All"],["hi","★ High weight"],["none","Not started"],["part","In progress"],["done","Complete"]];
+  const grp=TSYG[T].map(([t,subs])=>{const rows=trkChaps(subs,false);if(!rows.length)return "";
+    return `<div class="card tsgrp"><div class="today-h"><h2>${t}</h2><span class="note tsgn"></span></div><ul class="tslist">${rows.map(([s,g,n])=>{keys.push(s+"|"+g);const hi=trkHi(s,g);
+      return `<li class="tsrow" data-hi="${hi?1:0}" data-st=""><button type="button" class="tsbtn" data-chgo="${s}|${g}|overview" style="--c:${C(s)}"><span class="tscls">${trkCls(s)}</span><span class="tsn">${escH(n)}${hi?`<span class="tshi" title="High weight"> ★<span class="sr">high weight</span></span>`:""}</span><span class="tsp" data-cprog="${s}|${g}" data-cfmt="ab"></span></button></li>`}).join("")}</ul></div>`}).join("");
+  box.innerHTML=`<div class="stack">${trkHead("Full syllabus · Class 11 + 12",`Every chapter of the ${T==="jee"?"JEE":"NDA"} syllabus in one list. ★ marks chapters that are asked more often. The number on the right is how many course steps you have done; tap a chapter to open its course.`)}
+  <div class="tsyl" data-f="${TSYF}"><div class="card"><div class="tssum" aria-live="polite"></div><div class="bar tsbar" style="margin-top:8px"><i style="width:0%"></i></div>
+  <div class="pills" role="group" aria-label="Show chapters" style="margin:12px 0 0">${F.map(([k,l])=>`<button type="button" class="pill ${TSYF===k?"on":""}" style="--c:var(--tint)" data-tsf="${k}" aria-pressed="${TSYF===k}">${l}</button>`).join("")}</div></div>
+  ${grp}</div></div>`;
+  try{cprogShowKeys(keys)}catch(e){}trkSum()}
+
+/* ----- NDA: SSB interview and fitness ----- */
+let fitlog=store.get("bph_fit",{});
+const FITACT=[["run","2.4 km run"],["skip","Skipping"],["push","Push-ups"],["sit","Sit-ups"],["chin","Chin-ups"]];
+function fitWeek(){const t=trkD0(),dow=(t.getDay()+6)%7,mon=new Date(t);mon.setDate(t.getDate()-dow);return Array.from({length:7},(_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return dateKey(d)})}
+function fitGridHTML(){const wk=fitWeek(),today=dateKey(trkD0());let n=0,days=0;wk.forEach(d=>{const o=fitlog[d]||{},k=Object.keys(o).filter(a=>o[a]).length;n+=k;if(k)days++});
+  const dl=d=>new Date(d+"T00:00:00").toLocaleDateString("en-IN",{weekday:"short"}),dfull=d=>new Date(d+"T00:00:00").toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"short"});
+  return `<p class="note" style="margin-top:0" aria-live="polite"><b>This week:</b> ${n} ticks on ${days} day${days===1?"":"s"}.</p><div class="tablewrap" tabindex="0" role="region" aria-label="Fitness log for this week"><table class="fitgrid"><caption class="sr">Fitness log, this week</caption><thead><tr><th scope="col">Activity</th>${wk.map(d=>`<th scope="col" class="${d===today?"today":""}">${dl(d)}</th>`).join("")}</tr></thead><tbody>
+  ${FITACT.map(([a,l])=>`<tr><th scope="row">${l}</th>${wk.map(d=>{const on=!!(fitlog[d]&&fitlog[d][a]),fut=d>today;return `<td class="${d===today?"today":""}"><input type="checkbox" data-fit="${d}|${a}" aria-label="${l}, ${dfull(d)}" ${on?"checked":""} ${fut?"disabled":""}></td>`}).join("")}</tr>`).join("")}</tbody></table></div>`}
+function tSsb(box){if(TRACK!=="nda"){box.innerHTML=`<div class="stack">${trkHead("SSB interview & fitness","")}<div class="card"><p style="margin-top:0">This page is part of the NDA section.</p><button class="btn" data-go="classes">Change section</button></div></div>`;return}
+  const DAYS=[["Day 1 · Screening","Officer Intelligence Rating (OIR): verbal and non-verbal reasoning tests. Picture Perception and Discussion Test (PPDT): you see a hazy picture, write a story, then discuss it in a group. Only those screened in stay for the next days."],
+    ["Day 2 · Psychology tests","Thematic Apperception Test (TAT): stories on pictures. Word Association Test (WAT): a sentence for each word, a few seconds each. Situation Reaction Test (SRT): what you would do in short situations. Self Description (SD): what your parents, teachers, friends and you think of you."],
+    ["Days 3 and 4 · Group tasks (GTO)","Group discussion, group planning exercise, progressive group task, half group task, individual obstacles, command task, lecturette and final group task. They show how you lead, plan and work with others."],
+    ["Personal interview","On one of the days 2 to 4: about your family, studies, hobbies, the news and why you want to join. Keep it honest and match your answers to your application form."],
+    ["Day 5 · Conference","All the assessors meet you briefly and announce the result. Recommended candidates go on to the medical examination."]];
+  const PREP=["Read a newspaper every day: GK for the exam and talking points for the interview","Practise reasoning puzzles for the OIR test","Write two or three short stories on pictures each week, with a clear, positive ending","Speak for two minutes on a simple topic every day, in English and in Hindi","Be honest; the tests check the same qualities in many ways"];
+  const FIT=["Running 2.4 km in 15 minutes","Skipping","Push-ups and sit-ups: at least 20 each","Chin-ups: at least 8","Rope climbing: 3 to 4 metres"];
+  box.innerHTML=`<div class="stack">${trkHead("SSB interview & fitness","What comes after the written exam, the five days of the SSB interview, and a simple weekly fitness log.")}
+  <div class="card"><h2>From the written exam to the academy</h2><ol class="ssbflow"><li><b>Written exam</b><span>Maths 300 + GAT 600 = 900 marks</span></li><li><b>SSB interview</b><span>Five days, 900 marks. The Air Force flying branch also has a pilot aptitude test (CPSS).</span></li><li><b>Medical examination</b><span>For those recommended by the SSB</span></li><li><b>Final merit list</b><span>Written + SSB marks</span></li><li><b>Training</b><span>NDA, Khadakwasla (Pune), or the Indian Naval Academy</span></li></ol></div>
+  <div class="card"><h2>The SSB in five days</h2><div class="ssbdays">${DAYS.map(([h,d])=>`<div class="ssbday"><b>${h}</b><p>${d}</p></div>`).join("")}</div></div>
+  <div class="card"><h2>Get SSB-ready while you study</h2><ul class="trkrules">${PREP.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+  <div class="card"><h2>Fitness: UPSC's advice</h2><p class="note" style="margin-top:0">The NDA notice advises candidates to keep fit, for example:</p><ul class="trkrules">${FIT.map(x=>`<li>${x}</li>`).join("")}</ul><p class="note" style="margin-bottom:0">Build up slowly. Stop if something hurts, and ask a doctor or a coach if you are unsure.</p></div>
+  <div class="card"><h2>Fitness log</h2><div id="fitBox">${fitGridHTML()}</div></div></div>`}
+
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.trkdate){const [ex,dt]=d.trkdate.split("|");if(EXAMS[ex]&&/^\d{4}-\d{2}-\d{2}$/.test(dt)){exDates[ex]=dt;store.set("bph_exdates",exDates);try{renderAllX()}catch(_){}const box=document.getElementById("tguide");if(box)tGuide(box);const nb=document.querySelector(`[data-trkdate="${d.trkdate}"]`);if(nb)nb.focus()}}
+  if(d.tsf){TSYF=d.tsf;const w=document.querySelector("#tsyl .tsyl");if(w)w.dataset.f=TSYF;document.querySelectorAll("#tsyl [data-tsf]").forEach(x=>{const on=x.dataset.tsf===TSYF;x.classList.toggle("on",on);x.setAttribute("aria-pressed",String(on))})}});
+document.addEventListener("change",e=>{const t=e.target;if(!t)return;
+  if(t.id==="trkY"){TRKY=t.value;const r=document.getElementById("trkRes");if(r)r.innerHTML=trkJeeRes(TRKY)}
+  if(t.id==="trkDob"){const r=document.getElementById("trkRes");if(r)r.innerHTML=trkDobRes(t.value)}
+  if(t.dataset&&t.dataset.fit){const [dt,a]=t.dataset.fit.split("|");fitlog=store.get("bph_fit",{});const o=fitlog[dt]||{};if(t.checked)o[a]=1;else delete o[a];if(Object.keys(o).length)fitlog[dt]=o;else delete fitlog[dt];store.set("bph_fit",fitlog);
+    const fb=document.getElementById("fitBox");if(fb){const p=fb.querySelector("p");const tmp=document.createElement("div");tmp.innerHTML=fitGridHTML();const np=tmp.querySelector("p");if(p&&np)p.innerHTML=np.innerHTML}}});
+
 /* ---------- AI SAATHI: AI study helper ----------
    The app asks /api/ai on the website. That small server function holds the AI key; the app never sees it.
    Rules kept here: one-time note + tick before first use, 20 questions a day per phone, every answer labelled AI,
@@ -2907,7 +3082,7 @@ function aiStatus(force){const done=st=>{aiAfter();return st};
   if(AIS.pend)return AIS.pend;
   const v=aiVercel();
   AIS.pend=fetch("/api/ai",{cache:"no-store",headers:{Accept:"application/json"}}).then(r=>{
-      if(!/json/.test(r.headers.get("content-type")||""))return {on:false,why:v?"setup":"notsite"};
+      if(!/json/.test(r.headers.get("content-type")||""))return {on:false,why:v?(r.status===404?"nofile":"down"):"notsite"};
       return r.json().then(j=>j&&typeof j==="object"?{on:!!j.on,why:j.on?"":String(j.why||"down"),model:String(j.model||"").slice(0,40)}:{on:false,why:"down"},()=>({on:false,why:v?"down":"notsite"}))},
     ()=>({on:false,why:navigator.onLine===false?"offline":v?"down":"notsite"}))
     .then(st=>{AIS.pend=null;return done(aiSetSt(st,st.why==="offline"))});
@@ -3047,14 +3222,19 @@ function aiFormHTML(tab){const off=aiLeft()<=0?" disabled":"",go=(m,t)=>`<div cl
     <div class="row"><label for="aiPH">Roz kitne ghante? <select id="aiPH">${[1,2,3,4,5,6,8,10].map(n=>`<option value="${n}" ${n===hrs?"selected":""}>${n}</option>`).join("")}</select></label><label for="aiPD">Kitne din ka plan? <select id="aiPD">${[3,5,7].map(n=>`<option value="${n}" ${n===dy?"selected":""}>${n} din</option>`).join("")}</select></label></div>
     <label for="aiPI">Apne din ke baare mein batao (optional)</label><textarea id="aiPI" rows="3" maxlength="1500" placeholder="Jaise: School 8 se 2 baje tak, tuition 5 se 7. Physics numericals mein dikkat hoti hai.">${escH(aiF("aiPI"))}</textarea>${go("plan","Plan banao")}
     <p class="note" style="margin:0">Poore exam tak ka chapter-wise plan: <button type="button" class="linkbtn" data-go="myplan">My study plan</button></p>`}
+const AIFIX={nofile:`Website par <code>api/ai.js</code> file nahi mili. GitHub par <code>api</code> naam ke folder ke andar <code>ai.js</code> (aur <code>social.js</code>) daalo, kyunki Vercel server files sirf wahin se chalata hai. <b>Computer se:</b> <b>Add file → Upload files</b> par zip ka poora <code>api</code> folder drag karo → <b>Commit changes</b>. <b>Phone se:</b> <b>Add file → Create new file</b>, naam <code>api/readme.txt</code> likho (<code>/</code> likhne se folder banta hai), kuch bhi likh kar <b>Commit changes</b>; phir naye <code>api</code> folder mein jaakar <b>Add file → Upload files</b> se <code>ai.js</code> aur <code>social.js</code> chuno → <b>Commit changes</b>. 1–2 minute baad yahan <b>Phir check karo</b> dabao.`,
+  setup:`<code>api/ai.js</code> mil gayi ✓. Ab Cloudflare ki 2 cheezein chahiye (Cloudflare ka free account koi bada/adult banaye): Vercel → <b>Settings → Environment Variables</b> mein <code>CF_ACCOUNT_ID</code> aur <code>CF_API_TOKEN</code> daalo, phir <b>Deployments → ⋯ → Redeploy</b>.`,
+  key:`Vercel mein keys hain, par Cloudflare unhe nahi maan raha. Account ID (32 akshar) aur token dobara copy karke Vercel mein daalo (aage-peeche space nahi), phir <b>Redeploy</b>.`,
+  model:`Cloudflare par AI model nahi mila. Vercel mein <code>AI_MODEL</code> naam ka variable ho to hata do, phir <b>Redeploy</b>.`};
+function aiFixHTML(why){const f=AIFIX[why];return f?`<details class="aifix"><summary>App banane walon ke liye: kya baaki hai?</summary><p>${f}</p><p class="note">Poora tareeka: README mein "AI Saathi setup". Token kabhi chat, GitHub ya WhatsApp par mat bhejna.</p></details>`:""}
 function aiOffHTML(why){const T={setup:["AI Saathi jald aa raha hai","AI abhi chalu nahi hua hai. App banane wale ise set up kar rahe hain. Tab tak Notes, NCERT corner aur Question bank ka use karo."],
   paused:["AI Saathi abhi band hai","App banane walon ne AI ko kuch der ke liye band kiya hai. Baaki app chal raha hai."],
   notsite:["AI sirf website par chalta hai",`Ye copy internet wali website nahi hai, isliye isme AI nahi chal sakta. AI ke liye kholo: <a href="https://${MAINHOST}/#ai" target="_blank" rel="noopener">${MAINHOST}</a>`],
   offline:["Internet nahi hai","AI ke liye internet chahiye. Baaki app bina internet ke chalta rahega."],
   quota:["Aaj ka free AI khatam","Aaj sab students ne milkar free AI ka poora hissa use kar liya. Kal subah 5:30 baje se phir chalega."],
   key:["AI se jud nahi paa rahe","App banane walon ko bata do (code: key)."],model:["AI model nahi mil raha","App banane walon ko bata do (code: model)."],
-  busy:["AI abhi busy hai","Ek minute baad phir try karo."],down:["AI service abhi nahi mil rahi","Thodi der baad phir try karo."]}[why]||["AI service abhi nahi mil rahi","Thodi der baad phir try karo."];
-  return `<div class="card aioff"><h2>${T[0]}</h2><p>${T[1]}</p>${why==="notsite"?"":`<button type="button" class="btn ghost small" data-aicheck="1">Phir check karo</button>`}</div>`}
+  busy:["AI abhi busy hai","Ek minute baad phir try karo."],down:["AI service abhi nahi mil rahi","Thodi der baad phir try karo."]}[why==="nofile"?"setup":why]||["AI service abhi nahi mil rahi","Thodi der baad phir try karo."];
+  return `<div class="card aioff"><h2>${T[0]}</h2><p>${T[1]}</p>${aiFixHTML(why)}${why==="notsite"?"":`<button type="button" class="btn ghost small" data-aicheck="1">Phir check karo</button>`}</div>`}
 const AIUSE=`<div class="card"><h2>Kya kar sakte ho</h2><ul class="aitips"><li><b>Doubt poochho:</b> kisi bhi chapter ka sawaal, apni bhasha mein.</li><li><b>Question samjhao:</b> Practice, Question bank, NCERT corner aur tests mein har answer ke neeche <b>✨ AI se samjho</b> button hai.</li><li><b>Mera answer check karo:</b> likhne wale questions mein apna answer likho; AI marks, kami aur behtar answer batayega.</li><li><b>Study plan banao:</b> tumhare exam dates aur weak chapters ke hisaab se agle kuch din ka plan.</li><li>AI galti kar sakta hai. Exam ke liye NCERT book aur teacher ki baat sabse upar.</li></ul></div>`;
 function renderAI(){const box=document.getElementById("aiBox");if(!box)return;
   if(!AIS.st){box.innerHTML=`<div class="card"><p class="note" role="status" style="margin:0">AI ka status dekh rahe hain…</p></div>`;aiStatus();return}
@@ -3108,6 +3288,665 @@ document.addEventListener("input",e=>{const t=e.target;if(!t||!t.id)return;if(/^
 window.addEventListener("online",()=>{if(AIS.st&&!AIS.st.on&&AIS.st.why==="offline")aiStatus(true)});
 setTimeout(()=>{try{aiStatus()}catch(e){}},1500);
 
+
+/* ================= ENGAGEMENT: study time + daily goal, Study Session rounds, XP / levels / missions / medals for every class, celebrations =================
+   Study time counts only while the student is really studying: a study page is open and on screen and they touched, typed or scrolled in the
+   last 2.5 minutes, or a test, a mock or a study-session round is running, or the Focus timer runs. Menus, games, breaks and idle time do not count.
+   Healthy by design: rounds of 25 or 50 minutes with a break after each, a longer break after 4 rounds, a sleep notice after 11 pm.
+   No streak-loss fear, no notifications at night, no endless feed. */
+let TIMEST=store.get("bph_time",{});if(!TIMEST||typeof TIMEST!=="object"||Array.isArray(TIMEST))TIMEST={};
+const GOALS=[60,90,120,180,240,300,360];
+function GOALM(){const v=+store.get("bph_goal",120);return GOALS.includes(v)?v:120}
+function timeOn(k){const r=TIMEST[k];return r&&typeof r==="object"&&typeof r.t==="number"&&r.t>0?r.t:0}
+function timeToday(){try{return timeOn(todayKey())}catch(e){return 0}}
+const minOf=sec=>Math.floor((sec||0)/60);
+const niceDate=k=>{try{return new Date(k+"T12:00:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})}catch(e){return k}};
+/* pages that never count: start screens, menus and hubs, settings, games, results and reports */
+const TNO=new Set(["gate","classes","streams","modes","account","about","relax","fun","links","me","corner","report","stats","stime","examinfo","tguide","results","skills","tips","home","xhome","learn","practice","revise"]);
+let TACT=Date.now(),TLAST=Date.now(),TSEC=0,TBEST={k:null,v:0};
+function tAct(){TACT=Date.now()}
+["pointerdown","keydown","touchstart","wheel"].forEach(ev=>document.addEventListener(ev,tAct,{passive:true,capture:true}));
+window.addEventListener("scroll",tAct,{passive:true});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")tTick(true);else{TLAST=Date.now();TACT=Date.now()}});
+function tBusy(){try{return !!((EX&&!EX.submitted)||(MK&&!MK.done)||(SS&&SS.on&&SS.step<4))}catch(e){return false}}
+function tSubj(pg){try{if(FT.running&&SUBJ[FT.s])return FT.s;if(EX&&!EX.submitted&&SUBJ[EX.s])return EX.s;
+  if(MK&&!MK.done&&MK.qs&&MK.qs[MK.cur]&&SUBJ[MK.qs[MK.cur].s])return MK.qs[MK.cur].s;
+  if(SS&&SS.on&&SUBJ[SS.s]&&(pg==="sess"||pg==="chapter"))return SS.s;if(pg==="chapter"&&SUBJ[CHS.s])return CHS.s;if(SUBJ[pg])return pg;
+  if(cur&&typeof cur==="object"&&SUBJ[cur[pg]])return cur[pg]}catch(e){}return "_"}
+function tSave(){const ks=Object.keys(TIMEST).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).sort();while(ks.length>400)delete TIMEST[ks.shift()];store.set("bph_time",TIMEST)}
+function tBestBefore(k){if(TBEST.k!==k){TBEST={k,v:Object.keys(TIMEST).filter(d=>d!==k).reduce((m,d)=>Math.max(m,timeOn(d)),0)}}return TBEST.v}
+function tTick(flush){const now=Date.now(),dt=Math.round((now-TLAST)/1000);TLAST=now;if(dt<=0)return;
+  const pg=curPage(),vis=flush===true||document.visibilityState!=="hidden";let on=false;
+  try{on=FT.running||(vis&&!(SS&&SS.on&&SS.step===5)&&((tBusy()&&now-TACT<600000)||(ttsBusy()&&now-TACT<1800000)||(vidBusy()&&now-TACT<2700000)||(!TNO.has(pg)&&now-TACT<150000)))}catch(e){}
+  const add=Math.min(dt,FT.running&&!vis?70:30),k=todayKey();try{hcTick(on,on?add:Math.min(dt,600))}catch(e){}
+  if(!on)return;let r=TIMEST[k];if(!r||typeof r!=="object")r=TIMEST[k]={t:0,s:{}};
+  if(typeof r.t!=="number")r.t=0;if(!r.s||typeof r.s!=="object")r.s={};
+  const sj=tSubj(pg),before=r.t;r.t+=add;r.s[sj]=(r.s[sj]||0)+add;tSave();
+  TSEC+=add;let m=0;while(TSEC>=60){TSEC-=60;m++}
+  if(m)try{const t=xpDay();t.min=(t.min||0)+m;xpAdd(m,"",true)}catch(e){}
+  try{tCheck(k,before,r.t)}catch(e){}
+  try{if(pg==="home"||pg==="xhome")engPaint();else if(pg==="stime"&&m)renderStime(true)}catch(e){}}
+function tCheck(k,b,a){const g=GOALM()*60;
+  if(b<g&&a>=g&&!XP9.once[k+"|goal"]){XP9.once[k+"|goal"]=1;xpSave();celebrate({ic:"🎯",t:"Daily goal done!",s:fmtMin(GOALM())+" of study today. Great work: take a proper break.",big:1})}
+  const best=tBestBefore(k);if(best>=1800&&b<=best&&a>best&&!XP9.once[k+"|best"]){XP9.once[k+"|best"]=1;xpSave();celebrate({ic:"🏆",t:"New record!",s:"Your longest study day so far: "+fmtMin(minOf(a))})}}
+setInterval(tTick,10000);
+
+/* ---------- medals for each chapter course: Bronze = half the steps, Silver = all steps, Gold = all steps + 80% ---------- */
+const MEDN=["","Bronze","Silver","Gold"],MEDI=["","🥉","🥈","🥇"],MEDXP=[0,30,80,150];
+let MEDAL=store.get("bph_medal",{});if(!MEDAL||typeof MEDAL!=="object"||Array.isArray(MEDAL))MEDAL={};
+function medalOf(s,g){const v=MEDAL[s+"|"+g],l=v&&typeof v==="object"?+v.l||0:+v||0;return Math.max(0,Math.min(3,l))}
+function medalLevel(s,g,P){if(!P||!P.n||P.d*2<P.n)return 0;if(P.d<P.n)return 1;
+  const best=chTests(s,g).reduce((a,h)=>Math.max(a,h.max?h.got/h.max:0),0),a=att[s+"|"+CHAP[s][g]]||[0,0];
+  return best>=.8||(a[1]>=20&&a[0]>=a[1]*.8)?3:2}
+function medalHTML(s,g){const m=medalOf(s,g);return m?`<span class="medal m${m}"><span aria-hidden="true">${MEDI[m]}</span> ${MEDN[m]} medal</span>`:""}
+function medalNext(s,g,P){const m=medalOf(s,g);if(!P||!P.n)return "";if(m>=3)return "🥇 Gold medal: you have mastered this chapter.";
+  if(m===2)return "Next: 🥇 Gold. Score 80% in the chapter test, or get 80% right over 20 practice questions.";
+  if(m===1)return `Next: 🥈 Silver. Finish all ${P.n} steps.`;const need=Math.max(1,Math.ceil(P.n/2)-P.d);return `Next: 🥉 Bronze. Finish ${need} more step${need>1?"s":""}.`}
+/* rewards each newly finished course step (+15 XP), a finished chapter (+100 XP) and a new medal, once each, then celebrates */
+function engSync(s,g,P){try{if(!s||!SUBJ[s]||!CHAP[s]||!CHAP[s][g])return;const key=s+"|"+g;if(!P){if(!CSC[key])return;P=chProg(s,g)}if(!P||!P.n)return;
+  const E=XP9.ever,first=!E["seen|"+key],t0=new Date().setHours(0,0,0,0),cr=course[key]||{};E["seen|"+key]=1;let steps=0,live=0;
+  P.st.forEach((k,i)=>{if(P.dn[i]&&!E["st|"+key+"|"+k]){E["st|"+key+"|"+k]=1;steps++;if(!first||(typeof cr[k]==="number"&&cr[k]>=t0))live++}});
+  const full=P.d===P.n&&!E["ch|"+key];if(full)E["ch|"+key]=1;
+  const was=medalOf(s,g),now=medalLevel(s,g,P);let mxp=0;
+  if(now>was){for(let l=was+1;l<=now;l++)mxp+=MEDXP[l];MEDAL[key]={l:now,at:Date.now()};store.set("bph_medal",MEDAL)}
+  if(live){const t=xpDay();t.step=(t.step||0)+live}
+  const total=steps*15+(full?100:0)+mxp;if(total)xpAdd(total,"");else xpSave();
+  if(now>was){celebrate({ic:MEDI[now],t:MEDN[now]+" medal!",s:SUBJ[s].name+" · "+CHAP[s][g],big:now===3});
+    if(curPage()==="chapter"&&CHS.s===s&&+CHS.g===g)setTimeout(()=>{try{renderChapter(true)}catch(e){}},0)}
+  else if(full&&!first)celebrate({ic:"🎉",t:"Chapter complete!",s:CHAP[s][g]})}catch(e){console.warn(e)}}
+function engAfterAttempt(s,chn){try{const g=CHAP[s]?CHAP[s].indexOf(chn):-1;if(g>=0&&CSC[s+"|"+g])engSync(s,g)}catch(e){}}
+function engTest(p){try{xpAdd(40+(p>=.8?40:0),"test")}catch(e){}}
+
+/* ---------- celebrations: a small card at the top, confetti (not with reduced motion), a soft chime and a buzz on Android ---------- */
+var CELQ=[],CELON=false;
+function sndOn(){return store.get("bph_snd",1)!==0}
+function celebrate(o){if(!o)return;CELQ.push(o);if(CELQ.length>4)CELQ.splice(0,CELQ.length-4);if(!CELON)celNext()}
+function celNext(){if(document.getElementById("nudge")&&CELQ.length){CELON=true;setTimeout(()=>{CELON=false;celNext()},1500);return}const o=CELQ.shift();if(!o){CELON=false;return}CELON=true;const host=document.querySelector("main")||document.body;
+  let live=document.getElementById("celLive");if(!live){live=document.createElement("p");live.id="celLive";live.className="vh";live.setAttribute("role","status");host.appendChild(live)}
+  const old=document.getElementById("celeb");if(old)old.remove();
+  const el=document.createElement("div");el.id="celeb";el.className="celeb"+(o.big?" big":"");
+  el.innerHTML=`<div class="celcard"><span class="celic" aria-hidden="true">${o.ic||"🎉"}</span><span class="celtx"><b>${escH(o.t)}</b>${o.s?`<small>${escH(o.s)}</small>`:""}</span><button type="button" class="celx" aria-label="Close message">✕</button></div>`;
+  host.appendChild(el);live.textContent="";setTimeout(()=>{live.textContent=o.t+(o.s?". "+o.s:"")},60);
+  if(!RMOT())confetti(o.big?150:80);
+  if(sndOn()){chime(!!o.big);try{if(navigator.vibrate&&navigator.userActivation&&navigator.userActivation.hasBeenActive)navigator.vibrate(o.big?[40,60,40,60,90]:[30,50,30])}catch(e){}}
+  let done=false;const esc=e=>{if(e.key==="Escape")close()};
+  const close=()=>{if(done)return;done=true;document.removeEventListener("keydown",esc,true);el.classList.add("out");setTimeout(()=>{el.remove();celNext()},RMOT()?0:220)};
+  document.addEventListener("keydown",esc,true);el.querySelector(".celx").addEventListener("click",close);setTimeout(close,o.big?4200:3200)}
+function confetti(n){try{const c=document.createElement("canvas");c.className="confetti";c.setAttribute("aria-hidden","true");const W=innerWidth,H=innerHeight,dpr=Math.min(2,window.devicePixelRatio||1);
+  c.width=W*dpr;c.height=H*dpr;document.body.appendChild(c);const x=c.getContext("2d");x.scale(dpr,dpr);
+  const cols=["#22e1ff","#a855f7","#f472b6","#ffd23f","#4ade80","#ff9f43"],P=[];
+  for(let i=0;i<n;i++)P.push({x:W/2+(Math.random()-.5)*Math.min(W,520)*.5,y:Math.min(150,H*.2),vx:(Math.random()-.5)*10,vy:-Math.random()*9-3,s:5+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.35,c:cols[i%cols.length]});
+  const t0=performance.now(),D=1900,step=t=>{const k=(t-t0)/D;x.clearRect(0,0,W,H);
+    P.forEach(p=>{p.vy+=.28;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.globalAlpha=Math.max(0,1-k*k);x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});
+    if(k<1&&c.isConnected)requestAnimationFrame(step);else c.remove()};requestAnimationFrame(step);setTimeout(()=>c.remove(),D+600)}catch(e){}}
+function chime(big){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const A=window.__ACX=window.__ACX||new AC();if(A.state==="suspended"&&A.resume)A.resume().catch(()=>{});
+  const t=A.currentTime+.03,notes=big?[523.25,659.25,783.99,1046.5]:[659.25,783.99,1046.5];
+  notes.forEach((f,i)=>{const o=A.createOscillator(),gn=A.createGain(),at=t+i*.11;o.type="triangle";o.frequency.value=f;gn.gain.setValueAtTime(0,at);gn.gain.linearRampToValueAtTime(.07,at+.02);gn.gain.exponentialRampToValueAtTime(.0008,at+.5);o.connect(gn);gn.connect(A.destination);o.start(at);o.stop(at+.55)})}catch(e){}}
+
+/* ---------- Home card: today's goal ring, level, XP, missions, Start study session ---------- */
+function missHTML(t){return `<ul class="m9miss egmiss">${MISS().map(([id,l,f,b,h])=>{const ok=f(t),lab=typeof l==="function"?l():l;return `<li class="${ok?"done":""}"><span class="m9chk" aria-hidden="true">${ok?"✅":"⬜"}</span><span><b>${lab}</b><small>${h} · +${b} XP${ok?" · done":""}</small></span></li>`}).join("")}</ul>`}
+function gRing(p,sz,sw,col){const r=(sz-sw)/2,c=2*Math.PI*r,h=sz/2;return `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true"><circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="var(--surface-2)" stroke-width="${sw}"/><circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${(c*(1-Math.min(100,p)/100)).toFixed(2)}" transform="rotate(-90 ${h} ${h})"/></svg>`}
+function hmShort(m){return m<60?m+"m":Math.floor(m/60)+"h"+(m%60?" "+(m%60)+"m":"")}
+function goalRingHTML(sz){const g=GOALM(),sec=timeToday(),m=minOf(sec),p=Math.min(100,Math.round(sec*100/(g*60))),done=p>=100;
+  return `<div class="egring${done?" done":""}" role="img" aria-label="Studied ${fmtMin(m)} of your ${fmtMin(g)} goal today">${gRing(p,sz||96,9,done?"var(--good)":"var(--hl)")}<span class="egrt" aria-hidden="true"><b>${hmShort(m)}</b><small>of ${hmShort(g)}</small></span></div>`}
+function engCardHTML(){const on=!!(SS&&SS.on),rt=xpDay().rnd||0,sb=`<button type="button" class="btn" data-go="sess">${on?"▶ Continue session":"▶ Start study session"}</button>`;
+  if(CLS==="9")return `<div class="card engcard eg9"><div class="egtop">${goalRingHTML(84)}<div class="eglv"><b class="egh">Aaj ki padhai</b><small>${rt?rt+" round"+(rt>1?"s":"")+" done today · ":""}Learn → practice → quiz → fix, then a break</small><div class="row egbtns">${sb}<button type="button" class="btn ghost small" data-go="stime">Study time</button></div></div></div></div>`;
+  const L=lv9(XP9.t),t=xpDay();
+  return `<div class="card engcard"><div class="egtop">${goalRingHTML(96)}<div class="eglv"><div class="eglvh"><span class="egav" aria-hidden="true">${L.ic}</span><div><b>Level ${L.i+1} · ${escH(L.name)}</b><small><b class="num">${XP9.t.toLocaleString("en-IN")}</b> XP · +${t.xp.toLocaleString("en-IN")} today</small></div></div>
+  <div class="bar egbar" role="progressbar" aria-label="Progress to the next level" aria-valuenow="${L.pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${L.pct}%"></i></div><small class="egnext">${L.to?`${(L.to-XP9.t).toLocaleString("en-IN")} XP to ${L.next}`:""}</small></div></div>
+  <h3 class="m9h">Aaj ke missions</h3>${missHTML(t)}
+  <div class="row egbtns">${sb}<button type="button" class="btn ghost small" data-go="stime">Study time &amp; goal</button>${rt?`<span class="note" style="margin:0">${rt} round${rt>1?"s":""} today</span>`:""}</div></div>`}
+function renderEng(){const b=document.getElementById("engBox");if(b)b.innerHTML=engCardHTML()}
+function engPaint(){["engBox","engBoxX"].forEach(id=>{const b=document.getElementById(id);if(!b||!b.offsetParent||b.contains(document.activeElement))return;b.innerHTML=engCardHTML()})}
+
+/* ---------- Study time & goal page: goal ring, last 7 days, 12-week calendar, records, weekly report ---------- */
+function stDays(n){const out=[],d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-(n-1));for(let i=0;i<n;i++){out.push({k:dateKey(d),d:new Date(d)});d.setDate(d.getDate()+1)}return out}
+function stBarsHTML(days,g){const vals=days.map(x=>minOf(timeOn(x.k))),mx=Math.max(g,60,...vals)*1.18,tk=todayKey(),pc=v=>(v*100/mx).toFixed(1);
+  const lab=`Minutes studied in the last 7 days: ${days.map((x,i)=>x.d.toLocaleDateString("en-IN",{weekday:"short"})+" "+fmtMin(vals[i])).join(", ")}. Daily goal ${fmtMin(g)}.`;
+  return `<div class="stbars" role="img" aria-label="${lab}"><div class="stplot"><div class="stgoal-l" style="bottom:${pc(g)}%"><span>goal ${hmShort(g)}</span></div>${days.map((x,i)=>{const v=vals[i];return `<div class="stcol" style="--h:${pc(v)}%">${v?`<span class="stv">${hmShort(v)}</span>`:""}<i class="stb${v>=g?" ok":""}"></i></div>`}).join("")}</div><div class="stdays">${days.map(x=>`<span>${x.k===tk?"Today":x.d.toLocaleDateString("en-IN",{weekday:"short"})}</span>`).join("")}</div></div>`}
+function stHeatHTML(g){const today=new Date();today.setHours(12,0,0,0);const dow=(today.getDay()+6)%7,start=new Date(today);start.setDate(start.getDate()-dow-77);
+  let cells="",days=0,sum=0,bk=null,bv=0;
+  for(let w=0;w<12;w++)for(let r=0;r<7;r++){const d=new Date(start);d.setDate(start.getDate()+w*7+r);if(d>today){cells+=`<i class="hm f"></i>`;continue}
+    const k=dateKey(d),v=timeOn(k),lv=v<60?0:v<g*15?1:v<g*30?2:v<g*60?3:4;sum+=v;if(v>=60){days++;if(v>bv){bv=v;bk=k}}
+    cells+=`<i class="hm l${lv}" title="${niceDate(k)}: ${v>=60?fmtMin(minOf(v)):"no study"}"></i>`}
+  const lab=`Last 12 weeks: you studied on ${days} day${days===1?"":"s"}, ${fmtMin(minOf(sum))} in all.${bk?" Best day: "+niceDate(bk)+", "+fmtMin(minOf(bv))+".":""}`;
+  return `<div class="hmwrap"><div class="hmdays" aria-hidden="true"><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span>Sun</span></div><div class="hmgrid" role="img" aria-label="${lab}">${cells}</div></div><p class="note" style="margin:8px 0 6px">${lab}</p><div class="hmkey" aria-hidden="true">Less <i class="hm l0"></i><i class="hm l1"></i><i class="hm l2"></i><i class="hm l3"></i><i class="hm l4"></i> More · green = goal met</div>`}
+function stWeekHTML(){const D=stDays(7),by={};let tot=0;D.forEach(x=>{const r=TIMEST[x.k];if(r&&r.s&&typeof r.s==="object")Object.entries(r.s).forEach(([k,v])=>{if(typeof v!=="number")return;by[k]=(by[k]||0)+v;tot+=v})});
+  const rows=Object.entries(by).filter(([,v])=>v>=30).sort((a,b)=>b[1]-a[1]),mx=rows.length?rows[0][1]:1;let qn=0,qc=0,xp=0,steps=0,rnd=0;
+  D.forEach(x=>{const q=qlog[x.k];if(q){qn+=q.n||0;qc+=q.c||0}const d=XP9.d[x.k];if(d){xp+=d.xp||0;steps+=d.step||0;rnd+=d.rnd||0}});
+  const wk=Date.now()-7*864e5,md=[0,0,0,0];Object.values(MEDAL).forEach(v=>{if(v&&typeof v==="object"&&v.at>=wk&&v.l>=1&&v.l<=3)md[v.l]++});
+  const nm=k=>k==="_"?"Other study pages":SUBJ[k]?SUBJ[k].name:"Other subjects";
+  return `<div class="card"><h2>This week's report</h2><p class="note">Last 7 days: ${D[0].d.toLocaleDateString("en-IN",{day:"numeric",month:"short"})} to today.</p>
+  <div class="tiles strep"><div class="tile"><b>${hmShort(minOf(tot))}</b><span>study time</span></div><div class="tile"><b>${qn}</b><span>question${qn===1?"":"s"}${qn?` · ${Math.round(qc*100/qn)}% right`:""}</span></div><div class="tile"><b>${xp.toLocaleString("en-IN")}</b><span>XP earned</span></div><div class="tile"><b>${steps}</b><span>course step${steps===1?"":"s"} finished</span></div><div class="tile"><b>${rnd}</b><span>study round${rnd===1?"":"s"}</span></div><div class="tile"><b>${md[1]+md[2]+md[3]}</b><span>new medals${md[3]?" · 🥇 "+md[3]:""}${md[2]?" · 🥈 "+md[2]:""}${md[1]?" · 🥉 "+md[1]:""}</span></div></div>
+  <h3 class="sth3">Time by subject</h3>${rows.length?`<ul class="stsub">${rows.map(([k,v])=>`<li style="--c:${SUBJ[k]?C(k):"var(--muted)"}"><span>${escH(nm(k))}</span><span class="bar" aria-hidden="true"><i style="width:${Math.max(3,Math.round(v*100/mx))}%"></i></span><b>${fmtMin(minOf(v))}</b></li>`).join("")}</ul>`:`<p class="note">No study time yet this week. Start a study session from Home.</p>`}</div>`}
+function renderStime(soft){const box=document.getElementById("stBox");if(!box)return;if(soft&&box.contains(document.activeElement)&&document.activeElement!==document.body)return;
+  const g=GOALM(),sec=timeToday(),all=Object.keys(TIMEST).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)),
+    best=all.reduce((a,k)=>timeOn(k)>a.v&&timeOn(k)>=60?{k,v:timeOn(k)}:a,{k:null,v:0}),total=all.reduce((a,k)=>a+timeOn(k),0),
+    w7=stDays(7).reduce((a,x)=>a+timeOn(x.k),0),p7=stDays(14).slice(0,7).reduce((a,x)=>a+timeOn(x.k),0),met=stDays(30).filter(x=>timeOn(x.k)>=g*60).length,dm=minOf(w7)-minOf(p7);
+  box.innerHTML=`<div class="two"><div class="card stgoal"><h2>Today</h2><div class="stg-top">${goalRingHTML(120)}<div><p class="stg-big"><b>${fmtMin(minOf(sec))}</b> of ${fmtMin(g)}</p><p class="note" style="margin:4px 0 0">${sec>=g*60?"Goal done! 🎉 Rest well tonight.":fmtMin(Math.max(1,Math.ceil((g*60-sec)/60)))+" to go"}</p></div></div>
+    <div class="stg-pick" role="group" aria-label="Daily goal"><span class="ih">Daily goal</span>${GOALS.map(m=>`<button type="button" class="pill${m===g?" on":""}" data-stgoal="${m}" aria-pressed="${m===g}">${hmShort(m)}</button>`).join("")}</div>
+    <p class="note" style="margin:0">A steady 2 to 5 hours a day, in rounds with breaks, works better than one very long tiring day.</p></div>
+   <div class="card"><h2>Records</h2><div class="tiles strec"><div class="tile"><b>${hmShort(minOf(w7))}</b><span>last 7 days${p7?` · ${dm>=0?"▲ "+fmtMin(dm)+" more":"▼ "+fmtMin(-dm)+" less"} than the week before`:""}</span></div><div class="tile"><b>${best.k?hmShort(minOf(best.v)):"–"}</b><span>best day${best.k?" · "+niceDate(best.k):""}</span></div><div class="tile"><b>${met}</b><span>days goal met (last 30)</span></div><div class="tile"><b>${hmShort(minOf(total))}</b><span>total study time</span></div></div></div></div>
+  <div class="card"><h2>Last 7 days</h2>${stBarsHTML(stDays(7),g)}</div>
+  <div class="card"><h2>12-week calendar</h2>${stHeatHTML(g)}</div>
+  ${stWeekHTML()}
+  <div class="card sthealth"><h2>Healthy study</h2><ul class="sttips"><li>⏱️ Study in rounds of 25 to 50 minutes, with a break after each.</li><li>👀 Every 20 minutes, look at something 20 feet away for 20 seconds.</li><li>🌙 Sleep 7 to 8 hours and stop by 11 pm: your brain saves what you learnt while you sleep.</li><li>💧 Keep water nearby and stand up between rounds.</li></ul>
+   <fieldset class="sthl"><legend>Reminders</legend><label class="stsnd"><input type="checkbox" data-hlt="eye"${hOn("eye")?" checked":""}> 👀 Eye break (20-20-20) after every 20 minutes of study</label><label class="stsnd"><input type="checkbox" data-hlt="brk"${hOn("brk")?" checked":""}> 🧘 Break reminder after 50 minutes in a row</label><label class="stsnd"><input type="checkbox" data-hlt="sleep"${hOn("sleep")?" checked":""}> 🌙 Sleep reminder after 11 pm</label>
+   <label class="stsnd" for="sndTog"><input type="checkbox" id="sndTog"${sndOn()?" checked":""}> 🔔 Sound and vibration when you finish a round, reach a goal or win a medal</label></fieldset>
+   <p class="note frzline">${frzLine()}</p>
+   <p class="note" style="margin:6px 0 0">Time counts while you study in the app: chapters, practice, tests and study sessions. Menus, games, breaks and idle time (no touch, key or scroll for 2½ minutes) do not count.</p></div>`}
+
+/* ---------- STUDY SESSION: one round = Learn → Practice (adaptive) → Quick quiz (spaced) → Fix mistakes → summary → break ---------- */
+const SSK="bph_sess_cur",SSTEPS=["learn","practice","quiz","fix","sum","brk"],SSL={learn:"Learn",practice:"Practice",quiz:"Quick quiz",fix:"Fix mistakes",sum:"Round done",brk:"Break"},SSMIN={50:[15,15,10,5],25:[8,8,5,4]};
+let SS=store.get(SSK,null);if(!SS||typeof SS!=="object"||SS.v!==1||!SS.on||!SUBJ[SS.s]||!CHAP[SS.s]||!CHAP[SS.s][SS.g]||!(Date.now()-(SS.at||0)<3*3600e3))SS=null;
+let SSF={},SKILL=store.get("bph_qskill",{});if(!SKILL||typeof SKILL!=="object"||Array.isArray(SKILL))SKILL={};
+const ssLate=()=>{const h=new Date().getHours();return h>=23||h<5};
+const ssK=x=>String(x&&x.q||"").replace(/<[^>]+>/g,"").slice(0,90);
+function ssSave(){if(SS){SS.at=Date.now();store.set(SSK,SS)}else{try{localStorage.removeItem(SSK)}catch(e){}try{delete window.__MEM[SSK]}catch(e){}}}
+function ssItem(x){return {id:String(x.id),s:x.s,ch:x.ch,chn:x.chn||(CHAP[x.s]||[])[x.ch]||"General",t:x.t==="ar"?"ar":"mcq",d:[1,2,3].includes(x.d)?x.d:2,q:x.q,o:x.o.slice(),a:x.a,sol:x.sol||"",gen:x.gen?1:0}}
+const ssOK=x=>!!x&&x.id!=null&&Array.isArray(x.o)&&x.o.length>1&&typeof x.a==="number"&&x.a>=0&&x.a<x.o.length&&!!x.q;
+function ssSkill(s,g){const k=s+"|"+g,v=SKILL[k];if(typeof v==="number"&&v>=0&&v<=1)return v;const a=att[s+"|"+(CHAP[s]||[])[g]];return a&&a[1]>=5?Math.min(.85,Math.max(.15,a[0]/a[1]-.15)):.4}
+const ssLvl=v=>v<.4?"Easy":v<.7?"Medium":"Hard";
+function ssSkillUpd(ok){const k=SS.s+"|"+SS.g;let v=ssSkill(SS.s,SS.g);v=ok?v+(1-v)*.15:v-v*.2;SKILL[k]=Math.round(v*1000)/1000;store.set("bph_qskill",SKILL)}
+function ssLearnTab(s,g){try{const P=chProg(s,g),R=["story","topics","notes","video","formulas","facts","ncert"],nx=P.st.find((k,i)=>R.includes(k)&&!P.dn[i]);if(nx)return nx;return ["notes","formulas","facts","topics"].find(k=>P.st.includes(k))||"notes"}catch(e){return "notes"}}
+function ssPool(s,g){const out=[],seen=new Set(),add=x=>{if(!ssOK(x)||x.s!==s||x.ch!==g)return;const k=ssK(x);if(seen.has(k))return;seen.add(k);out.push(ssItem(x))};
+  try{shuffle(chBank(s,g)).forEach(add)}catch(e){}if(out.length<20){try{mockPick(s,20,g,{}).forEach(add)}catch(e){}}return out.slice(0,40)}
+function ssPickNext(){const used=new Set(SS.used||[]),left=(SS.pool||[]).filter(x=>!used.has(ssK(x)));if(!left.length)return null;
+  const d=(v=>v<.4?1:v<.7?2:3)(ssSkill(SS.s,SS.g));let best=null,bd=9;shuffle(left).forEach(x=>{const dd=Math.abs((x.d||2)-d);if(dd<bd){bd=dd;best=x}});return best}
+function ssQuizList(){const s=SS.s,g=SS.g,out=[],used=new Set(SS.used||[]),put=x=>{if(!ssOK(x)||!SUBJ[x.s])return false;const k=ssK(x);if(used.has(k))return false;used.add(k);out.push(ssItem(x));return true};
+  shuffle(SS.pool||[]).some(x=>{put(x);return out.length>=3});
+  if(out.length<3)try{mockPick(s,8,g,{}).filter(x=>x.s===s).some(x=>{put(x);return out.length>=3})}catch(e){}
+  const prev=shuffle((CHAP[s]||[]).map((_,i)=>i).filter(i=>i!==g&&(((att[s+"|"+CHAP[s][i]]||[0,0])[1]>0)||(course[s+"|"+i]&&Object.keys(course[s+"|"+i]).length))));let k=0;
+  for(const c of prev){if(k>=2)break;let got=false;try{got=shuffle(BANK.filter(x=>x.s===s&&x.ch===c&&(x.t==="mcq"||x.t==="ar"))).slice(0,6).some(put)}catch(e){}if(!got)try{got=mockPick(s,4,c,{}).filter(x=>x.s===s&&x.ch===c).some(put)}catch(e){}if(got)k++}
+  if(out.length<5)shuffle(SS.pool||[]).some(x=>{put(x);return out.length>=5});return out.slice(0,5)}
+function ssFixList(){const used=new Set(),rw=[],old=[];(SS.wr||[]).forEach(x=>{const k=ssK(x);if(!used.has(k)){used.add(k);rw.push(x)}});
+  const ids=Object.keys(mist).filter(id=>mist[id]).sort((a,b)=>mist[a]-mist[b]);
+  for(const id of ids){if(old.length>=3)break;let x=null;try{x=getItem(id)}catch(e){}if(!ssOK(x)||x.s!==SS.s)continue;const k=ssK(x);if(used.has(k))continue;used.add(k);const it=ssItem(x);it.old=1;old.push(it)}
+  return rw.slice(0,Math.max(5,8-old.length)).concat(old).slice(0,8)}
+function ssRound(){Object.assign(SS,{step:0,t0:Date.now(),st:Date.now(),i:0,ans:null,qs:[],pool:null,used:[],wr:[],res:{practice:[0,0],quiz:[0,0],fix:[0,0]},fixed:0,nofix:0,xp0:XP9.t,sk0:ssSkill(SS.s,SS.g),lt:ssLearnTab(SS.s,SS.g),brkEnd:0,rang:0,te:0,ask:null})}
+function ssStart(s,g,len){g=+g;if(!SUBJ[s]||!CHAP[s]||!CHAP[s][g])return false;len=+len===25?25:50;store.set("bph_sesslen",len);
+  SS={v:1,on:1,s,g,len,r:1,done:0,at:Date.now(),lateOK:ssLate()?1:0};ssRound();ssSave();renderSess();ssHud();try{scrollTo(0,0)}catch(e){}ssLive("Round 1 started: "+SSL.learn+".");return true}
+function ssStartForm(force){const sb=document.getElementById("ssSub"),cb=document.getElementById("ssCh"),lr=document.querySelector('input[name="sslen"]:checked');
+  const s=sb?sb.value:SSF.s,g=cb?+cb.value:+SSF.g,len=lr?+lr.value:(SSF.len||50);if(ssLate()&&!force){renderSess();return}ssStart(s,g,len)}
+function ssLive(t){const el=document.getElementById("ssLive");if(el){el.textContent="";setTimeout(()=>{el.textContent=t},40)}}
+function ssFocus(...sels){setTimeout(()=>{try{let el=null;for(const q of sels){el=document.querySelector(q);if(el)break}if(el){if(!el.hasAttribute("tabindex")&&!/^(BUTTON|A|INPUT|SELECT)$/.test(el.tagName))el.setAttribute("tabindex","-1");el.focus({preventScroll:true})}}catch(e){}},30)}
+function ssEnter(n){SS.step=n;SS.st=Date.now();SS.i=0;SS.ans=null;SS.qs=[];
+  if(n===1){if(!SS.pool)SS.pool=ssPool(SS.s,SS.g);const x=ssPickNext();if(x){SS.qs=[x];SS.used.push(ssK(x))}}
+  else if(n===2){SS.qs=ssQuizList();SS.qs.forEach(x=>SS.used.push(ssK(x)))}
+  else if(n===3){SS.qs=ssFixList();if(!SS.qs.length){SS.nofix=1;return ssFinish()}}
+  else return ssFinish();
+  SS.used=SS.used.slice(-80);ssSave();renderSess();ssHud();try{scrollTo(0,0)}catch(e){}ssLive("Step "+(n+1)+" of 4: "+SSL[SSTEPS[n]]+".");ssFocus("#ssBox .qt","#ssBox .ssq h2","#ssBox h2")}
+function ssFinish(){SS.step=4;SS.st=Date.now();SS.te=Date.now();SS.done=(SS.done||0)+1;SS.pool=null;ssSave();try{xpAdd(50,"rnd")}catch(e){}
+  renderSess();ssHud();try{scrollTo(0,0)}catch(e){}celebrate({ic:"✅",t:"Round "+SS.r+" complete!",s:"+50 XP · now take your break"});ssFocus("#ssBox .sssum h2")}
+function ssAnswer(j){if(!SS||!SS.on)return;const st=SSTEPS[SS.step],x=SS.qs[SS.i];if(!x||SS.ans!=null||!["practice","quiz","fix"].includes(st)||!(j>=0&&j<x.o.length))return;
+  SS.ans=j;const ok=j===x.a,R=SS.res[st]||(SS.res[st]=[0,0]);R[ok?0:1]++;
+  if(!ok&&st!=="fix"&&!SS.wr.some(w=>ssK(w)===ssK(x)))SS.wr.push(x);
+  if((st==="practice"||st==="quiz")&&x.s===SS.s&&x.ch===SS.g)ssSkillUpd(ok);
+  if(ok&&st==="fix"&&mist[x.id]){delete mist[x.id];store.set("bph_mist",mist);SS.fixed=(SS.fixed||0)+1;try{updateRevBadge()}catch(e){}}
+  ssSave();
+  try{logAttempt(x.s,x.chn||"General",ok)}catch(e){}
+  if(!ok)try{addMistake(x.id,x.gen?Object.assign({},x,{gen:true}):x);updateRevBadge()}catch(e){}
+  renderSess();ssLive(ok?"Correct.":"Not correct. The answer is "+L(x.a)+".");ssFocus("#ssBox [data-ssnext]");
+  if(x.s===SS.s&&x.ch===SS.g)try{engSync(SS.s,SS.g)}catch(e){}}
+function ssAdvance(){if(!SS||!SS.on)return;const st=SSTEPS[SS.step];if(SS.qs[SS.i]&&SS.ans==null)return;
+  if(st==="practice"){if(SS.qs.length<10){const x=ssPickNext();if(x){SS.qs.push(x);SS.used.push(ssK(x));SS.i=SS.qs.length-1;SS.ans=null;ssSave();renderSess();ssFocus("#ssBox .qt");return}}return ssEnter(2)}
+  if(SS.i<SS.qs.length-1){SS.i++;SS.ans=null;ssSave();renderSess();ssFocus("#ssBox .qt");return}
+  ssEnter(SS.step+1)}
+function ssReadDone(){try{const P=chProg(SS.s,SS.g),i=P.st.indexOf(SS.lt);if(i>=0&&!P.dn[i]&&SS.lt!=="test"&&SS.lt!=="practice")chMark(SS.s,SS.g,SS.lt,true);engSync(SS.s,SS.g)}catch(e){}ssEnter(1)}
+function ssBreak(min){if(!SS)return;SS.step=5;SS.brkLen=min;SS.brkEnd=Date.now()+min*60000;SS.rang=0;ssSave();renderSess();ssHud();ssLive("Break started: "+min+" minutes.");ssFocus("#ssBox .ssbrk h2")}
+function ssNextRound(force){if(!SS)return;if(ssLate()&&!force&&!SS.lateOK){SS.ask="late";ssSave();renderSess();ssFocus("#ssBox h2");return}if(force)SS.lateOK=1;
+  try{const P=chProg(SS.s,SS.g);if(P.n&&P.d>=P.n&&SS.g<CHAP[SS.s].length-1)SS.g++}catch(e){}
+  SS.r=(SS.r||1)+1;ssRound();ssSave();renderSess();ssHud();try{scrollTo(0,0)}catch(e){}ssLive("Round "+SS.r+" started: "+SSL.learn+".");ssFocus("#ssBox .sslearn h2")}
+function ssEnd(){const n=SS&&SS.done||0;SS=null;ssSave();renderSess();ssHud();alertBox(n?`Session ended: ${n} round${n>1?"s":""} done. Well done! 👏`:"Session ended.")}
+function ssClockTxt(){const st=SSTEPS[SS.step];
+  if(st==="brk"){const l=Math.round((SS.brkEnd-Date.now())/1000);return l>0?{a:"Break ☕",b:fmt(l)+" left",over:false}:{a:"Break over",b:"Start round "+(SS.r+1),over:true}}
+  if(st==="sum")return {a:"Round "+SS.r+" done",b:"Time for your break",over:true};
+  const l=Math.round(SSMIN[SS.len][SS.step]*60-(Date.now()-SS.st)/1000);return {a:"Round "+SS.r+" · "+SSL[st],b:l>0?fmt(l)+" left":"Time's up · move on",over:l<=0}}
+function ssHudEl(){let el=document.getElementById("sessHud");if(el)return el;el=document.createElement("div");el.id="sessHud";el.className="sesshud";el.hidden=true;el.setAttribute("role","region");el.setAttribute("aria-label","Study session");
+  el.innerHTML=`<button type="button" class="shbtn" data-go="sess"><span class="shic" aria-hidden="true">📚</span><span class="shtx"><b></b><small></small></span><span class="shgo">Open ›</span></button>`;document.body.appendChild(el);return el}
+function ssHud(){const on=!!(SS&&SS.on),pg=curPage(),show=on&&pg!=="sess"&&pg!=="gate";document.body.classList.toggle("hashud",show);
+  const el=document.getElementById("sessHud")||(show?ssHudEl():null);if(!el)return;el.hidden=!show;if(!show)return;const t=ssClockTxt();
+  el.querySelector(".shic").textContent=SS.step===5?"☕":"📚";el.querySelector(".shtx b").textContent=t.a;el.querySelector(".shtx small").textContent=t.b;el.classList.toggle("over",!!t.over)}
+function ssTick(){if(!SS||!SS.on){if(document.body.classList.contains("hashud"))ssHud();return}ssHud();
+  const c=document.getElementById("ssClock");if(c)c.textContent=ssClockTxt().b;
+  if(SS.step===5){const left=Math.round((SS.brkEnd-Date.now())/1000),bt=document.getElementById("ssBrkT");if(bt)bt.textContent=fmt(Math.max(0,left));
+    if(left<=0&&!SS.rang){SS.rang=1;ssSave();if(sndOn())chime(false);alertBox("Break over! Ready for round "+(SS.r+1)+"?");if(curPage()==="sess")renderSess()}}}
+setInterval(ssTick,1000);
+function ssSetupHTML(){const subs=gsSubs().filter(k=>CHAP[k]&&CHAP[k].length);if(!subs.length)return `<div class="card"><p>No chapters are set up for your subjects yet.</p></div>`;
+  let s=SSF.s,g=+SSF.g;if(!subs.includes(s)){const Lc=store.get("bph_lastch",null);if(Lc&&subs.includes(Lc.s)&&CHAP[Lc.s][+Lc.g]){s=Lc.s;g=+Lc.g}else{s=subs.find(k=>SUBJ[k].units)||subs[0];g=0;try{g=nextCh(s)}catch(e){}}SSF.s=s;SSF.g=g}
+  if(!(g>=0&&g<CHAP[s].length))g=SSF.g=0;const len=SSF.len||(+store.get("bph_sesslen",50)===25?25:50),late=ssLate(),M=SSMIN[len],rt=xpDay().rnd||0,brk=len===50?10:5;
+  return `<div class="card sssetup" style="--c:${C(s)}"><h2>Start a round</h2>
+  <div class="ssform"><label for="ssSub">Subject</label><select id="ssSub">${subs.map(k=>`<option value="${k}"${k===s?" selected":""}>${escH(SUBJ[k].name)}</option>`).join("")}</select>
+  <label for="ssCh">Chapter</label><select id="ssCh">${CHAP[s].map((n,i)=>{const m=medalOf(s,i);return `<option value="${i}"${i===g?" selected":""}>${i+1}. ${escH(n)}${m?" "+MEDI[m]:""}</option>`}).join("")}</select></div>
+  <fieldset class="sslen"><legend>Round length</legend>${[50,25].map(m=>`<label class="sslenopt"><input type="radio" name="sslen" value="${m}"${m===len?" checked":""}><span><b>${m} minutes</b><small>then a ${m===50?10:5}-minute break</small></span></label>`).join("")}</fieldset>
+  ${late?`<div class="sslate" role="note"><b>🌙 It's late.</b> Your brain saves what you studied while you sleep. Best to sleep now and do a fresh round tomorrow.</div>`:""}
+  <div class="row"><button type="button" class="btn" data-ssstart="${late?"late":"1"}">${late?"Start anyway":"▶ Start round"}</button>${rt?`<span class="note" style="margin:0">Rounds today: <b>${rt}</b></span>`:""}</div></div>
+  <div class="card"><h2>How a round works</h2><ol class="sshow">
+   <li><b>Learn · ${M[0]} min</b><span>Read the chapter's next part: notes, topics or formulas.</span></li>
+   <li><b>Practice · ${M[1]} min</b><span>10 questions. They get harder when you get them right and easier when you don't.</span></li>
+   <li><b>Quick quiz · ${M[2]} min</b><span>5 questions, 2 of them from chapters you did before, so you don't forget them.</span></li>
+   <li><b>Fix mistakes · ${M[3]} min</b><span>Your wrong answers again, plus up to 3 old ones from your revision list.</span></li>
+   <li><b>Break · ${brk} min</b><span>Stand up, drink water, rest your eyes. After 4 rounds in a day, take 30 minutes.</span></li></ol>
+   <p class="note" style="margin:0">A finished round gives <b>+50 XP</b>. Every minute you study counts towards your daily goal.</p></div>`}
+function ssHeadHTML(){const name=CHAP[SS.s][SS.g],stp=Math.min(SS.step,4);
+  return `<div class="card sshead" style="--c:${C(SS.s)}"><div class="ssh-top"><div><small>${escH(SUBJ[SS.s].name)} · Round ${SS.r}</small><b>${escH(name)}</b></div><div class="ssclock"><small>${SS.step<4?"This step":SS.step===5?"Break":"Round"}</small><b id="ssClock">${escH(ssClockTxt().b)}</b></div></div>
+  <ol class="sssteps" aria-label="Steps in this round">${["learn","practice","quiz","fix"].map((k,i)=>`<li class="${i<stp?"done":i===stp?"on":""}"${i===stp?' aria-current="step"':""}><span aria-hidden="true">${i<stp?"✓":i+1}</span>${SSL[k]}${i<stp?'<i class="vh"> (done)</i>':""}</li>`).join("")}</ol></div>`}
+function ssLearnHTML(){const s=SS.s,g=SS.g,lt=SS.lt;let dn=false;try{const P=chProg(s,g),i=P.st.indexOf(lt);dn=i>=0&&P.dn[i]}catch(e){}const nm=CSTEPL(s,lt);
+  return `<div class="card sslearn"><h2>Step 1 · Learn</h2><p>Read the <b>${escH(nm)}</b> of this chapter${dn?" again (you finished this step before ✓)":""}. Go slowly and write down 3 things you want to remember.</p>
+  <div class="row"><button type="button" class="btn" data-sslearn="1">Open ${escH(nm)} ›</button>${ttsOK()&&chNC(s,g)?`<button type="button" class="btn ghost" data-sslisten="1">🔊 Notes suno</button>`:""}</div>
+  <p class="note">The round's timer keeps running while you read. Come back with the <b>session bar</b> at the bottom of the screen.</p>
+  <div class="row"><button type="button" class="btn ghost" data-ssread="1">${dn?"Go to practice ›":"✓ I've read it · go to practice"}</button></div></div>`}
+function ssQHTML(st){const H={practice:"Step 2 · Practice",quiz:"Step 3 · Quick quiz",fix:"Step 4 · Fix mistakes"}[st],x=SS.qs[SS.i];
+  if(!x)return `<div class="card ssq"><h2>${H}</h2><p>${st==="practice"?"This chapter has no practice questions yet.":"No questions for this step."} Let's move on.</p><div class="row"><button type="button" class="btn" data-ssskip="1">Next step ›</button></div></div>`;
+  const N=st==="practice"?Math.max(SS.qs.length,Math.min(10,(SS.pool||[]).length)):SS.qs.length,ans=SS.ans,ok=ans!=null&&ans===x.a,
+    last=st==="practice"?(SS.qs.length>=10||!ssPickNext()):SS.i>=SS.qs.length-1,d=x.d||2;
+  const tags=[`<span class="tag m">Question ${SS.i+1} of ${N}</span>`,`<span class="tag d${d}">${DIFF_L[d]}</span>`];
+  if(x.s!==SS.s||x.ch!==SS.g)tags.push(`<span class="tag">Earlier chapter: ${escH(x.chn)}</span>`);if(st==="fix")tags.push(`<span class="tag warn">${x.old?"From your revision list":"Wrong in this round"}</span>`);
+  return `<div class="card ssq"><div class="today-h"><h2>${H}</h2>${st==="practice"?`<span class="note" style="margin:0">Your level here: <b>${ssLvl(ssSkill(SS.s,SS.g))}</b></span>`:""}</div>
+  <div class="q" style="--c:${C(x.s)}"><div class="qhead">${tags.join("")}</div><div class="qt">${x.q}</div>
+  ${x.o.map((o,j)=>{let c="opt";if(ans!=null){if(j===x.a)c+=" right";else if(j===ans)c+=" wrong"}return `<button type="button" class="${c}" data-ssopt="${j}"${ans!=null?" disabled":""}>${L(j)}. ${o}</button>`}).join("")}
+  ${ans!=null?`<div class="ans">${ok?`<b class="ok">Correct.</b>`:`<b class="no">The answer is ${L(x.a)}.</b>`} ${x.sol||""}</div>`:""}</div>
+  ${ans!=null?`<div class="row" style="margin-top:12px"><button type="button" class="btn" data-ssnext="1">${last?"Next step ›":"Next question ›"}</button></div>`:""}</div>`}
+function ssSumHTML(){const R=SS.res,n=R.practice[0]+R.practice[1]+R.quiz[0]+R.quiz[1],r=R.practice[0]+R.quiz[0],acc=n?Math.round(r*100/n):0,
+    min=Math.max(1,Math.round(((SS.te||Date.now())-SS.t0)/60000)),xp=Math.max(0,XP9.t-SS.xp0),rt=xpDay().rnd||0,long=rt>0&&rt%4===0,bl=long?30:(SS.len===50?10:5);
+  let P=null;try{P=chProg(SS.s,SS.g)}catch(e){}const md=medalOf(SS.s,SS.g);
+  return `<div class="card sssum"><h2>Round ${SS.r} complete! 🎉</h2>
+  <div class="tiles"><div class="tile"><b>${min} min</b><span>studied</span></div><div class="tile"><b>${n}</b><span>question${n===1?"":"s"}</span></div><div class="tile"><b>${n?acc+"%":"–"}</b><span>right</span></div><div class="tile"><b>+${xp}</b><span>XP earned</span></div><div class="tile"><b>${SS.fixed||0}</b><span>mistake${SS.fixed===1?"":"s"} fixed</span></div></div>
+  ${SS.nofix?`<p class="note">No mistakes to fix this round. 👏</p>`:""}
+  <p>Practice level in this chapter: <b>${ssLvl(SS.sk0)}</b> → <b>${ssLvl(ssSkill(SS.s,SS.g))}</b></p>
+  ${P&&P.n?`<p style="margin-bottom:6px">Chapter course: <b>${P.d} of ${P.n} steps</b>${md?` · ${MEDI[md]} ${MEDN[md]} medal`:""}</p><div class="bar" role="img" aria-label="Chapter course ${P.p}% done"><i style="width:${P.p}%"></i></div><p class="note" style="margin-top:6px">${medalNext(SS.s,SS.g,P)}</p>`:""}
+  ${long?`<p class="sslong">💪 ${rt} rounds today. Great work! Take a <b>longer 30-minute break</b> now: eat something, walk, rest your eyes.</p>`:""}
+  <div class="row"><button type="button" class="btn" data-ssbrk="${bl}">☕ Start ${bl}-minute break</button><button type="button" class="btn ghost small" data-ssnextround="1">Skip the break</button></div></div>`}
+function ssBrkHTML(){const left=Math.max(0,Math.round((SS.brkEnd-Date.now())/1000)),over=left<=0;
+  return `<div class="card ssbrk"><h2>${over?"Break over":"Break time ☕"}</h2><div class="ssbig num" id="ssBrkT">${fmt(left)}</div>
+  <ul class="ssbtips"><li>🧍 Stand up and stretch</li><li>💧 Drink a glass of water</li><li>👀 Look at something 20 feet away for 20 seconds</li><li>📵 Skip the phone feed: let your brain rest</li></ul>
+  <div class="row"><button type="button" class="btn${over?"":" ghost"}" data-ssnextround="1">${over?"▶ Start round "+(SS.r+1):"End the break early · start round "+(SS.r+1)}</button></div></div>`}
+function ssRunHTML(){if(SS.ask==="late")return `<div class="card sslate-card"><h2>🌙 It's late</h2><p>You studied ${fmtMin(minOf(timeToday()))} today. Your brain saves what you learnt while you sleep, so a fresh round tomorrow will go faster.</p><div class="row"><button type="button" class="btn" data-ssend="1">Stop for today</button><button type="button" class="btn ghost" data-ssnextround="late">One more round anyway</button></div></div>`;
+  const st=SSTEPS[SS.step],body=st==="learn"?ssLearnHTML():st==="sum"?ssSumHTML():st==="brk"?ssBrkHTML():ssQHTML(st);
+  return ssHeadHTML()+body+`<div class="row ssfoot"><button type="button" class="btn ghost small" data-ssend="1">End session</button></div>`}
+function renderSess(){const box=document.getElementById("ssBox");if(!box)return;box.innerHTML=SS&&SS.on?ssRunHTML():ssSetupHTML()}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.sessgo){const [s,g]=d.sessgo.split("|");if(!(SS&&SS.on))SSF={s,g:+g,len:SSF.len};go("sess");return}
+  if(d.stgoal){store.set("bph_goal",+d.stgoal);renderStime();try{engPaint()}catch(_){}ssFocus(`[data-stgoal="${+d.stgoal}"]`);return}
+  if(d.ssstart){ssStartForm(d.ssstart==="late");return}
+  if(!SS||!SS.on)return;
+  if(d.ssopt!=null){ssAnswer(+d.ssopt);return}
+  if(d.ssnext){ssAdvance();return}
+  if(d.ssskip){ssEnter(SS.step+1);return}
+  if(d.sslearn){CHS={s:SS.s,g:SS.g,tab:SS.lt||"overview",more:0};saveCHS();go("chapter");return}
+  if(d.sslisten){CHS={s:SS.s,g:SS.g,tab:"notes",more:0};saveCHS();go("chapter");const card=document.querySelector("#chapter .ncard");if(card)ttsStart(card);return}
+  if(d.ssread){ssReadDone();return}
+  if(d.ssbrk){ssBreak(+d.ssbrk||10);return}
+  if(d.ssnextround){ssNextRound(d.ssnextround==="late");return}
+  if(d.ssend){ssEnd();return}});
+document.addEventListener("change",e=>{const t=e.target;if(!t)return;
+  if(t.id==="ssSub"){SSF.s=t.value;SSF.g=0;try{SSF.g=nextCh(t.value)||0}catch(_){}renderSess();ssFocus("#ssSub")}
+  else if(t.id==="ssCh")SSF.g=+t.value;else if(t.name==="sslen"){SSF.len=+t.value===25?25:50;renderSess();ssFocus(`#ssBox input[name="sslen"][value="${SSF.len}"]`)}else if(t.id==="sndTog")store.set("bph_snd",t.checked?1:0);else if(t.dataset&&t.dataset.hlt){HLT[t.dataset.hlt]=t.checked?1:0;store.set("bph_health",HLT)}});
+try{ssHud()}catch(e){}
+
+
+/* ================= VIDEOS INSIDE THE APP · NOTES SUNO (read aloud) · HEALTHY-STUDY REMINDERS · STREAK FREEZE ================= */
+
+/* ---------- videos: the student finds a YouTube video (search opens YouTube), pastes its link, and it plays inside the chapter from then on.
+   No API key is needed: the player is YouTube's own privacy-enhanced embed (youtube-nocookie.com). It needs internet.
+   In the saved one-file version (file://) YouTube refuses embedded players, so there it opens on YouTube instead. ---------- */
+let VIDS=store.get("bph_vid",{});if(!VIDS||typeof VIDS!=="object"||Array.isArray(VIDS))VIDS={};
+const VEDIT={},YTID=/^[\w-]{11}$/,YTLIST=/^[\w-]{10,64}$/;
+function ytT(x){const t=x.searchParams.get("t")||x.searchParams.get("start");if(!t)return 0;const m=String(t).match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/);return m?(+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0):0}
+function ytParse(u){u=String(u||"").trim();if(!u)return null;const f=u.match(/https?:\/\/\S+/i);if(f)u=f[0];if(YTID.test(u))return {v:u};let x;
+  try{x=new URL(/^https?:\/\//i.test(u)?u:"https://"+u)}catch(e){return null}const h=x.hostname.toLowerCase().replace(/^(www\.|m\.|music\.)/,""),p=x.pathname;let m;
+  if(h==="youtu.be"){const id=p.slice(1).split("/")[0];return YTID.test(id)?{v:id,t:ytT(x)}:null}
+  if(h!=="youtube.com"&&h!=="youtube-nocookie.com")return null;
+  const v=x.searchParams.get("v"),l=x.searchParams.get("list"),L=l&&YTLIST.test(l)?l:undefined;
+  if(p==="/watch"&&v&&YTID.test(v))return {v,l:L,t:ytT(x)};
+  if((m=p.match(/^\/(?:shorts|embed|live|v)\/([\w-]{11})(?:[/?#]|$)/)))return {v:m[1],l:L,t:ytT(x)};
+  if((p==="/playlist"||p==="/embed/videoseries")&&L)return {l:L};
+  return null}
+function ytSrc(o){const q="rel=0&modestbranding=1&playsinline=1"+(o.t?"&start="+o.t:"");return "https://www.youtube-nocookie.com/embed/"+(o.v?o.v+"?"+q+(o.l?"&list="+o.l:""):"videoseries?list="+o.l+"&"+q)}
+function ytWatch(o){return o.v?"https://www.youtube.com/watch?v="+o.v+(o.l?"&list="+o.l:"")+(o.t?"&t="+o.t+"s":""):"https://www.youtube.com/playlist?list="+o.l}
+function chVideoHTML(s,g,name){const q=chVidQ(s,g),key=s+"|"+g,V=VIDS[key],has=!!(V&&(V.v||V.l)),edit=!has||!!VEDIT[key],file=location.protocol==="file:",off=navigator.onLine===false;
+  const nc="https://www.youtube.com/@ncertofficial/search?query="+encodeURIComponent(q),all="https://www.youtube.com/results?search_query="+encodeURIComponent(q+" one shot");
+  let h=`<div class="card cvid"><h2>Video lesson: ${name}</h2>`;
+  if(has){const w=ytWatch(V);
+    h+=file||off?`<div class="vidoff"><p>${off?"You're offline. Videos need internet: connect and open this step again.":"Videos play inside the app on the website. In this saved file they open on YouTube."}</p><a class="btn" href="${w}" target="_blank" rel="noopener">▶ Open on YouTube ↗</a></div>`
+      :`<div class="vidbox"><iframe class="vidframe" src="${ytSrc(V)}" title="Video lesson: ${escH(name)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="note vidsrc">Plays from YouTube. Your saved video for this chapter.</p>`;
+    h+=`<div class="row vidact">${edit?"":`<button type="button" class="btn ghost small" data-vidchg="1">Change video</button>`}<button type="button" class="linkbtn" data-viddel="1">Remove video</button>${file||off?"":`<a class="linkbtn" href="${w}" target="_blank" rel="noopener">Open on YouTube ↗</a>`}</div>`}
+  else h+=`<p class="note" style="margin-top:0">Find a video you like on YouTube, then paste its link here. From then on it plays right here, inside this chapter.</p>`;
+  if(edit)h+=`<div class="vidadd"><div class="vidfind"><a class="vidbtn" href="${nc}" target="_blank" rel="noopener"><span class="vic" aria-hidden="true">▶</span><span class="vtx"><b>Free NCERT Official videos</b><small>YouTube search: ${escH(q)}</small></span><span class="hgo" aria-hidden="true">↗</span></a>
+    <a class="vidbtn" href="${all}" target="_blank" rel="noopener"><span class="vic" aria-hidden="true">🔎</span><span class="vtx"><b>Search all of YouTube</b><small>Any teacher you like: one-shots, chapter videos</small></span><span class="hgo" aria-hidden="true">↗</span></a></div>
+    <form class="vidform" data-vidform="1" novalidate><label for="vidUrl"><b>${has?"New video link":"Paste the video link"}</b></label><div class="vidrow"><input id="vidUrl" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://youtu.be/…" aria-describedby="vidHelp vidMsg">${navigator.clipboard&&navigator.clipboard.readText?`<button type="button" class="btn ghost small" data-vidpaste="1">📋 Paste</button>`:""}<button type="submit" class="btn">Play here</button></div>
+    <p class="note" id="vidHelp">On a phone: in YouTube tap <b>Share → Copy link</b>, come back and paste it here. Playlist links work too.</p><p class="vidmsg" id="vidMsg" role="status"></p>${has?`<button type="button" class="linkbtn" data-vidcancel="1">Cancel</button>`:""}</form></div>`;
+  h+=`<div class="vidqr"><b>From your NCERT book (DIKSHA)</b><p>Most NCERT textbooks have a QR code at the start of each chapter. Scan it with the DIKSHA app or Google Lens to open NCERT's own videos for this chapter.</p><a href="https://diksha.gov.in/" target="_blank" rel="noopener">Open DIKSHA ↗</a></div>
+  <p class="note">Watched it? Tap <b>Mark as done</b> below to go to the next step.</p></div>`;
+  return h}
+function vidSave(f){const inp=f.querySelector("#vidUrl"),msg=f.querySelector(".vidmsg");if(!CHS.s||!inp)return;const o=ytParse(inp.value);
+  if(!o){if(msg)msg.textContent=inp.value.trim()?"That doesn't look like a YouTube video link. In YouTube tap Share → Copy link, then paste it here.":"Paste a YouTube link first.";inp.setAttribute("aria-invalid","true");inp.focus();return}
+  const key=CHS.s+"|"+CHS.g;VIDS[key]=Object.assign({},o,{at:Date.now()});store.set("bph_vid",VIDS);delete VEDIT[key];renderChapter(true);alertBox("Video saved for this chapter ✓ It plays here every time.");ssFocus("#chapter .vidframe","#chapter .vidoff .btn")}
+function vidBusy(){const a=document.activeElement;return !!(a&&a.classList&&a.classList.contains("vidframe")&&a.isConnected)}
+document.addEventListener("submit",e=>{const f=e.target;if(f&&f.matches&&f.matches("[data-vidform]")){e.preventDefault();vidSave(f)}});
+window.addEventListener("blur",()=>{setTimeout(()=>{if(vidBusy())tAct()},0)});
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!CHS.s)return;const d=b.dataset,key=CHS.s+"|"+CHS.g;
+  if(d.vidchg){VEDIT[key]=1;renderChapter(true);ssFocus("#vidUrl")}
+  else if(d.vidcancel){delete VEDIT[key];renderChapter(true);ssFocus("#chapter [data-vidchg]")}
+  else if(d.viddel){delete VIDS[key];delete VEDIT[key];store.set("bph_vid",VIDS);renderChapter(true);alertBox("Video removed from this chapter.");ssFocus("#vidUrl")}
+  else if(d.vidpaste){try{navigator.clipboard.readText().then(t=>{const i=document.getElementById("vidUrl");if(i&&t){i.value=t.trim();i.removeAttribute("aria-invalid");const m=document.getElementById("vidMsg");if(m)m.textContent=ytParse(t)?"Link pasted. Tap Play here.":"That doesn't look like a YouTube link."}},()=>{const m=document.getElementById("vidMsg");if(m)m.textContent="Couldn't read the clipboard. Long-press the box and choose Paste."})}catch(_){}}});
+
+/* ---------- NOTES SUNO: the phone's own voice reads the notes aloud, part by part, highlighting each line (no internet or account needed) ---------- */
+const TTSI={pause:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg>',play:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',next:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5v14l9-7zM15.5 5H18v14h-2.5z" fill="currentColor"/></svg>',stop:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>'};
+const TTS={on:0,paused:0,q:[],i:0,blocks:null,card:null,title:"",u:null,gen:0,lastBi:null},TTSR=[0.8,1,1.25,1.5];
+function ttsOK(){try{return "speechSynthesis" in window&&!!window.speechSynthesis&&typeof window.SpeechSynthesisUtterance==="function"}catch(e){return false}}
+function ttsRate(){const r=+store.get("bph_ttsrate",1);return TTSR.includes(r)?r:1}
+const TTSW=[[/→|⟶/g," gives "],[/⇒/g," so "],[/⇌/g," is in equilibrium with "],[/↑/g," up "],[/↓/g," down "],[/×/g," times "],[/÷/g," divided by "],[/±/g," plus or minus "],[/≈/g," approximately "],[/≠/g," is not equal to "],[/≤/g," is less than or equal to "],[/≥/g," is greater than or equal to "],[/∝/g," is proportional to "],[/√/g," root "],[/∞/g," infinity "],[/π/g," pi "],[/θ/g," theta "],[/λ/g," lambda "],[/μ/g," mu "],[/Δ/g," delta "],[/Ω/g," ohm "],[/α/g," alpha "],[/β/g," beta "],[/γ/g," gamma "],[/ε/g," epsilon "],[/ρ/g," rho "],[/σ/g," sigma "],[/ω/g," omega "],[/φ/g," phi "],[/°/g," degree "],[/−/g," minus "],[/=/g," equals "],[/\+/g," plus "],[/&/g," and "],[/\be\.g\./gi,"for example"],[/\bi\.e\./gi,"that is"],[/\betc\./gi,"etcetera"],[/\bvs\.?\s/gi,"versus "]];
+const SUPD={"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁻":"minus "},SUBD={"₀":"0","₁":"1","₂":"2","₃":"3","₄":"4","₅":"5","₆":"6","₇":"7","₈":"8","₉":"9"};
+function ttsClean(t){t=String(t||"").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu," ").replace(/[⁰¹²³⁴-⁹⁻]+/g,m=>m==="²"?" squared ":m==="³"?" cubed ":" to the power "+[...m].map(c=>SUPD[c]||"").join("")+" ");TTSW.forEach(([a,b])=>{t=t.replace(a,b)});
+  t=t.replace(/[₀-₉]+/g,m=>" "+[...m].map(c=>SUBD[c]).join("")+" ").replace(/(\d)\s*\/\s*(\d)/g,"$1 by $2").replace(/([A-Za-z])\s*\/\s*([A-Za-z])/g,"$1 per $2").replace(/\s*\/\s*/g," by ").replace(/\s+/g," ").trim();return t}
+function ttsVoice(lang){try{const V=speechSynthesis.getVoices()||[],P=lang==="hi"?["hi-in","hi"]:["en-in","en-gb","en-us","en"];for(const p of P){const v=V.find(x=>x&&x.lang&&x.lang.replace("_","-").toLowerCase().indexOf(p)===0);if(v)return v}}catch(e){}return null}
+function ttsChunks(t){const parts=t.match(/[^.!?।;:]+[.!?।;:]*\s*/g)||[t],out=[];let cur="";parts.forEach(p=>{if((cur+p).length>180&&cur){out.push(cur.trim());cur=p}else cur+=p});if(cur.trim())out.push(cur.trim());
+  return out.flatMap(c=>c.length>220?(c.match(/.{1,200}(\s|$)/g)||[c]).map(x=>x.trim()).filter(Boolean):[c])}
+function ttsBlocks(card){const out=[],vis=el=>!!el&&!el.closest("[hidden]")&&el.getClientRects().length>0,push=el=>{if(!vis(el))return;const t=ttsClean(el.innerText||el.textContent||"");if(t)out.push({el,text:t,lang:/[ऀ-ॿ]/.test(t)?"hi":"en"})};
+  push(card.querySelector("header h2"));card.querySelectorAll(".nsec").forEach(sec=>{push(sec.querySelector("h3"));sec.querySelectorAll("li").forEach(push)});push(card.querySelector(".hingtxt"));return out}
+function ttsStart(card){if(!ttsOK()||!card)return false;ttsStop();const B=ttsBlocks(card);if(!B.length){alertBox("There is nothing to read here.");return false}
+  Object.assign(TTS,{on:1,paused:0,card,blocks:B,q:[],i:0,lastBi:null,title:((card.querySelector("header h2")||{}).textContent||"Notes").replace(/: short notes$/,"")});
+  B.forEach((b,bi)=>ttsChunks(b.text).forEach(t=>TTS.q.push({bi,t,lang:b.lang})));
+  if(B.some(b=>b.lang==="hi")){const V=(()=>{try{return speechSynthesis.getVoices()||[]}catch(e){return []}})();if(V.length&&!ttsVoice("hi"))alertBox("No Hindi voice on this phone. Add Hindi in your phone's Text-to-speech settings for better Hindi reading.")}
+  ttsSpeak();return true}
+function ttsSpeak(){if(!TTS.on||TTS.paused)return;const it=TTS.q[TTS.i];if(!it){ttsDone();return}TTS.gen++;const g=TTS.gen;ttsMark(it.bi);let u;
+  try{u=new SpeechSynthesisUtterance(it.t)}catch(e){ttsStop();return}u.lang=it.lang==="hi"?"hi-IN":"en-IN";const v=ttsVoice(it.lang);if(v)try{u.voice=v}catch(e){}u.rate=ttsRate();
+  u.onend=()=>{if(g!==TTS.gen||!TTS.on||TTS.paused)return;TTS.i++;ttsSpeak()};
+  u.onerror=ev=>{if(g!==TTS.gen||!TTS.on||TTS.paused)return;if(ev&&(ev.error==="interrupted"||ev.error==="canceled"))return;if(ev&&ev.error==="not-allowed"){ttsStop();alertBox("Tap 🔊 Notes suno again to start reading.");return}TTS.i++;ttsSpeak()};
+  TTS.u=u;try{speechSynthesis.speak(u)}catch(e){ttsStop();return}ttsBar()}
+function ttsMark(bi){(TTS.blocks||[]).forEach((b,i)=>b.el.classList.toggle("ttsread",i===bi));const el=TTS.blocks&&TTS.blocks[bi]&&TTS.blocks[bi].el;
+  if(el&&TTS.lastBi!==bi){TTS.lastBi=bi;try{const r=el.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-180)el.scrollIntoView({block:"center",behavior:RMOT()?"auto":"smooth"})}catch(e){}}}
+function ttsHalt(){TTS.gen++;try{speechSynthesis.cancel()}catch(e){}}
+function ttsPause(){if(!TTS.on)return;if(TTS.paused){TTS.paused=0;ttsSpeak()}else{TTS.paused=1;ttsHalt();ttsBar()}}
+function ttsSkip(){if(!TTS.on)return;const bi=(TTS.q[TTS.i]||{}).bi;let j=TTS.i;while(j<TTS.q.length&&TTS.q[j].bi===bi)j++;TTS.i=j;TTS.paused=0;ttsHalt();ttsSpeak()}
+function ttsRateNext(){const n=TTSR[(TTSR.indexOf(ttsRate())+1)%TTSR.length];store.set("bph_ttsrate",n);if(TTS.on&&!TTS.paused){ttsHalt();ttsSpeak()}else ttsBar()}
+function ttsStop(){const was=TTS.on;TTS.on=0;TTS.paused=0;if(was||TTS.blocks)ttsHalt();(TTS.blocks||[]).forEach(b=>{try{b.el.classList.remove("ttsread")}catch(e){}});Object.assign(TTS,{blocks:null,card:null,lastBi:null,u:null});ttsBar()}
+function ttsDone(){ttsStop();alertBox(SS&&SS.on&&SS.step===0?"Notes finished ✓ Now open the session bar and start Practice.":"Finished reading ✓")}
+function ttsBusy(){return !!(TTS.on&&!TTS.paused)}
+function ttsGuard(){if(TTS.on&&(!TTS.card||!TTS.card.isConnected||!TTS.card.getClientRects().length))ttsStop()}
+function ttsBar(){let el=document.getElementById("ttsBar");document.body.classList.toggle("hastts",!!TTS.on);if(!TTS.on){if(el)el.hidden=true;return}
+  if(!el){el=document.createElement("div");el.id="ttsBar";el.className="ttsbar";el.setAttribute("role","region");el.setAttribute("aria-label","Reading aloud");
+    el.innerHTML=`<span class="ttsic" aria-hidden="true">🔊</span><span class="ttstx"><b></b><small></small></span><button type="button" class="ttsb" data-ttsc="pause"></button><button type="button" class="ttsb" data-ttsc="next" aria-label="Skip to the next point">${TTSI.next}</button><button type="button" class="ttsb ttsr" data-ttsc="rate"></button><button type="button" class="ttsb" data-ttsc="stop" aria-label="Stop reading">${TTSI.stop}</button>`;document.body.appendChild(el)}
+  el.hidden=false;const it=TTS.q[TTS.i]||{},n=(TTS.blocks||[]).length,r=ttsRate();el.querySelector(".ttstx b").textContent=TTS.title;el.querySelector(".ttstx small").textContent=(TTS.paused?"Paused":"Reading")+(n?` · ${Math.min(n,(it.bi||0)+1)} of ${n}`:"");
+  const p=el.querySelector('[data-ttsc="pause"]');p.innerHTML=TTS.paused?TTSI.play:TTSI.pause;p.setAttribute("aria-label",TTS.paused?"Resume reading":"Pause reading");
+  const rb=el.querySelector('[data-ttsc="rate"]');rb.textContent=r+"×";rb.setAttribute("aria-label","Reading speed "+r+" times. Tap to change.")}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.tts){const card=b.closest(".ncard");if(TTS.on&&TTS.card===card)ttsStop();else ttsStart(card);return}
+  if(d.ttsc){if(d.ttsc==="pause")ttsPause();else if(d.ttsc==="next")ttsSkip();else if(d.ttsc==="rate")ttsRateNext();else ttsStop()}});
+setInterval(ttsGuard,1000);
+try{if(ttsOK()&&speechSynthesis.getVoices)speechSynthesis.getVoices()}catch(e){}
+
+/* ---------- healthy-study reminders: 20-20-20 eye break, a break after 50 minutes in a row, a sleep reminder after 11 pm, a pat on the back at 6 hours.
+   Small cards that never block the page. Not shown during a timed test or on a break. Each can be turned off on the Study time page. ---------- */
+let HLT=store.get("bph_health",{});if(!HLT||typeof HLT!=="object"||Array.isArray(HLT))HLT={};
+const hOn=k=>HLT[k]!==0;
+const HC=window.__HC=window.__HC||{run:0,eye:0,idle:0};
+var NDT=0,NDI=0;
+function liveSay(t){const host=document.querySelector("main")||document.body;let live=document.getElementById("celLive");if(!live){live=document.createElement("p");live.id="celLive";live.className="vh";live.setAttribute("role","status");host.appendChild(live)}live.textContent="";setTimeout(()=>{live.textContent=t},60)}
+function hcTick(on,sec){if(!(sec>0))return;if(on){HC.run+=sec;HC.eye+=sec;HC.idle=0}else{HC.idle+=sec;if(HC.idle>=60)HC.eye=0;if(HC.idle>=300)HC.run=0;return}
+  if(document.visibilityState==="hidden"||document.getElementById("nudge")||document.getElementById("celeb"))return;
+  try{if((EX&&!EX.submitted)||(MK&&!MK.done)||(SS&&SS.on&&SS.step===5))return}catch(e){}
+  const now=new Date(),h=now.getHours(),late=h>=23||h<4,nk=h<4?dateKey(new Date(now.getTime()-864e5)):todayKey();HC.late=late?(HC.late||0)+sec:0;
+  if(hOn("sleep")&&late&&HC.late>=600&&!XP9.once[nk+"|sleepnudge"]){XP9.once[nk+"|sleepnudge"]=1;xpSave();nudgeSleep();return}
+  if(timeToday()>=21600&&!XP9.once[todayKey()+"|sixnudge"]){XP9.once[todayKey()+"|sixnudge"]=1;xpSave();nudgeShow({id:"six",ic:"💪",t:"6 hours of study today!",s:"Amazing work. Rest your eyes and body now: tomorrow you will remember more.",b:[["OK","ok"]],auto:60});return}
+  if(hOn("brk")&&!(SS&&SS.on)&&HC.run>=3000){nudgeShow({id:"brk",ic:"🧘",t:"50 minutes in a row: time for a break",s:"Stand up, stretch, drink water and rest your eyes for 5 to 10 minutes. A break helps you remember more.",b:[["Take a break","brkgo"],["5 more minutes","brklater"],["Don't remind me","brkoff"]],auto:120,autoAct:"brklater"});return}
+  if(hOn("eye")&&HC.eye>=1200){nudgeShow({id:"eye",ic:"👀",t:"Eye break: 20-20-20",s:"You've studied for 20 minutes. Look at something about 20 feet (6 metres) away for 20 seconds and blink a few times.",b:[["Start 20 seconds","eyego"],["Later","eyelater"],["Don't remind me","eyeoff"]],auto:90,autoAct:"eyelater"})}}
+function nudgeSleep(){const t=new Date().toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"});nudgeShow({id:"sleep",ic:"🌙",t:`It's ${t}: time to wind down`,s:"Your brain saves today's learning while you sleep. Finish this part and sleep for 7 to 8 hours.",b:[["OK, wrapping up","ok"],["Don't remind me","sleepoff"]],auto:120})}
+function nudgeShow(o){if(document.getElementById("nudge"))return false;const host=document.querySelector("main")||document.body,el=document.createElement("div");el.id="nudge";el.className="nudge";el.dataset.kind=o.id||"";el.setAttribute("role","region");el.setAttribute("aria-label","Health reminder");
+  el.innerHTML=`<div class="ndcard"><span class="ndic" aria-hidden="true">${o.ic}</span><div class="ndtx"><b class="ndt">${escH(o.t)}</b><span class="ndsub">${escH(o.s)}</span><div class="ndbtns">${o.b.map(([l,a],i)=>`<button type="button" class="btn small${i?" ghost":""}" data-nd="${a}">${escH(l)}</button>`).join("")}</div></div></div>`;
+  host.appendChild(el);liveSay(o.t+". "+o.s);clearTimeout(NDT);if(o.auto)NDT=setTimeout(()=>nudgeAct(o.autoAct||"ok"),o.auto*1000);return true}
+function nudgeClose(){clearTimeout(NDT);clearInterval(NDI);const el=document.getElementById("nudge");if(el)el.remove()}
+function nudgeAct(a){const off=k=>{HLT[k]=0;store.set("bph_health",HLT);nudgeClose();alertBox("Reminder turned off. You can turn it on again on the Study time & goal page.")};
+  if(a==="eyego"){const el=document.getElementById("nudge");if(!el)return;clearTimeout(NDT);let n=20;el.querySelector(".ndt").textContent="Look far away…";el.querySelector(".ndsub").innerHTML=`<span class="ndcount num" aria-hidden="true">20</span> seconds left. Relax your eyes and blink.`;el.querySelector(".ndbtns").innerHTML=`<button type="button" class="btn small ghost" data-nd="eyelater">Stop</button>`;liveSay("Eye break started: 20 seconds.");
+    clearInterval(NDI);NDI=setInterval(()=>{n--;const c=el.querySelector(".ndcount");if(c)c.textContent=String(Math.max(0,n));if(n<=0){clearInterval(NDI);HC.eye=0;el.querySelector(".ndt").textContent="Eyes rested ✓";el.querySelector(".ndsub").textContent="+5 XP. Back to study!";el.querySelector(".ndbtns").innerHTML="";liveSay("Eyes rested. Plus 5 XP.");try{xpAdd(5,"")}catch(e){}NDT=setTimeout(nudgeClose,1800)}},1000);return}
+  if(a==="eyelater"){HC.eye=900;nudgeClose();return}
+  if(a==="eyeoff"){HC.eye=0;off("eye");return}
+  if(a==="brkgo"){HC.run=0;HC.eye=0;nudgeClose();go("relax");return}
+  if(a==="brklater"){HC.run=2700;nudgeClose();return}
+  if(a==="brkoff"){HC.run=0;off("brk");return}
+  if(a==="sleepoff"){off("sleep");return}
+  nudgeClose()}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b.dataset.nd)nudgeAct(b.dataset.nd)});
+
+/* ---------- streak freeze: a missed day doesn't break the streak if a freeze is left. Everyone starts with 1, earns 1 for every 7 days in a row, keeps at most 2. ---------- */
+var FRZ=store.get("bph_freeze",null);if(!FRZ||typeof FRZ!=="object"||typeof FRZ.n!=="number")FRZ={n:1,used:{},earned:{}};if(!FRZ.used||typeof FRZ.used!=="object")FRZ.used={};if(!FRZ.earned||typeof FRZ.earned!=="object")FRZ.earned={};FRZ.n=Math.max(0,Math.min(2,FRZ.n|0));
+function frzSave(){[FRZ.used,FRZ.earned].forEach(o=>{const ks=Object.keys(o).sort();while(ks.length>60)delete o[ks.shift()]});store.set("bph_freeze",FRZ)}
+function frzCheck(){try{if(!FRZ.n)return 0;const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-1);const gap=[];
+  for(let i=0;i<3;i++){const k=dateKey(d);if(days[k]||FRZ.used[k])break;gap.push(k);d.setDate(d.getDate()-1)}
+  if(!gap.length||gap.length>FRZ.n)return 0;const k2=dateKey(d);if(!(days[k2]||FRZ.used[k2]))return 0;
+  gap.forEach(k=>{FRZ.used[k]=1});FRZ.n-=gap.length;frzSave();const n=gap.length;
+  setTimeout(()=>{try{celebrate({ic:"❄️",t:"Streak saved!",s:(n>1?n+" streak freezes":"A streak freeze")+" covered the day"+(n>1?"s":"")+" you missed."});updateStreak()}catch(e){}},1200);return n}catch(e){return 0}}
+function frzEarn(){const n=streak(),k=todayKey();if(n>0&&n%7===0&&!FRZ.earned[k]){FRZ.earned[k]=1;if(FRZ.n<2){FRZ.n++;frzSave();celebrate({ic:"❄️",t:"Streak freeze earned!",s:n+" days in a row. If you miss a day, it keeps your streak safe."})}else frzSave()}}
+function frzLine(){return `❄️ Streak freezes: <b>${FRZ.n}</b> of 2. Miss a day and one is used by itself, so your streak stays. You earn one for every 7 days in a row.`}
+frzCheck();
+
+
+/* ================= FRIENDS & LEADERBOARD: an optional online profile (needs the /api/social server) =================
+   Username + display name + avatar only (no photo, email, phone, school or real name; birth year stays private and is
+   used only for the age rule). The app sends study minutes (last 7 days and today), streak and level. Everyone who
+   chooses to be shown appears on the leaderboard; friend requests; a small chat between friends with links, numbers and
+   social IDs blocked; block and report. Without the server the page says so and shows the setup steps. */
+const AVS=["🦊","🐼","🐯","🦁","🐨","🐸","🐵","🐧","🦉","🐙","🦄","🐲","🐳","🦋","🐝","🐞","🐢","🦖","🐱","🐶","🐰","🐻","🐮","🐷","🚀","🌟","⚡","🔥","🌈","🍀","🌻","🌙","☀️","🎯","🎨","🎸","🎧","⚽","🏏","🏀","📚","✏️","🔬","🧪","🧠","💡","🎓","🏆"];
+const AVC=["#2563eb","#7c3aed","#db2777","#dc2626","#ea580c","#16a34a","#0d9488","#475569"];
+const SOC={on:null,why:"",tok:store.get("bph_soc",null),me:store.get("bph_socme",null),tab:"board",kind:"week",board:null,fr:null,chat:null,msgs:[],sv:undefined,rin:0,unread:0,by:{},names:{},q:"",res:null,mode:"login",rc:null,lastSync:0,lastPush:0,lastPoll:0,lastNew:0,lastBody:"",av:null,report:null,modKey:null,mod:null,busy:false};
+const socAv=(av,cls)=>{const p=String(av||"0-0").split("-"),e=+p[0],c=+p[1];return `<span class="sav${cls?" "+cls:""}" style="--avc:${AVC[c]||AVC[0]}" aria-hidden="true">${AVS[e]||AVS[0]}</span>`};
+const socT=m=>{m=+m||0;return m<60?m+"m":Math.floor(m/60)+"h"+(m%60?" "+(m%60)+"m":"")};
+function socNotes(){return SOC.tok?(SOC.rin||0)+(SOC.unread||0):0}
+async function socApi(a,b){const h={"Content-Type":"application/json"};if(SOC.tok)h.Authorization="Bearer "+SOC.tok;let r,j=null;
+  try{r=await fetch("/api/social",{method:"POST",headers:h,body:JSON.stringify(Object.assign({a},b||{})),cache:"no-store"})}catch(e){return {ok:false,why:navigator.onLine===false?"offline":"net"}}
+  try{j=await r.json()}catch(e){if(r.status===404){SOC.on=false;SOC.why="nofile";try{sessionStorage.removeItem("bph_socst")}catch(_){}return {ok:false,why:"nofile"}}return {ok:false,why:"down"}}
+  if(r.status===401&&j&&j.why==="auth"&&SOC.tok)socOut(true);
+  if(r.status===503&&j&&["setup","paused","key","db","limit"].includes(j.why)){SOC.on=false;SOC.why=j.why;try{sessionStorage.removeItem("bph_socst")}catch(e){}}
+  return j||{ok:false,why:"down"}}
+async function socStatus(force){
+  if(!force){if(SOC.on!==null)return SOC.on;try{const o=JSON.parse(sessionStorage.getItem("bph_socst")||"null");if(o&&Date.now()-o.t<300000){SOC.on=o.on;SOC.why=o.why;return SOC.on}}catch(e){}}
+  if(location.protocol==="file:"){SOC.on=false;SOC.why="file";return false}
+  const site=typeof aiVercel==="function"?aiVercel():true;
+  try{const r=await fetch("/api/social",{cache:"no-store",headers:{Accept:"application/json"}});
+    if(!/json/.test(r.headers.get("content-type")||"")){SOC.on=false;SOC.why=!site?"notsite":r.status===404?"nofile":"down"}
+    else{let j=null;try{j=await r.json()}catch(e){}SOC.on=!!(j&&j.on);SOC.why=SOC.on?"":String(j&&j.why||"down")}}
+  catch(e){SOC.on=false;SOC.why=navigator.onLine===false?"offline":site?"net":"notsite"}
+  try{sessionStorage.setItem("bph_socst",JSON.stringify({t:Date.now(),on:SOC.on,why:SOC.why}))}catch(e){}return SOC.on}
+function socSave(j){if(j.tok){SOC.tok=j.tok;store.set("bph_soc",j.tok)}if(j.me){SOC.me=j.me;store.set("bph_socme",j.me)}}
+function socOut(expired){SOC.tok=null;SOC.me=null;SOC.fr=null;SOC.board=null;SOC.chat=null;SOC.rin=0;SOC.unread=0;SOC.sv=undefined;try{localStorage.removeItem("bph_soc");localStorage.removeItem("bph_socme");delete window.__MEM.bph_soc;delete window.__MEM.bph_socme}catch(e){}socBadge();if(expired)alertBox("You were logged out of Friends. Please log in again.");if(curPage()==="social")renderSocial()}
+/* the numbers others see: the last 7 days of study time, today's time, streak and level */
+function socStatsBody(){let wk=0;try{stDays(7).forEach(x=>{wk+=timeOn(x.k)})}catch(e){}const L=lv9(XP9.t);return {wk:Math.round(wk/60),td:Math.round(timeToday()/60),tdk:todayKey(),st:streak(),li:L.i,lv:L.name}}
+async function socPush(mode){if(!SOC.tok||!SOC.on)return;const body=socStatsBody(),key=JSON.stringify(body);
+  if(mode!==true&&(key===SOC.lastBody||Date.now()-SOC.lastPush<(mode==="board"?55000:890000)))return;SOC.lastPush=Date.now();SOC.lastBody=key;await socApi("stats",body)}
+async function socSync(){if(!SOC.tok||!SOC.on||document.visibilityState==="hidden")return;SOC.lastSync=Date.now();const j=await socApi("sync",{v:SOC.sv});if(!j||!j.ok||j.same)return;socApplySync(j)}
+function socApplySync(j){
+  const pr=SOC.rin,pu=SOC.unread,pby=SOC.by||{};SOC.sv=j.v;SOC.rin=j.rin||0;SOC.unread=j.unread||0;SOC.by=j.by||{};SOC.names=j.names||{};
+  const inChat=curPage()==="social"&&SOC.chat;
+  if(SOC.rin>pr&&j.newest){alertBox("👋 "+j.newest.dn+" sent you a friend request");try{if(sndOn())chime(false)}catch(e){}}
+  else if(SOC.unread>pu){const who=Object.keys(SOC.by).find(id=>(SOC.by[id]||0)>(pby[id]||0)&&!(inChat&&SOC.chat.id===id));if(who){alertBox("💬 New message from "+(SOC.names[who]||"a friend"));try{if(sndOn())chime(false)}catch(e){}}}
+  socBadge();if(curPage()==="social"&&!SOC.chat&&SOC.tab==="friends")socLoadFriends()}
+function socBadge(){const n=socNotes(),b=document.querySelector(".mbell");if(b){b.hidden=!SOC.tok;const d=b.querySelector(".mbdg");if(d){d.hidden=!n;d.textContent=n>9?"9+":String(n)}b.setAttribute("aria-label",n?`Friends: ${n} new`:"Friends")}
+  try{updateNavMeta()}catch(e){}const t=document.querySelector('#socBox [data-soctab="friends"] .stbdg');if(t){t.hidden=!n;t.textContent=String(n)}}
+function socTick(){if(!SOC.tok)return;if(SOC.on===null){socStatus().then(on=>{if(on){socSync();socPush(true)}});return}if(!SOC.on)return;
+  if(Date.now()-SOC.lastSync>=(curPage()==="social"?30000:120000))socSync();if(Date.now()-SOC.lastPush>=900000)socPush()}
+setInterval(socTick,15000);
+setTimeout(socTick,3500);
+/* chat: a cheap "anything new?" check every 4 seconds while it is open, every 8 seconds after a quiet minute and
+   every 15 seconds after 3 quiet minutes; the messages themselves are asked for only when something changed */
+function socChatTick(){if(!SOC.chat||curPage()!=="social"||document.visibilityState==="hidden"||!SOC.tok)return;const q=Date.now()-SOC.lastNew,gap=q>180000?15000:q>60000?8000:4000;if(Date.now()-SOC.lastPoll>=gap)socPoll()}
+setInterval(socChatTick,2000);
+async function socPoll(full){const c=SOC.chat;if(!c)return;SOC.lastPoll=Date.now();
+  if(!full&&SOC.sv!==undefined){const s=await socApi("sync",{v:SOC.sv});if(SOC.chat!==c||(s&&s.ok&&s.same))return;if(s&&s.ok)socApplySync(s)}
+  const since=SOC.msgs.length?SOC.msgs[SOC.msgs.length-1].ts:0;const j=await socApi("msgs",{with:c.id,since});
+  if(SOC.chat!==c)return;if(!j.ok){if(j.why==="notfriend"){SOC.chat=null;alertBox("You are no longer friends with this person.");renderSocial()}return}
+  const have=new Set(SOC.msgs.map(m=>m.i)),add=(j.msgs||[]).filter(m=>!have.has(m.i));if(add.length){SOC.msgs=SOC.msgs.concat(add).slice(-200);SOC.lastNew=Date.now();socPaintMsgs(true)}
+  if(SOC.by[c.id]){SOC.unread=Math.max(0,SOC.unread-SOC.by[c.id]);delete SOC.by[c.id];socBadge()}}
+function socPaintMsgs(scroll){const box=document.getElementById("scMsgs");if(!box)return;const me=SOC.me&&SOC.me.id;
+  box.innerHTML=SOC.msgs.length?SOC.msgs.map(m=>`<div class="scm${m.f===me?" mine":""}"><span class="sct">${escH(m.t)}</span><small>${new Date(m.ts).toLocaleString("en-IN",{hour:"numeric",minute:"2-digit",day:"numeric",month:"short"})}</small></div>`).join(""):`<p class="note scempty">No messages yet. Say hi and plan a study session together!</p>`;
+  if(scroll)box.scrollTop=box.scrollHeight}
+/* ---------- page ---------- */
+const SOCWHY={setup:"The Friends server is not set up yet on this website.",nofile:"The Friends server file is not on this website yet.",notsite:"Friends work only on the real website, not in this copy.",limit:"Friends has used up this month's free database limit, so it is resting until next month. Everything else in the app works as usual.",paused:"Friends are switched off for now by the people who run the app.",key:"The Friends server's database key is not right.",db:"The Friends database is not answering right now. Try again in a little while.",offline:"You're offline. Friends need internet.",file:"Friends work on the website, not in the saved one-file version.",net:"Couldn't reach the server. Check your internet and try again.",down:"The Friends server had a problem. Try again in a little while."};
+const SOCERR={un:"Username: 3 to 20 small letters, numbers or _ (no rude or reserved words).",dn:"Please choose a different display name.",pw:"Password: at least 8 characters.",age:"Online friends are for ages 13 and up. Check your birth year.",agree:"Please tick that you agree to the safety rules.",taken:"That username is taken. Try another one.",login:"Wrong username or password.",code:"That recovery code doesn't match this username.",rate:"Too many tries. Please wait a few minutes.",banned:"This account has been blocked by the moderators.",oldpw:"Your current password is not right.",net:SOCWHY.net,offline:SOCWHY.offline,down:SOCWHY.down,db:SOCWHY.db};
+const SOCDN={length:"Display name: 2 to 24 characters.",link:"Links can't be in a display name.",contact:"Phone numbers or emails can't be in a display name.",social:"Social media IDs can't be in a display name.",rude:"Please choose a kind display name."};
+const SOCFILTER={link:"Links can't be sent here, to keep everyone safe.",contact:"Phone numbers and emails can't be shared here, to keep everyone safe.",social:"Social media IDs can't be shared here, to keep everyone safe.",rude:"Please keep it kind: that message has a rude word."};
+function socErr(j){return j.why==="dn"?SOCDN[j.reason]||SOCERR.dn:SOCERR[j.why]||SOCWHY[j.why]||"Something went wrong. Please try again."}
+const SOCFIX={
+  nofile:`<p>Put <code>api/social.js</code> on GitHub inside a folder named <code>api</code> (Vercel only runs server files from there):</p><ol>
+  <li><b>On a computer:</b> GitHub → your repository → <b>Add file → Upload files</b> → drag the whole <code>api</code> folder from the zip onto the page → <b>Commit changes</b>.</li>
+  <li><b>On a phone:</b> <b>Add file → Create new file</b> → name it <code>api/readme.txt</code> (typing the <code>/</code> makes the folder) → type anything → <b>Commit changes</b>. Open the new <code>api</code> folder → <b>Add file → Upload files</b> → choose <code>social.js</code> and <code>ai.js</code> → <b>Commit changes</b>.</li></ol>
+  <p>Vercel publishes it in 1–2 minutes. Then press <b>Check again</b>.</p>`,
+  setup:`<p><code>api/social.js</code> is on the website ✓. Now add the free database (an adult should make this account):</p><ol>
+  <li><b>vercel.com</b> → your project → <b>Storage</b> → <b>Create Database</b> → <b>Upstash for Redis</b> → pick the <b>Free</b> plan.</li>
+  <li>Choose <b>Connect to project</b>. Vercel adds the database address and key to the project's Environment Variables by itself: never copy them into a file or a chat.</li>
+  <li>Optional, for moderators: add an Environment Variable <code>ADMIN_KEY</code> with a long secret password that only you know.</li>
+  <li><b>Deployments → ⋯ → Redeploy</b> (new variables work only after a redeploy).</li></ol><p class="note">Stay on the free plan and never add a card.</p>`,
+  key:`<p>The database address or key in Vercel is not right. Vercel → <b>Storage</b> → your Upstash database → <b>Connect to project</b> again (or check <code>KV_REST_API_URL</code> and <code>KV_REST_API_TOKEN</code> in Settings → Environment Variables, with no spaces), then <b>Redeploy</b>.</p>`,
+  paused:`<p>Friends were switched off with the Environment Variable <code>SOCIAL_OFF</code>. To switch them on, delete it in Vercel → Settings → Environment Variables, then <b>Redeploy</b>.</p>`};
+function socSetupHTML(){const w=SOC.why,off=w==="offline",away=w==="file"||w==="notsite",fix=SOCFIX[w]||(!w?SOCFIX.setup:"");
+  const title=off?"Friends need internet":away?"Friends work only on the website":w==="limit"?"Friends are resting until next month":w==="paused"?"Friends are switched off for now":w==="db"||w==="down"||w==="net"?"Friends can't connect right now":"Friends are not switched on yet";
+  return `<div class="card socset"><h2>${title}</h2><p>${escH(SOCWHY[w]||SOCWHY.setup)}${away?` Open <a href="https://${MAINHOST}/#social" target="_blank" rel="noopener">${MAINHOST}</a>.`:""}</p>${fix?`
+  <details class="socsteps"><summary>For the people who run the website: what's left?</summary>${fix}</details>`:""}
+  ${away?"":`<button type="button" class="btn ghost small" data-socretry="1">Check again</button>`}</div>`}
+function socAuthHTML(){const m=SOC.mode,y=new Date().getFullYear(),L=window.BPHAuth&&BPHAuth.available&&BPHAuth.available()&&BPHAuth.current&&BPHAuth.current();
+  const tabs=`<div class="ssegs" role="group" aria-label="Account">${[["login","Log in"],["signup","Create account"],["recover","Forgot password"]].map(([k,l])=>`<button type="button" class="sseg" data-socmode="${k}" aria-pressed="${m===k}">${l}</button>`).join("")}</div>`;
+  let f="";
+  if(m==="signup")f=`<form class="socform" data-socform="signup" novalidate>
+   <label for="sfUn">Username <small>(3–20 small letters, numbers or _ · people can find you by it)</small></label><input id="sfUn" autocomplete="username" maxlength="20" spellcheck="false" autocapitalize="none" value="${L&&/^[a-z0-9_]{3,20}$/.test(L.username)?escH(L.username):""}">
+   <label for="sfDn">Display name <small>(a nickname is best; no real full name needed)</small></label><input id="sfDn" maxlength="24" autocomplete="nickname">
+   <label for="sfPw">Password <small>(8 or more characters)</small></label><input id="sfPw" type="password" autocomplete="new-password" maxlength="100">
+   <label for="sfBy">Birth year <small>(private: never shown to anyone)</small></label><select id="sfBy"><option value="">Choose</option>${Array.from({length:60},(_,i)=>y-13-i).map(v=>`<option value="${v}">${v}</option>`).join("")}</select>
+   <fieldset class="socav"><legend>Avatar</legend>${socAvPick(SOC.av||"0-0")}</fieldset>
+   <label class="soccheck"><input type="checkbox" id="sfOk"> I'll be kind and keep chats about studies. I won't share my phone number, address, school or photos, and I'll tell a parent or teacher if anyone makes me uncomfortable.</label>
+   <button type="submit" class="btn">Create my profile</button></form>`;
+  else if(m==="recover")f=`<form class="socform" data-socform="recover" novalidate><p class="note">Use the recovery code you saved when you made your profile.</p>
+   <label for="sfUn">Username</label><input id="sfUn" autocomplete="username" maxlength="20" spellcheck="false" autocapitalize="none">
+   <label for="sfRc">Recovery code</label><input id="sfRc" maxlength="20" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX">
+   <label for="sfPw">New password</label><input id="sfPw" type="password" autocomplete="new-password" maxlength="100"><button type="submit" class="btn">Set new password</button></form>`;
+  else f=`<form class="socform" data-socform="login" novalidate><label for="sfUn">Username</label><input id="sfUn" autocomplete="username" maxlength="20" spellcheck="false" autocapitalize="none">
+   <label for="sfPw">Password</label><input id="sfPw" type="password" autocomplete="current-password" maxlength="100"><button type="submit" class="btn">Log in</button></form>`;
+  return `<div class="card socwel"><h2>Study with friends</h2><ul class="socpts"><li>🏆 A leaderboard of everyone's study time and streak</li><li>👋 Find classmates and send friend requests</li><li>💬 Chat with your friends about studies</li></ul><p class="note">Your study progress stays on this phone; only your study minutes, streak and level are shared.${/^https?:$/.test(location.protocol)?` <a href="privacy.html#friends" target="_blank" rel="noopener">What is saved online</a>`:""}</p></div>
+  <div class="card">${tabs}${f}<p class="socmsg" id="socMsg" role="status"></p></div>`}
+function socAvPick(av){const p=String(av).split("-"),e=+p[0]||0,c=+p[1]||0;
+  return `<div class="avgrid" role="group" aria-label="Choose a picture">${AVS.map((x,i)=>`<button type="button" class="avb${i===e?" on":""}" data-socave="${i}" aria-pressed="${i===e}" aria-label="Picture ${i+1}">${x}</button>`).join("")}</div>
+  <div class="avcol" role="group" aria-label="Choose a colour">${AVC.map((x,i)=>`<button type="button" class="avc${i===c?" on":""}" data-socavc="${i}" aria-pressed="${i===c}" aria-label="Colour ${i+1}" style="--avc:${x}"></button>`).join("")}</div>
+  <div class="avprev">${socAv(e+"-"+c,"big")}<span class="note">Preview</span></div>`}
+function socBtn(r){const id=escH(r.id);
+  if(r.rel==="me")return `<span class="lbyou">You</span>`;
+  if(r.rel==="friend")return `<button type="button" class="btn ghost small" data-socchat="${id}">💬 Chat</button>`;
+  if(r.rel==="in")return `<button type="button" class="btn small" data-socacc="${id}">Accept</button>`;
+  if(r.rel==="out")return `<button type="button" class="btn ghost small" data-soccancel="${id}">Requested · cancel</button>`;
+  if(r.rel==="age")return `<button type="button" class="btn ghost small" disabled aria-describedby="socAgeNote">Age gap</button>`;
+  return `<button type="button" class="btn small" data-socadd="${id}">+ Add friend</button>`}
+function socRow(r,i,showRank){const val=SOC.kind==="streak"?`<b>🔥 ${r.st}</b><small>day streak</small>`:`<b>${socT(r.wk)}</b><small>last 7 days</small>`;
+  return `<li class="lbrow${r.rel==="me"?" me":""}">${showRank?`<span class="lbrk">${i}</span>`:""}${socAv(r.av)}<span class="lbnm"><b>${escH(r.dn)}</b><small data-nomath>@${escH(r.un)}${r.lv?" · "+escH(r.lv):""}</small></span><span class="lbval">${val}</span><span class="lbact">${socBtn(r)}</span></li>`}
+function socBoardHTML(){const B=SOC.board;
+  let h=`<div class="soctools"><div class="ssegs" role="group" aria-label="Leaderboard type">${[["week","Study time"],["streak","Streak"]].map(([k,l])=>`<button type="button" class="sseg" data-sockind="${k}" aria-pressed="${SOC.kind===k}">${l}</button>`).join("")}</div>
+  <form class="socsearch" data-socsearch="1" role="search"><label for="socQ" class="vh">Search people by name or username</label><input id="socQ" type="search" placeholder="Search name or @username" maxlength="24" value="${escH(SOC.q)}" autocomplete="off" spellcheck="false"><button type="submit" class="btn small">Search</button></form></div>`;
+  if(SOC.res)h+=`<div class="card socres"><div class="today-h"><h3>Search: “${escH(SOC.q)}”</h3><button type="button" class="linkbtn" data-socclear="1">Clear</button></div>${SOC.res.length?`<ol class="lblist plain">${SOC.res.map(r=>socRow(r,0,false)).join("")}</ol>`:`<p class="note">Nobody found. Check the spelling, or ask your friend for their @username.</p>`}</div>`;
+  if(!B)return h+`<p class="note">Loading the leaderboard…</p>`;
+  if(B.err)return h+`<p class="socmsg">${escH(B.err)}</p>`;
+  h+=`<div class="card"><div class="today-h"><h3>${SOC.kind==="streak"?"Longest streaks":"Most study time, last 7 days"}</h3>${B.myRank?`<span class="note" style="margin:0">You: #${B.myRank} of ${B.total}</span>`:""}</div>
+  ${B.rows.length?`<ol class="lblist">${B.rows.map((r,i)=>socRow(r,B.off+i+1,true)).join("")}</ol>`:`<p class="note">Nobody here yet. Invite your classmates!</p>`}
+  ${B.rows.length>=50&&B.off<450?`<button type="button" class="btn ghost small" data-socmore="1">Show more</button>`:""}
+  <p class="note" id="socAgeNote">“Age gap”: when someone is under 18, friends must be born at most 3 years apart, to keep everyone safe. Study time is what each person's app counts.</p></div>`;
+  return h}
+function socFriendsHTML(){const F=SOC.fr;if(!F)return `<p class="note">Loading…</p>`;if(F.err)return `<p class="socmsg">${escH(F.err)}</p>`;const tk=todayKey();let h="";
+  if(F.rin.length)h+=`<div class="card"><h3>Friend requests</h3><ol class="lblist plain">${F.rin.map(r=>`<li class="lbrow">${socAv(r.av)}<span class="lbnm"><b>${escH(r.dn)}</b><small data-nomath>@${escH(r.un)}${r.lv?" · "+escH(r.lv):""}</small></span><span class="lbact two"><button type="button" class="btn small" data-socacc="${escH(r.id)}">Accept</button><button type="button" class="btn ghost small" data-socdec="${escH(r.id)}">Decline</button></span></li>`).join("")}</ol></div>`;
+  h+=`<div class="card"><h3>Friends${F.friends.length?" ("+F.friends.length+")":""}</h3>${F.friends.length?`<ol class="lblist plain">${F.friends.map(r=>`<li class="lbrow">${socAv(r.av)}<span class="lbnm"><b>${escH(r.dn)}${r.unread?` <span class="unr">${r.unread} new</span>`:""}</b><small data-nomath>${r.tdk===tk&&r.td?"Today "+socT(r.td):"Not studied today yet"} · 🔥 ${r.st} · ${socT(r.wk)} this week</small></span><span class="lbact"><button type="button" class="btn${r.unread?"":" ghost"} small" data-socchat="${escH(r.id)}">💬 Chat</button></span></li>`).join("")}</ol>`:`<p class="note">No friends yet. Find classmates on the leaderboard, or search their @username.</p><button type="button" class="btn small" data-soctab="board">Open the leaderboard</button>`}</div>`;
+  if(F.rout.length)h+=`<div class="card"><h3>Requests you sent</h3><ol class="lblist plain">${F.rout.map(r=>`<li class="lbrow">${socAv(r.av)}<span class="lbnm"><b>${escH(r.dn)}</b><small data-nomath>@${escH(r.un)}</small></span><span class="lbact"><button type="button" class="btn ghost small" data-soccancel="${escH(r.id)}">Cancel</button></span></li>`).join("")}</ol></div>`;
+  if(F.blocked.length)h+=`<details class="card socblk"><summary>Blocked (${F.blocked.length})</summary><ol class="lblist plain">${F.blocked.map(r=>`<li class="lbrow">${socAv(r.av)}<span class="lbnm"><b>${escH(r.dn)}</b>${r.un?`<small data-nomath>@${escH(r.un)}</small>`:""}</span><span class="lbact"><button type="button" class="btn ghost small" data-socunb="${escH(r.id)}">Unblock</button></span></li>`).join("")}</ol></details>`;
+  return h}
+function socChatHTML(){const c=SOC.chat,R=SOC.report;
+  return `<div class="card socchat"><div class="schead"><button type="button" class="btn ghost small" data-socback="1" aria-label="Back to friends">‹</button>${socAv(c.av)}<span class="lbnm"><b>${escH(c.dn)}</b><small data-nomath>@${escH(c.un)}</small></span>
+  <details class="scmenu"><summary aria-label="More options for this chat">⋯</summary><div class="scmenu-b"><button type="button" data-socrep="1">🚩 Report</button><button type="button" data-socblk="${escH(c.id)}">⛔ Block</button><button type="button" data-socunf="${escH(c.id)}">Remove friend</button></div></details></div>
+  <p class="scsafe">🛡️ Keep it about studies. Never share your phone number, address, school or photos. If anyone makes you uncomfortable, block and report them, and tell a parent or teacher.</p>
+  ${R?`<form class="screp" data-socrepf="1"><h3>Report ${escH(c.dn)}</h3><label for="srWhy">What happened?</label><select id="srWhy"><option>Rude or bullying</option><option>Asked for my number, address, school or photos</option><option>Shared something not okay</option><option>Spam</option><option>Something else</option></select><label for="srTx">More details (optional)</label><textarea id="srTx" maxlength="250" rows="2"></textarea><label class="soccheck"><input type="checkbox" id="srBl" checked> Also block ${escH(c.dn)}</label><div class="row"><button type="submit" class="btn small">Send report</button><button type="button" class="btn ghost small" data-socrepx="1">Cancel</button></div><p class="note">Moderators read reports and can remove accounts. If you feel unsafe, talk to a parent or teacher now.</p></form>`:""}
+  <div class="scmsgs" id="scMsgs" role="log" aria-label="Messages with ${escH(c.dn)}"></div>
+  <p class="scerr" id="scErr" role="status"></p><form class="scform" data-socsend="1"><label for="scIn" class="vh">Message to ${escH(c.dn)}</label><textarea id="scIn" rows="1" maxlength="300" placeholder="Type a message…"></textarea><button type="submit" class="btn">Send</button></form></div>`}
+function socProfileHTML(){const me=SOC.me||{},av=SOC.av||me.av||"0-0",M=SOC.mod;
+  return `<div class="card"><h3>Picture and name</h3><form class="socform" data-socform="profile" novalidate><fieldset class="socav"><legend>Avatar</legend>${socAvPick(av)}</fieldset>
+   <label for="spDn">Display name</label><input id="spDn" maxlength="24" value="${escH(me.dn||"")}"><button type="submit" class="btn small">Save</button><p class="socmsg" id="spMsg" role="status"></p></form>
+   <p class="note">Real photos can't be uploaded: strangers can see the leaderboard, so a picture of you is not safe there.</p></div>
+  <div class="card"><h3>Privacy</h3><label class="soccheck"><input type="checkbox" data-soclb="1"${me.lb!==false?" checked":""}> Show me on the leaderboard and in search</label><p class="note">If you turn this off, only your friends can see you.</p></div>
+  <div class="card"><h3>Password and recovery code</h3><form class="socform" data-socform="password" novalidate><label for="spOld">Current password</label><input id="spOld" type="password" autocomplete="current-password" maxlength="100"><label for="spNew">New password</label><input id="spNew" type="password" autocomplete="new-password" maxlength="100"><div class="row"><button type="submit" class="btn small">Change password</button><button type="button" class="btn ghost small" data-socnewrc="1">Get a new recovery code</button></div><p class="socmsg" id="spPwMsg" role="status"></p></form></div>
+  <div class="card"><h3>This device</h3><div class="row"><button type="button" class="btn ghost small" data-soclogout="1">Log out of Friends</button></div>
+   <details class="socdel"><summary>Delete my online profile</summary><p>This removes your profile, friends, requests and chats from the server for good. Your study progress on this phone stays.</p><form class="socform" data-socform="delete" novalidate><label for="spDel">Password</label><input id="spDel" type="password" autocomplete="current-password" maxlength="100"><button type="submit" class="btn small danger">Delete for good</button><p class="socmsg" id="spDelMsg" role="status"></p></form></details></div>
+  <details class="card socmodc"${M?" open":""}><summary>Moderator tools</summary>${M?socModHTML():`<form class="socform" data-socform="mod" novalidate><label for="smKey">Moderator key</label><input id="smKey" type="password" autocomplete="off" maxlength="200"><button type="submit" class="btn small">Open reports</button><p class="socmsg" id="smMsg" role="status"></p></form>`}</details>`}
+function socModHTML(){const L=SOC.mod||[];if(!L.length)return `<p class="note">No reports. 🎉</p>`;
+  return `<ol class="modlist">${L.map(r=>`<li class="card"><p><b>${escH(r.whoName)}</b> reported by ${escH(r.byName)} · ${new Date(r.ts).toLocaleString("en-IN")}</p><p>“${escH(r.why)}”</p>${r.msgs&&r.msgs.length?`<details><summary>Last messages (${r.msgs.length})</summary><ul class="modmsgs">${r.msgs.map(m=>`<li><b>${m.f===r.who?"Reported":"Reporter"}:</b> ${escH(m.t)}</li>`).join("")}</ul></details>`:""}<button type="button" class="btn small${r.banned?" ghost":" danger"}" data-socban="${escH(r.who)}" data-banned="${r.banned?1:0}">${r.banned?"Unban":"Ban account"}</button></li>`).join("")}</ol>`}
+function socRcHTML(){return `<div class="card socrc"><h2>Save your recovery code</h2><p>If you forget your password, this code is the only way back in. Write it in your notebook or take a screenshot. Don't share it.</p><p class="rccode num" data-nomath>${escH(SOC.rc)}</p><div class="row"><button type="button" class="btn ghost small" data-soccopy="1">Copy</button><button type="button" class="btn small" data-socrcok="1">I've saved it</button></div></div>`}
+function renderSocial(){const box=document.getElementById("socBox");if(!box)return;
+  if(SOC.on===null){box.innerHTML=`<p class="note">Checking the Friends server…</p>`;socStatus().then(()=>{if(curPage()==="social")renderSocial()});return}
+  if(!SOC.on){box.innerHTML=socSetupHTML();return}
+  if(SOC.rc){box.innerHTML=socRcHTML();return}
+  if(!SOC.tok){box.innerHTML=socAuthHTML();return}
+  const me=SOC.me||{},n=socNotes();
+  let h=`<div class="card socme">${socAv(me.av,"big")}<span class="lbnm"><b>${escH(me.dn||"")}</b><small data-nomath>@${escH(me.un||"")}</small></span></div>
+  <div class="ssegs soctabs" role="tablist" aria-label="Friends sections">${[["board","Leaderboard"],["friends","Friends"],["profile","My profile"]].map(([k,l])=>`<button type="button" role="tab" class="sseg" data-soctab="${k}" aria-selected="${SOC.tab===k&&!SOC.chat}">${l}${k==="friends"?`<span class="stbdg"${n?"":" hidden"}>${n}</span>`:""}</button>`).join("")}</div>`;
+  if(SOC.chat)h+=socChatHTML();else if(SOC.tab==="friends")h+=socFriendsHTML();else if(SOC.tab==="profile")h+=socProfileHTML();else h+=socBoardHTML();
+  box.innerHTML=h;if(SOC.chat)socPaintMsgs(true);socBadge()}
+async function socLoadBoard(more){if(!more)SOC.board=SOC.board&&SOC.board.kind===SOC.kind?SOC.board:null;const off=more&&SOC.board?SOC.board.off+50:0;const j=await socApi("board",{kind:SOC.kind,off});
+  if(j.ok){j.kind=SOC.kind;if(more&&SOC.board){j.rows=SOC.board.rows.concat(j.rows);j.off=0}SOC.board=j}else SOC.board={kind:SOC.kind,rows:[],err:socErr(j)};if(curPage()==="social"&&SOC.tab==="board"&&!SOC.chat)renderSocial()}
+async function socLoadFriends(){const j=await socApi("friends");SOC.fr=j.ok?j:{err:socErr(j)};if(j.ok){SOC.rin=j.rin.length;SOC.unread=j.friends.reduce((a,f)=>a+(f.unread||0),0);socBadge()}if(curPage()==="social"&&SOC.tab==="friends"&&!SOC.chat)renderSocial()}
+function socOpen(){if(!SOC.tok||!SOC.on)return;if(SOC.chat){socPoll(true);return}if(SOC.tab==="board"){socPush("board");socLoadBoard()}else if(SOC.tab==="friends")socLoadFriends()}
+function socMsg(id,t){const el=document.getElementById(id);if(el)el.textContent=t}
+function socVal(id){const el=document.getElementById(id);return el?el.value:""}
+async function socForm(kind,f){if(SOC.busy)return;SOC.busy=true;const btn=f.querySelector('[type="submit"]');if(btn)btn.disabled=true;
+  try{
+  if(kind==="login"||kind==="signup"||kind==="recover"){const b={un:socVal("sfUn").trim().toLowerCase(),pw:socVal("sfPw")};
+    if(kind==="signup")Object.assign(b,{dn:socVal("sfDn").trim(),by:+socVal("sfBy"),av:SOC.av||"0-0",agree:!!(document.getElementById("sfOk")||{}).checked});
+    if(kind==="recover")b.rc=socVal("sfRc");
+    if(kind==="signup"&&!b.agree){socMsg("socMsg",SOCERR.agree);return}if(kind==="signup"&&!b.by){socMsg("socMsg",SOCERR.age);return}
+    const j=await socApi(kind,b);if(!j.ok){socMsg("socMsg",socErr(j));
+      if(j.why==="banned"&&!document.getElementById("socErase")){const m=document.getElementById("socMsg");if(m)m.insertAdjacentHTML("afterend",`<p class="note" id="socErase">You can still delete this profile and everything in it from the server. <button type="button" class="btn small ghost" data-soceraseb="1">Delete this profile</button></p>`)}return}
+    socSave(j);SOC.av=null;SOC.tab="board";SOC.board=null;SOC.sv=undefined;if(j.rc)SOC.rc=j.rc;socPush(true);socSync();renderSocial();if(!j.rc){alertBox("Welcome, "+j.me.dn+"! 👋");socOpen()}return}
+  if(kind==="profile"){const j=await socApi("profile",{dn:socVal("spDn").trim(),av:SOC.av||(SOC.me||{}).av||"0-0"});if(!j.ok){socMsg("spMsg",socErr(j));return}socSave(j);SOC.av=null;SOC.board=null;renderSocial();alertBox("Profile saved ✓");return}
+  if(kind==="password"){const j=await socApi("password",{old:socVal("spOld"),pw:socVal("spNew")});socMsg("spPwMsg",j.ok?"Password changed ✓":socErr(j));if(j.ok){document.getElementById("spOld").value="";document.getElementById("spNew").value=""}return}
+  if(kind==="delete"){const j=await socApi("delete",{pw:socVal("spDel")});if(!j.ok){socMsg("spDelMsg",socErr(j));return}socOut(false);alertBox("Your online profile was deleted.");return}
+  if(kind==="mod"){const key=socVal("smKey");const j=await socApi("admin",{key,op:"reports"});if(!j.ok){socMsg("smMsg",j.why==="noadmin"?"Moderator tools are not set up (ADMIN_KEY).":j.why==="badkey"?"Wrong moderator key.":socErr(j));return}SOC.modKey=key;SOC.mod=j.reports;renderSocial();return}
+  }finally{SOC.busy=false;if(btn&&btn.isConnected)btn.disabled=false}}
+async function socRel(a,id,okMsg){const key=a==="accept"||a==="decline"?"from":a==="req"||a==="cancel"?"to":"id";const j=await socApi(a,{[key]:id});
+  if(!j.ok){alertBox(j.why==="age"?"Friends must be of a similar age (born at most 3 years apart) when someone is under 18.":j.why==="blocked"?"You can't send a request to this person.":j.why==="full"?"This person has too many pending requests. Try later.":socErr(j));return false}
+  if(okMsg)alertBox(okMsg);SOC.board=SOC.board?Object.assign(SOC.board,{rows:SOC.board.rows.map(r=>r.id===id?Object.assign({},r,{rel:j.rel||(a==="cancel"||a==="decline"?"none":r.rel)}):r)}):null;
+  if(SOC.res)SOC.res=SOC.res.map(r=>r.id===id?Object.assign({},r,{rel:j.rel||(a==="cancel"?"none":r.rel)}):r);
+  if(curPage()==="social"){if(SOC.tab==="friends"&&!SOC.chat)socLoadFriends();else renderSocial()}return true}
+function socFocus(sel){setTimeout(()=>{const el=document.querySelector(sel);if(el)try{el.focus({preventScroll:true})}catch(e){}},30)}
+document.addEventListener("submit",e=>{const f=e.target;if(!f||!f.matches)return;
+  if(f.matches("[data-socform]")){e.preventDefault();socForm(f.dataset.socform,f);return}
+  if(f.matches("[data-socsearch]")){e.preventDefault();const q=socVal("socQ").trim();SOC.q=q;if(q.replace(/^@/,"").length<2){SOC.res=null;renderSocial();return}socApi("search",{q}).then(j=>{SOC.res=j.ok?j.rows:[];renderSocial();socFocus("#socQ")});return}
+  if(f.matches("[data-socsend]")){e.preventDefault();const inp=document.getElementById("scIn"),t=(inp&&inp.value||"").trim(),c=SOC.chat;if(!t||!c)return;
+    socApi("send",{to:c.id,t}).then(j=>{if(SOC.chat!==c)return;if(!j.ok){socMsg("scErr",j.why==="filter"?SOCFILTER[j.reason]||"That message can't be sent.":j.why==="long"?"Messages can be up to 300 characters.":j.why==="rate"?"Slow down a little: too many messages.":j.why==="notfriend"||j.why==="blocked"?"You can't message this person now.":socErr(j));try{f.scrollIntoView({block:"nearest"})}catch(_){}return}
+      inp.value="";socMsg("scErr","");SOC.msgs.push(j.msg);SOC.lastNew=Date.now();socPaintMsgs(true);inp.focus()});return}
+  if(f.matches("[data-socrepf]")){e.preventDefault();const c=SOC.chat;if(!c)return;const why=socVal("srWhy")+(socVal("srTx").trim()?": "+socVal("srTx").trim():""),bl=!!(document.getElementById("srBl")||{}).checked;
+    socApi("report",{id:c.id,why,block:bl}).then(j=>{if(!j.ok){alertBox(socErr(j));return}SOC.report=null;alertBox("Report sent. Thank you for keeping Study Hub safe.");if(bl){SOC.chat=null;SOC.tab="friends";socLoadFriends()}renderSocial()})}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&e.target&&e.target.id==="scIn"){e.preventDefault();const f=e.target.closest("form");if(f)f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event("submit",{cancelable:true,bubbles:true}))}});
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.socmode){SOC.mode=d.socmode;renderSocial();socFocus(`[data-socmode="${d.socmode}"]`);return}
+  if(d.socretry){SOC.on=null;try{sessionStorage.removeItem("bph_socst")}catch(_){}renderSocial();return}
+  if(d.socave!=null||d.socavc!=null){const cur=String(SOC.av||(SOC.me||{}).av||"0-0").split("-");if(d.socave!=null)cur[0]=d.socave;else cur[1]=d.socavc;SOC.av=cur[0]+"-"+cur[1];
+    const f=b.closest("fieldset");if(f){f.innerHTML=`<legend>Avatar</legend>${socAvPick(SOC.av)}`;socFocus(d.socave!=null?`[data-socave="${cur[0]}"]`:`[data-socavc="${cur[1]}"]`)}return}
+  if(d.socrcok){SOC.rc=null;renderSocial();alertBox("Welcome, "+((SOC.me||{}).dn||"")+"! 👋");socOpen();return}
+  if(d.soceraseb){if(d.armed!=="1"){d.armed="1";b.textContent="Tap again to delete for good";return}
+    if(SOC.busy)return;SOC.busy=true;b.disabled=true;socApi("erase",{un:socVal("sfUn").trim().toLowerCase(),pw:socVal("sfPw")}).then(j=>{SOC.busy=false;
+      if(!j.ok){b.disabled=false;socMsg("socMsg",socErr(j));return}const n=document.getElementById("socErase");if(n)n.remove();["sfUn","sfPw"].forEach(id=>{const el=document.getElementById(id);if(el)el.value=""});socMsg("socMsg","");alertBox("Your online profile was deleted.")});return}
+  if(d.soccopy){try{navigator.clipboard.writeText(SOC.rc).then(()=>alertBox("Copied ✓"),()=>{})}catch(_){}return}
+  if(!SOC.tok)return;
+  if(d.soctab){SOC.tab=d.soctab;SOC.chat=null;SOC.report=null;renderSocial();socOpen();socFocus(`[data-soctab="${d.soctab}"]`);return}
+  if(d.sockind){SOC.kind=d.sockind;SOC.board=null;renderSocial();socLoadBoard();return}
+  if(d.socmore){socLoadBoard(true);return}
+  if(d.socclear){SOC.q="";SOC.res=null;renderSocial();return}
+  if(d.socadd){socRel("req",d.socadd,"Friend request sent 👋");return}
+  if(d.socacc){socRel("accept",d.socacc,"You are now friends! 🎉");return}
+  if(d.socdec){socRel("decline",d.socdec);return}
+  if(d.soccancel){socRel("cancel",d.soccancel,"Request cancelled");return}
+  if(d.socunb){socRel("unblock",d.socunb,"Unblocked");return}
+  if(d.socchat){const id=d.socchat,src=(SOC.fr&&SOC.fr.friends||[]).concat(SOC.board&&SOC.board.rows||[],SOC.res||[]).find(r=>r.id===id);if(!src)return;SOC.chat={id,dn:src.dn,un:src.un,av:src.av};SOC.msgs=[];SOC.report=null;SOC.lastNew=Date.now();renderSocial();socPoll(true);socFocus("#scIn");return}
+  if(d.socback){SOC.chat=null;SOC.report=null;SOC.tab="friends";renderSocial();socLoadFriends();return}
+  if(d.socrep){SOC.report=1;renderSocial();socFocus("#srWhy");return}
+  if(d.socrepx){SOC.report=null;renderSocial();return}
+  if(d.socblk){const c=SOC.chat;socRel("block",d.socblk,"Blocked. They can't message you or send requests.").then(ok=>{if(ok&&c){SOC.chat=null;SOC.tab="friends";socLoadFriends();renderSocial()}});return}
+  if(d.socunf){const c=SOC.chat;socRel("unfriend",d.socunf,"Removed from friends").then(ok=>{if(ok&&c){SOC.chat=null;SOC.tab="friends";socLoadFriends();renderSocial()}});return}
+  if(d.socnewrc){const pw=socVal("spOld");if(!pw){socMsg("spPwMsg","Type your current password first.");return}socApi("newrc",{pw}).then(j=>{if(!j.ok){socMsg("spPwMsg",socErr(j));return}SOC.rc=j.rc;renderSocial()});return}
+  if(d.soclogout){socApi("logout").then(()=>{socOut(false);alertBox("Logged out of Friends on this device.")});return}
+  if(d.socban){const ban=d.banned!=="1";socApi("admin",{key:SOC.modKey,op:ban?"ban":"unban",id:d.socban}).then(j=>{if(!j.ok){alertBox(socErr(j));return}alertBox(ban?"Account banned.":"Account unbanned.");socApi("admin",{key:SOC.modKey,op:"reports"}).then(r=>{if(r.ok){SOC.mod=r.reports;renderSocial()}})});return}});
+document.addEventListener("change",e=>{const t=e.target;if(t&&t.dataset&&t.dataset.soclb&&SOC.tok){socApi("profile",{lb:t.checked}).then(j=>{if(j.ok){socSave(j);SOC.board=null;alertBox(t.checked?"You're on the leaderboard again.":"Hidden from the leaderboard and search.")}else{t.checked=!t.checked;alertBox(socErr(j))}})}});
+
 var RUNID=(window.__RUNID=(window.__RUNID||0)+1),INITBOOT=true,
   INITQ=KEYS.map(k=>()=>renderSubject(k)).concat([()=>renderTracker(),()=>renderPYQ(),()=>renderTest(),()=>renderQuiz(),()=>renderImp(),()=>renderBuilder(),()=>renderPapers(),()=>renderExam(),()=>renderMistakes(),()=>renderStats(),()=>renderFocus(),()=>renderFormulas(),()=>renderCorner(),()=>renderPlanner(),()=>renderMock(),()=>renderNotes(),()=>renderNcert(),()=>renderBank(),()=>syncLabels()]);
 function initFlush(){while(INITQ.length){const f=INITQ.shift();try{f()}catch(e){console.error(e)}}}
@@ -3120,6 +3959,6 @@ INITBOOT=false;setTimeout(initDrain,50);
 try{const bt=document.getElementById("fxBoot");if(bt)setTimeout(()=>bt.classList.add("done"),350)}catch(e){}
 document.addEventListener("pointermove",e=>{if(document.documentElement.dataset.skin!=="future"||e.pointerType!=="mouse")return;const el=e.target.closest&&e.target.closest(".card,.qt2,.subcard,.stcard");if(!el)return;const r=el.getBoundingClientRect();el.style.setProperty("--mx",(e.clientX-r.left)+"px");el.style.setProperty("--my",(e.clientY-r.top)+"px")},{passive:true});
 
-;(function(){const ex={go:()=>go,MK:()=>MK,EXSEL:()=>EXSEL,renderAllX:()=>renderAllX,renderMock:()=>renderMock,mockPick:()=>mockPick,mockRows:()=>mockRows,EXAMS:()=>EXAMS,parseNum:()=>parseNum,alertBox:()=>alertBox,STREAM:()=>STREAM,MODE:()=>MODE,KEYS:()=>KEYS,GQ:()=>GQ,BANK:()=>BANK,SUBJ:()=>SUBJ,BANKRAW:()=>BANKRAW,fsData:()=>fsData,ALLCH:()=>ALLCH,modeSubjects:()=>modeSubjects,chTopics:()=>chTopics,chBank:()=>chBank,qTopic:()=>qTopic,JL_M:()=>JL_M,LV:()=>LV,lvPool:()=>lvPool,lvBuild:()=>lvBuild,lvCheck:()=>lvCheck,lvTyped:()=>lvTyped,lvScore:()=>lvScore,lvLevel:()=>lvLevel,lvNums:()=>lvNums,lvIsNum:()=>lvIsNum,lvNumMatch:()=>lvNumMatch,lvStart:()=>lvStart,addMistake:()=>addMistake,lvGenItem:()=>lvGenItem,ntHits:()=>ntHits,fsHits:()=>fsHits,NCST:()=>NCST,FSS:()=>FSS,lvNcOf:()=>lvNcOf,lvNoteItems:()=>lvNoteItems,chNC:()=>chNC,parseNotes:()=>parseNotes,CHAP:()=>CHAP,seededFor:()=>seededFor,AIS:()=>AIS,aiStatus:()=>aiStatus,aiScan:()=>aiScan,aiFmt:()=>aiFmt,aiPlanCtx:()=>aiPlanCtx,GS:()=>GS,gsOpen:()=>gsOpen,gsFind:()=>gsFind,chProg:()=>chProg,course:()=>course,CHS:()=>CHS,renderChapter:()=>renderChapter,resAll:()=>resAll};for(const k in ex){try{Object.defineProperty(window,k,{get:ex[k],configurable:true})}catch(_){}}})();
+;(function(){const ex={go:()=>go,MK:()=>MK,EXSEL:()=>EXSEL,renderAllX:()=>renderAllX,renderMock:()=>renderMock,mockPick:()=>mockPick,mockRows:()=>mockRows,EXAMS:()=>EXAMS,parseNum:()=>parseNum,alertBox:()=>alertBox,STREAM:()=>STREAM,MODE:()=>MODE,KEYS:()=>KEYS,GQ:()=>GQ,BANK:()=>BANK,SUBJ:()=>SUBJ,BANKRAW:()=>BANKRAW,fsData:()=>fsData,ALLCH:()=>ALLCH,modeSubjects:()=>modeSubjects,chTopics:()=>chTopics,chBank:()=>chBank,qTopic:()=>qTopic,JL_M:()=>JL_M,LV:()=>LV,lvPool:()=>lvPool,lvBuild:()=>lvBuild,lvCheck:()=>lvCheck,lvTyped:()=>lvTyped,lvScore:()=>lvScore,lvLevel:()=>lvLevel,lvNums:()=>lvNums,lvIsNum:()=>lvIsNum,lvNumMatch:()=>lvNumMatch,lvStart:()=>lvStart,addMistake:()=>addMistake,lvGenItem:()=>lvGenItem,ntHits:()=>ntHits,fsHits:()=>fsHits,NCST:()=>NCST,FSS:()=>FSS,lvNcOf:()=>lvNcOf,lvNoteItems:()=>lvNoteItems,chNC:()=>chNC,parseNotes:()=>parseNotes,CHAP:()=>CHAP,seededFor:()=>seededFor,AIS:()=>AIS,aiStatus:()=>aiStatus,aiScan:()=>aiScan,aiFmt:()=>aiFmt,aiPlanCtx:()=>aiPlanCtx,GS:()=>GS,gsOpen:()=>gsOpen,gsFind:()=>gsFind,chProg:()=>chProg,course:()=>course,CHS:()=>CHS,renderChapter:()=>renderChapter,resAll:()=>resAll,TRACK:()=>TRACK,trkNext:()=>trkNext,trkPhases:()=>trkPhases,trkHi:()=>trkHi,exDates:()=>exDates,CSC:()=>CSC,CUREX:()=>CUREX,NAV:()=>NAV,SECMAP:()=>SECMAP,dateKey:()=>dateKey,SS:()=>SS,TIMEST:()=>TIMEST,XP9:()=>XP9,lv9:()=>lv9,MEDAL:()=>MEDAL,medalOf:()=>medalOf,engSync:()=>engSync,timeToday:()=>timeToday,tTick:()=>tTick,GOALM:()=>GOALM,celebrate:()=>celebrate,MISS:()=>MISS,SKILL:()=>SKILL,ssStart:()=>ssStart,xpAdd:()=>xpAdd,xpDay:()=>xpDay,renderStime:()=>renderStime,renderSess:()=>renderSess,ssEnter:()=>ssEnter,att:()=>att,mist:()=>mist,ytParse:()=>ytParse,VIDS:()=>VIDS,TTS:()=>TTS,ttsStart:()=>ttsStart,ttsStop:()=>ttsStop,FRZ:()=>FRZ,streak:()=>streak,frzCheck:()=>frzCheck,HLT:()=>HLT,HC:()=>HC,days:()=>days,ttsClean:()=>ttsClean,SOC:()=>SOC,socApi:()=>socApi,socSync:()=>socSync,renderSocial:()=>renderSocial};for(const k in ex){try{Object.defineProperty(window,k,{get:ex[k],configurable:true})}catch(_){}}})();
 };
 window.__APP();
