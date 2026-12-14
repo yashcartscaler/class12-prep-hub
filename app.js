@@ -200,16 +200,14 @@ const NAV=(()=>{const MODEX=(STREAM&&STREAM.mode&&STREAM.mode!=="board")?STREAM.
       ["Padhai",[...(TRACK?[["tsyl","Full syllabus (11 + 12)"]]:[]),["notes","Short notes"],["ncert","NCERT corner"],["formulas","Formula sheets"],...(["jee","neet"].includes(MODEX)&&CLS==="12"?[["diagrams","Diagram practice"]]:[]),...(["nda","clat","cuet"].includes(MODEX)?[["gk","GK & current affairs"]]:[]),...(TRACK==="nda"?[["tssb","SSB & fitness"]]:[]),...subs],"learn"],
       ["Tests",[["xdaily","Daily practice"],...(hasRq?[["repq","Repeated questions (10 yrs)"]]:[]),...(hasRep?[["xtopics","Topics asked again"]]:[]),["xchap","Chapter practice"],["level","Level practice"],["xmock","Mock tests"],...(hasRep?[["xpredict","Predicted paper"]]:[]),["xpast","Papers by year"],["results","My results"]],"practice"],
       ["Revise",[["due","Due today"],["mistakes","Revision list"],["hy","High-yield revision"],["flash","Flashcards"],["saved","Saved & doubts"],["weak","Weak chapters"]],"revise"],
-      ["AI",[["ai","AI Saathi"]],"ai"],
-      ["Profile",[["social","Friends & leaderboard"],["report","Report card"],["corner","Study corner"],["focus","Focus timer"],["fun","Fun zone"],["relax","Mind relax"],...(TRACK?[["tguide","Exam dates & eligibility"]]:[]),["examinfo",nm+" exam info"],["about","About this app"],["skills","Education skills"],["links",nm+" official links"],acct],"me"]]}
+      ["Profile",[["report","Report card"],["corner","Study corner"],["focus","Focus timer"],["fun","Fun zone"],["relax","Mind relax"],...(TRACK?[["tguide","Exam dates & eligibility"]]:[]),["examinfo",nm+" exam info"],["about","About this app"],["skills","Education skills"],["links",nm+" official links"],acct],"me"]]}
   return [["Home",[["home","Dashboard"],...(CLS==="9"?[["fun","Masti zone 🎮"]]:[]),["sess","Study session"],["stime","Study time & goal"],["planner","Today's plan"],["myplan","My study plan"]],"home"],
     ["Padhai",[...subs,["notes","Short notes"],["ncert","NCERT corner"],["formulas","Formula sheets"],...(KEYS.some(k=>["bio","phy","chem"].includes(k))?[["diagrams","Diagram practice"]]:[])],"learn"],
     ["Tests",[["bank","Question bank"],["impq","Must-do questions"],...(CLS==="12"?[["repq","Repeated questions (10 yrs)"]]:[]),["quiz","Quick quiz"],["level","Level practice"],...(KEYS.some(k=>k==="acc11"||k==="acc")?[["jlab","Journal Entry Lab"]]:[]),["builder","Chapter & unit tests"],["papers",CLS==="10"||CLS==="12"?"Full board papers":"Full practice papers"],...(CLS==="12"?[["pyq","Board past papers"],["pract","Practicals & projects"]]:[]),["results","My results"]],"practice"],
     ["Revise",[["due","Due today"],["mistakes","Revision list"],["hy","High-yield revision"],["flash","Flashcards"],["saved","Saved & doubts"],["weak","Weak chapters"]],"revise"],
-    ["AI",[["ai","AI Saathi"]],"ai"],
-    ["Profile",[["social","Friends & leaderboard"],["report","Report card"],["stats","My stats"],["corner","Study corner"],["focus","Focus timer"],...(CLS==="9"?[]:[["fun","Fun zone"]]),["relax","Mind relax"],["examinfo","Exam info"],["about","About this app"],["tips","Exam-day tips"],["skills","Education skills"],["links","Board official links"],["classes","Change class"],acct],"me"]]})();
+    ["Profile",[["report","Report card"],["stats","My stats"],["corner","Study corner"],["focus","Focus timer"],...(CLS==="9"?[]:[["fun","Fun zone"]]),["relax","Mind relax"],["examinfo","Exam info"],["about","About this app"],["tips","Exam-day tips"],["skills","Education skills"],["links","Board official links"],["classes","Change class"],acct],"me"]]})();
 /* one-line detail under every menu item */
-const NAVDESC={social:"Leaderboard, friends and chat",sess:"Learn, practise, quiz, fix · with breaks",stime:"Daily goal, calendar, weekly report",tguide:"Official 2027 dates, who can apply",tplan:"Phases to exam day",tsyl:"Every chapter, Class 11 + 12",tssb:"Interview guide, fitness log",ai:"Doubts, explanations, answer check",results:"Scores, trend, weak chapters",learn:"Subjects, chapters, notes",practice:"Practice, tests, papers",revise:"Due today, mistakes, flashcards",me:"Progress, account, settings",classes:"Class 9, 10, 11 or 12",home:"Countdown, progress, focus",planner:"What to study today",myplan:"Week-by-week plan to exam day",due:"Spaced revision",
+const NAVDESC={sess:"Learn, practise, quiz, fix · with breaks",stime:"Daily goal, calendar, weekly report",tguide:"Official 2027 dates, who can apply",tplan:"Phases to exam day",tsyl:"Every chapter, Class 11 + 12",tssb:"Interview guide, fitness log",results:"Scores, trend, weak chapters",learn:"Subjects, chapters, notes",practice:"Practice, tests, papers",revise:"Due today, mistakes, flashcards",me:"Progress, account, settings",classes:"Class 9, 10, 11 or 12",home:"Countdown, progress, focus",planner:"What to study today",myplan:"Week-by-week plan to exam day",due:"Spaced revision",
   notes:"Chapter summaries",ncert:"Textbook exercises, solved",formulas:"Every chapter, one sheet",hy:"Last-minute essentials",flash:"Flip and recall",diagrams:"Labelled, with 360° view",
   bank:"All questions by chapter",impq:"Most important to practise",repq:"Asked again and again",quiz:"10 quick questions",level:"Easy, medium, hard · 10 each",jlab:"Run a shop, pass every entry",
   builder:"Pick chapters, timed test",papers:"3-hour CBSE pattern",pyq:"Past papers library",pract:"Labs, viva, project dates",
@@ -218,7 +216,6 @@ const NAVDESC={social:"Leaderboard, friends and chat",sess:"Learn, practise, qui
   links:"Official websites",account:"Save your progress",modes:"Board or entrance exam",streams:"Medical, Non-Medical, Commerce, Arts",
   xhome:"Countdown and your stats",xdaily:"A fresh set every day",xtopics:"Topics that keep coming",xchap:"Chapter-wise question sets",xmock:"Full-length timed papers",xpredict:"Sets A, B and C",xpast:"Year-wise papers and library",gk:"GK and current affairs",examinfo:"Pattern, dates, marking",about:"How to use, where things are",learn:"Subjects, chapters, notes",practice:"Questions, tests, papers",revise:"Due today, mistakes, flashcards",me:"Progress, streak, settings"};
 function navMeta(id){try{
-  if(id==="social"){const n=socNotes();return SOC.tok?(n?n+" new":"@"+((SOC.me||{}).un||"")):NAVDESC.social}
   if(SUBJ[id]&&SUBJ[id].units){const n=ALLCH(id).length;return `${n} chapters · ${pct(id)}% done`}
   if(id==="due"){const n=dueList().length;return n?`${n} to revise today`:NAVDESC.due}
   if(id==="mistakes"){const n=revIds().length;return n?`${n} question${n>1?"s":""} to revise`:NAVDESC.mistakes}
@@ -226,18 +223,17 @@ function navMeta(id){try{
   if(id==="bank"){const n=BANK.filter(x=>KEYS.includes(x.s)).length;return n?`${n}+ questions by chapter`:NAVDESC.bank}
   if(id==="xmock"){const E=EXAMS[CUREX()];return E&&E.papers?`${E.papers.length} full timed papers`:NAVDESC.xmock}
   if(id==="account"){const c=window.BPHAuth&&BPHAuth.available()&&BPHAuth.current();return c?"@"+c.username:NAVDESC.account}
-  if(id==="ai"){if(aiOn())return `Ask doubts · ${aiLeft()} of ${AI_DAY} left today`;const w=AIS.st&&AIS.st.why;if(w==="setup")return "Coming soon";if(w==="notsite")return "Works on the website";}
 }catch(e){}return NAVDESC[id]||""}
 function updateNavMeta(){document.querySelectorAll(".meta[data-meta]").forEach(el=>{const t=navMeta(el.dataset.meta);if(el.textContent!==t)el.textContent=t})}
 
 const PAGEGROUP={};NAV.forEach(([g,items])=>items.forEach(([id,l])=>PAGEGROUP[id]=[g,l]));
-const ICONS={tguide:"M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5 M9 15l2 2 4-4",tplan:"M6 21a2 2 0 1 0 0-4a2 2 0 1 0 0 4 M18 7a2 2 0 1 0 0-4a2 2 0 1 0 0 4 M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7",tsyl:"M10 6h10 M10 12h10 M10 18h10 M4 6l1.2 1.2L7.5 5 M4 12l1.2 1.2L7.5 11 M4 18l1.2 1.2L7.5 17",tssb:"M8 3h8l-2.5 6h-3z M12 9a6 6 0 1 0 0 12a6 6 0 1 0 0-12 M12 12.5l1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z",results:"M4 19.5h16 M5.5 15.5l4-4.5 3 3 5.5-6.5 M14.5 7.5h3.5v3.5",search:"M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14 M16.2 16.2L21 21",ai:"M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z",classes:"M12 4L2 9l10 5 10-5z M6 11v5c0 1.6 2.7 3 6 3s6-1.4 6-3v-5 M22 9v6",examinfo:"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M12 11v5.5 M12 7.6v.2",about:"M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h9 M9 8h5",due:"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M12 7v5l3 2",hy:"M13 2L4 14h7l-1 8 9-12h-7z",pract:"M9 3h6 M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3 M7.5 15h9",account:"M12 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8z M4 21c0-4 4-6 8-6s8 2 8 6",fun:"M8 12h4 M10 10v4 M15 11h.01 M17 13h.01 M7 7h10a4 4 0 0 1 4 4v2a4 4 0 0 1-7 2.6H10A4 4 0 0 1 3 13v-2a4 4 0 0 1 4-4z",relax:"M12 21c-5-3-8-7-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 4-3 8-8 11z",skills:"M12 3L2 8l10 5 10-5z M6 10v5c3 2 9 2 12 0v-5",repq:"M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z",myplan:"M4 5h16v15H4z M4 9h16 M8 3v4 M16 3v4 M8 13h3 M8 16h6",report:"M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h5",diagrams:"M4 4h7v7H4z M13 13h7v7h-7z M11 7.5h4.5V13",links:"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1",flash:"M4 6h12v12H4z M8 3h12v12",saved:"M6 3h12v18l-6-4-6 4z",weak:"M3 3v18h18 M7 14l4-4 3 3 5-6",gk:"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18",xhome:"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z",xdaily:"M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5",xmock:"M9 3h6v3H9z M6 5h12v16H6z M9 11h6 M9 15h4",xpredict:"M3 17l6-6 4 4 8-8 M15 7h6v6",xtopics:"M4 12a8 8 0 1 0 3-6.2 M4 4v5h5",xchap:"M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z M20 5h-6",xpast:"M12 8v4l3 2 M3 12a9 9 0 1 0 3-6.7 M3 4v4h4",com:"M4 20V10 M10 20V4 M16 20v-7 M22 20H2",arts:"M4 20c4 0 6-2 6-5s2-4 4-4 6 1 6-4-5-4-8-4S4 6 4 12z",mistakes:"M4 4h16v16H4z M8 9l3 3 5-5",jeeadv:"M12 3l8 4.5v9L12 21l-8-4.5v-9z",jee:"M12 3l8 4.5v9L12 21l-8-4.5v-9z M12 12l8-4.5 M12 12v9 M12 12L4 7.5",neet:"M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z",nda:"M12 2l3 6 6 1-4.5 4.5L18 20l-6-3-6 3 1.5-6.5L3 9l6-1z",mock:"M9 3h6v3H9z M6 5h12v16H6z M9 11h6 M9 15h4",streams:"M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z",notes:"M5 3h11l3 3v15H5z M8 9h8 M8 13h8 M8 17h5",ncert:"M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z M20 5h-6a3 3 0 0 0-3 3 M20 5v13h-6",planner:"M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5 M9 15l2 2 4-4",home:"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z",help:"M4 5h16v11H9l-5 4z M8 9h8 M8 12h5",formulas:"M6 3h12v18H6z M9 7h6 M9 11h6 M9 15h4",corner:"M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z",plan:"M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5",bank:"M4 7l8-4 8 4-8 4z M4 12l8 4 8-4 M4 17l8 4 8-4",builder:"M10 6h10 M10 12h10 M10 18h10 M4 6l1.5 1.5L8 5 M4 12l1.5 1.5L8 11 M4 18l1.5 1.5L8 17",papers:"M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7 M9 17h5",quiz:"M13 2L4 14h7l-1 8 9-12h-7z",pyq:"M12 7v5l3 2 M3.5 12a8.5 8.5 0 1 0 2.5-6 M3 4v4h4",tests:"M12 9v4l2 2 M9 2h6 M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16z",impq:"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z",mistakes:"M20 11a8 8 0 1 0-2.3 5.7 M20 4v7h-7",stats:"M5 20V11 M12 20V4 M19 20v-7",focus:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",sess:"M12 3a9 9 0 1 0 9 9 M21 3v6h-6 M10 8.5l5 3.5-5 3.5z",social:"M9 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8z M2.5 21c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6 M16 3.6a4 4 0 0 1 0 7.3 M18 15.2c2.1.7 3.5 2.8 3.5 5.8",bell:"M6 16v-5a6 6 0 1 1 12 0v5l2 2H4z M10 21h4",stime:"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M12 7v5l3 2",tips:"M4 20l4-1 11-11-3-3L5 16z M14 6l3 3"};
+const ICONS={tguide:"M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5 M9 15l2 2 4-4",tplan:"M6 21a2 2 0 1 0 0-4a2 2 0 1 0 0 4 M18 7a2 2 0 1 0 0-4a2 2 0 1 0 0 4 M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7",tsyl:"M10 6h10 M10 12h10 M10 18h10 M4 6l1.2 1.2L7.5 5 M4 12l1.2 1.2L7.5 11 M4 18l1.2 1.2L7.5 17",tssb:"M8 3h8l-2.5 6h-3z M12 9a6 6 0 1 0 0 12a6 6 0 1 0 0-12 M12 12.5l1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z",results:"M4 19.5h16 M5.5 15.5l4-4.5 3 3 5.5-6.5 M14.5 7.5h3.5v3.5",search:"M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14 M16.2 16.2L21 21",classes:"M12 4L2 9l10 5 10-5z M6 11v5c0 1.6 2.7 3 6 3s6-1.4 6-3v-5 M22 9v6",examinfo:"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M12 11v5.5 M12 7.6v.2",about:"M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h9 M9 8h5",due:"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M12 7v5l3 2",hy:"M13 2L4 14h7l-1 8 9-12h-7z",pract:"M9 3h6 M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3 M7.5 15h9",account:"M12 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8z M4 21c0-4 4-6 8-6s8 2 8 6",fun:"M8 12h4 M10 10v4 M15 11h.01 M17 13h.01 M7 7h10a4 4 0 0 1 4 4v2a4 4 0 0 1-7 2.6H10A4 4 0 0 1 3 13v-2a4 4 0 0 1 4-4z",relax:"M12 21c-5-3-8-7-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 4-3 8-8 11z",skills:"M12 3L2 8l10 5 10-5z M6 10v5c3 2 9 2 12 0v-5",repq:"M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z",myplan:"M4 5h16v15H4z M4 9h16 M8 3v4 M16 3v4 M8 13h3 M8 16h6",report:"M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h5",diagrams:"M4 4h7v7H4z M13 13h7v7h-7z M11 7.5h4.5V13",links:"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1",flash:"M4 6h12v12H4z M8 3h12v12",saved:"M6 3h12v18l-6-4-6 4z",weak:"M3 3v18h18 M7 14l4-4 3 3 5-6",gk:"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18",xhome:"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z",xdaily:"M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5",xmock:"M9 3h6v3H9z M6 5h12v16H6z M9 11h6 M9 15h4",xpredict:"M3 17l6-6 4 4 8-8 M15 7h6v6",xtopics:"M4 12a8 8 0 1 0 3-6.2 M4 4v5h5",xchap:"M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z M20 5h-6",xpast:"M12 8v4l3 2 M3 12a9 9 0 1 0 3-6.7 M3 4v4h4",com:"M4 20V10 M10 20V4 M16 20v-7 M22 20H2",arts:"M4 20c4 0 6-2 6-5s2-4 4-4 6 1 6-4-5-4-8-4S4 6 4 12z",mistakes:"M4 4h16v16H4z M8 9l3 3 5-5",jeeadv:"M12 3l8 4.5v9L12 21l-8-4.5v-9z",jee:"M12 3l8 4.5v9L12 21l-8-4.5v-9z M12 12l8-4.5 M12 12v9 M12 12L4 7.5",neet:"M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z",nda:"M12 2l3 6 6 1-4.5 4.5L18 20l-6-3-6 3 1.5-6.5L3 9l6-1z",mock:"M9 3h6v3H9z M6 5h12v16H6z M9 11h6 M9 15h4",streams:"M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z",notes:"M5 3h11l3 3v15H5z M8 9h8 M8 13h8 M8 17h5",ncert:"M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z M20 5h-6a3 3 0 0 0-3 3 M20 5v13h-6",planner:"M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5 M9 15l2 2 4-4",home:"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z",help:"M4 5h16v11H9l-5 4z M8 9h8 M8 12h5",formulas:"M6 3h12v18H6z M9 7h6 M9 11h6 M9 15h4",corner:"M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z",plan:"M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5",bank:"M4 7l8-4 8 4-8 4z M4 12l8 4 8-4 M4 17l8 4 8-4",builder:"M10 6h10 M10 12h10 M10 18h10 M4 6l1.5 1.5L8 5 M4 12l1.5 1.5L8 11 M4 18l1.5 1.5L8 17",papers:"M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7 M9 17h5",quiz:"M13 2L4 14h7l-1 8 9-12h-7z",pyq:"M12 7v5l3 2 M3.5 12a8.5 8.5 0 1 0 2.5-6 M3 4v4h4",tests:"M12 9v4l2 2 M9 2h6 M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16z",impq:"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z",mistakes:"M20 11a8 8 0 1 0-2.3 5.7 M20 4v7h-7",stats:"M5 20V11 M12 20V4 M19 20v-7",focus:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",sess:"M12 3a9 9 0 1 0 9 9 M21 3v6h-6 M10 8.5l5 3.5-5 3.5z",stime:"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M12 7v5l3 2",tips:"M4 20l4-1 11-11-3-3L5 16z M14 6l3 3"};
 ICONS.jlab="M5 3h14v18H5z M9 3v18 M12 8h4 M12 12h4 M12 16h2";
 ICONS.level="M4 20V14h4v6 M10 20V9h4v11 M16 20V4h4v16 M3 20h18";
 const icon=id=>ICONS[id]?`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[id]}"/></svg>`:`<span class="dot"></span>`;
 /* ---------- 5 MAIN SECTIONS + lively bits ---------- */
 Object.assign(ICONS,{learn:"M3 5.5h6a3 3 0 0 1 3 3V20a2.3 2.3 0 0 0-2.3-2.3H3z M21 5.5h-6a3 3 0 0 0-3 3V20a2.3 2.3 0 0 1 2.3-2.3H21z",practice:"M9 3h6v3H9z M7 5H5.5v16h13V5H17 M8.5 13.5l2.5 2.5 4.5-5",revise:"M4.5 12a7.5 7.5 0 0 1 13.2-4.9L20 9.5 M20 4.5v5h-5 M19.5 12a7.5 7.5 0 0 1-13.2 4.9L4 14.5 M4 19.5v-5h5",me:"M12 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8z M4 21c0-4 4-6 8-6s8 2 8 6",modes:"M4 7h11 M4 17h7 M18 7a2 2 0 1 0 0 .01 M14 17a2 2 0 1 0 0 .01 M17 4v6 M13 14v6"});
-const TABS=[["home","Home"],["learn","Padhai"],["practice","Tests"],["revise","Revise"],["ai","AI"]];
+const TABS=[["home","Home"],["learn","Padhai"],["practice","Tests"],["revise","Revise"]];
 const HOMEID=(STREAM&&STREAM.mode&&STREAM.mode!=="board")?"xhome":"home";
 const TABHUB=k=>k==="home"?HOMEID:k;
 const tabIcon=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[k]}"/></svg>`;
@@ -245,7 +241,7 @@ const HASTABS=NAV.some(x=>x[2]);
 const SECMAP=(()=>{const m={};NAV.forEach(([g,items,k])=>{if(!k)return;items.forEach(([id])=>{if(!(id in m))m[id]=k})});
   const dflt={learn:["notes","ncert","formulas","diagrams","gk","chapter"],practice:["bank","impq","repq","quiz","builder","papers","pyq","pract","pretest","exam","mock","tests","xdaily","xtopics","xchap","xmock","xpredict","xpast"],revise:["due","mistakes","hy","flash","saved","weak"],me:["report","stats","corner","focus","fun","relax","examinfo","about","tips","skills","links","account","streams","modes"],home:["planner","myplan","plan"]};
   Object.entries(dflt).forEach(([k,ids])=>ids.forEach(id=>{if(!(id in m))m[id]=k}));Object.keys(SUBJ).forEach(id=>{if(!(id in m))m[id]="learn"});
-  Object.assign(m,{home:"home",xhome:"home",learn:"learn",practice:"practice",revise:"revise",me:"me",ai:"ai",chapter:"learn"});return m})();
+  Object.assign(m,{home:"home",xhome:"home",learn:"learn",practice:"practice",revise:"revise",me:"me",chapter:"learn"});return m})();
 const SUBICON={phy:'<ellipse cx="12" cy="12" rx="9.5" ry="3.6"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/>',
   chem:'<path d="M9 3h6 M10 3v6l-5.2 9.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9V3 M7.3 15h9.4"/><circle cx="10.6" cy="17.8" r=".9" fill="currentColor" stroke="none"/><circle cx="13.8" cy="18.6" r=".7" fill="currentColor" stroke="none"/>',
   math:'<path d="M17 6.5V5H7l5.5 7L7 19h10v-1.5"/>',
@@ -312,7 +308,7 @@ function renderRevise(){const box=document.getElementById("revise");if(!box)retu
   <div><h2 class="hubh">Revision tools</h2><div class="hgrid">${items.map(([id,l],i)=>hubTile(id,l,i)).join("")}</div></div></div>`}
 function renderMe(){const box=document.getElementById("me");if(!box)return;const items=grpItems("me"),c=ACCT_OK()&&BPHAuth.current(),[tot,acc]=attTot(),st=streak();
   const mins=Object.values(slog).reduce((a,d)=>a+Object.values(d).reduce((x,y)=>x+y,0),0);let bl=[];try{bl=badgeList()}catch(e){}const got=bl.filter(b=>b[2]).length;
-  const G={prog:["social","report","stats","corner"],well:["focus","fun","relax"],set:["account","classes"],help:["examinfo","about","tips","skills","links"]},pick=ids=>items.filter(([id])=>ids.includes(id)),rest=items.filter(([id])=>!Object.values(G).flat().includes(id));
+  const G={prog:["report","stats","corner"],well:["focus","fun","relax"],set:["account","classes"],help:["examinfo","about","tips","skills","links"]},pick=ids=>items.filter(([id])=>ids.includes(id)),rest=items.filter(([id])=>!Object.values(G).flat().includes(id));
   const sname=STREAM&&STREAMS[STREAM.id]?STREAMS[STREAM.id].name+" · "+({board:"Board",jee:"JEE",neet:"NEET",nda:"NDA",ca:"CA",cuet:"CUET",clat:"CLAT"}[STREAM.mode]||"Board"):CLSNAME()+" · Board";
   const sname2=TRACK?TRACKINFO[TRACK].sec+" · "+TRACKINFO[TRACK].full:CLSNAME()+(STREAM&&STREAMS[STREAM.id]&&CLS!=="9"&&CLS!=="10"?" · "+sname:"");
   const sec=(t,list,extra)=>list.length||extra?`<div><h2 class="hubh">${t}</h2><div class="hgrid">${list.map(([id,l],i)=>hubTile(id,l,i)).join("")}${extra||""}</div></div>`:"";
@@ -364,7 +360,7 @@ function navHTML(){
 }
 function avHTML(){const c=ACCT_OK()&&window.BPHAuth&&BPHAuth.current();return c?`<span class="mavi">${escH(c.name.charAt(0).toUpperCase())}</span>`:icon("me")}
 function mobileHTML(){
-  return `<div class="mbar"><button class="backbtn" data-back="1" aria-label="Go back" hidden>‹</button><b class="mbrand">${logoSVG("mb",30)}<span>Study Hub</span></b><div class="mquick"><button class="mq msearch" data-search="1" aria-label="Search">${icon("search")}</button><button class="mq mbell" data-go="social" aria-label="Friends" hidden>${icon("bell")}<span class="mbdg" hidden></span></button><button class="mflame" data-go="corner" aria-label="Study streak"></button><button class="mav" data-go="me" aria-label="Profile, settings and all pages">${avHTML()}</button></div></div>`;
+  return `<div class="mbar"><button class="backbtn" data-back="1" aria-label="Go back" hidden>‹</button><b class="mbrand">${logoSVG("mb",30)}<span>Study Hub</span></b><div class="mquick"><button class="mq msearch" data-search="1" aria-label="Search">${icon("search")}</button><button class="mflame" data-go="corner" aria-label="Study streak"></button><button class="mav" data-go="me" aria-label="Profile, settings and all pages">${avHTML()}</button></div></div>`;
 }
 document.getElementById("side").innerHTML=navHTML();
 document.getElementById("topnav").innerHTML=mobileHTML();
@@ -378,10 +374,10 @@ function go(id){if(typeof INITQ!=="undefined"&&INITQ&&INITQ.length&&!(INITBOOT&&
   try{document.body.classList.toggle("gating",id==="gate")}catch(e){}
   closeMenu();try{window.close360&&close360()}catch(e){}try{closePaper()}catch(e){}
   document.querySelectorAll(".sec").forEach(s=>s.classList.toggle("on",s.id===id));
-  try{const show=!["home","xhome","streams","gate","learn","practice","revise","ai"].includes(id);document.querySelectorAll(".backbtn").forEach(b=>{b.hidden=!show})}catch(e){}
+  try{const show=!["home","xhome","streams","gate","learn","practice","revise"].includes(id);document.querySelectorAll(".backbtn").forEach(b=>{b.hidden=!show})}catch(e){}
   document.querySelectorAll("[data-go]").forEach(b=>b.classList.toggle("on",b.dataset.go===id));
   if(id==="learn") renderLearn(); if(id==="practice") renderPracticeHub(); if(id==="revise") renderRevise(); if(id==="me") renderMe();
-  if(id==="stats") renderStats(); if(id==="mistakes") renderMistakes(); if(id==="gate") renderGate(); if(id==="streams") streamHello(); if(id==="home") renderHome(); if(id==="account") renderAccount(); if(id==="due") renderDue(); if(id==="hy") renderHY(); if(id==="pract") renderPract(); if(id==="builder") renderBuilder(); if(id==="papers") renderPapers(); if(id==="formulas") renderFormulas(); if(id==="corner") renderCorner(); if(id==="planner") renderPlanner(); if(id==="streams") renderStreams(); if(id==="classes") renderClasses(); if(id[0]==="x"&&id.length>2) renderX(id); if(id==="modes") renderModes(); if(id==="flash") renderFlash(); if(id==="saved") renderSaved(); if(id==="ai") renderAI(); if(id==="results") renderResults(); if(id==="weak") renderWeak(); if(id==="weak"||id==="stats") renderInsights(id); if(id==="mistakes") renderInsights("rev"); if(id==="gk") renderGK(); if(id==="links") renderLinks(); if(id==="repq") renderRepq(); if(id==="fun") renderFun(); if(id==="jlab") renderJlab(); if(id==="level") renderLevel(); if(id==="relax") renderRelax(); if(id==="skills") renderSkills(); if(id==="myplan") renderMyPlan(); if(id==="report") renderReport(); if(id==="diagrams") renderDiagrams(); if(id==="mock") renderMock(); if(id==="notes") renderNotes(); if(id==="ncert") renderNcert(); if(id==="examinfo") renderExamInfo(); if(id==="about") renderAbout(); if(id==="pretest") renderPretest(); if(id==="chapter") renderChapter(); if(id==="tguide"||id==="tplan"||id==="tsyl"||id==="tssb") renderTrack(id); if(SUBJ[id])try{cprogShow(id)}catch(e){} if(id==="sess") renderSess(); if(id==="stime") renderStime(); if(id==="social"){renderSocial();socOpen()}
+  if(id==="stats") renderStats(); if(id==="mistakes") renderMistakes(); if(id==="gate") renderGate(); if(id==="streams") streamHello(); if(id==="home") renderHome(); if(id==="account") renderAccount(); if(id==="due") renderDue(); if(id==="hy") renderHY(); if(id==="pract") renderPract(); if(id==="builder") renderBuilder(); if(id==="papers") renderPapers(); if(id==="formulas") renderFormulas(); if(id==="corner") renderCorner(); if(id==="planner") renderPlanner(); if(id==="streams") renderStreams(); if(id==="classes") renderClasses(); if(id[0]==="x"&&id.length>2) renderX(id); if(id==="modes") renderModes(); if(id==="flash") renderFlash(); if(id==="saved") renderSaved(); if(id==="results") renderResults(); if(id==="weak") renderWeak(); if(id==="weak"||id==="stats") renderInsights(id); if(id==="mistakes") renderInsights("rev"); if(id==="gk") renderGK(); if(id==="links") renderLinks(); if(id==="repq") renderRepq(); if(id==="fun") renderFun(); if(id==="jlab") renderJlab(); if(id==="level") renderLevel(); if(id==="relax") renderRelax(); if(id==="skills") renderSkills(); if(id==="myplan") renderMyPlan(); if(id==="report") renderReport(); if(id==="diagrams") renderDiagrams(); if(id==="mock") renderMock(); if(id==="notes") renderNotes(); if(id==="ncert") renderNcert(); if(id==="examinfo") renderExamInfo(); if(id==="about") renderAbout(); if(id==="pretest") renderPretest(); if(id==="chapter") renderChapter(); if(id==="tguide"||id==="tplan"||id==="tsyl"||id==="tssb") renderTrack(id); if(SUBJ[id])try{cprogShow(id)}catch(e){} if(id==="sess") renderSess(); if(id==="stime") renderStime();
   if((id==="home"||id==="xhome")&&window.__WELCOME){const w=window.__WELCOME;window.__WELCOME=null;try{sessionStorage.removeItem("bph_welcome")}catch(e){}setTimeout(()=>{try{showWelcome(w)}catch(e){}},400)}
   if(NAVREADY)try{updateNavMeta()}catch(e){}
   try{secMark(id)}catch(e){}try{countUp(document.getElementById(id))}catch(e){}
@@ -398,7 +394,7 @@ function daysTo(s){if(!dates[s])return null;const t=new Date();t.setHours(0,0,0,
 function pills(id,key){const list=(key==="fs"&&MODE!=="board")?modeSubjects():KEYS;if(key==="fs"&&!list.includes(cur.fs))cur.fs=list[0];document.getElementById(id).innerHTML=list.map(s=>`<button class="pill ${cur[key]===s?"on":""}" style="--c:${C(s)}" data-pill="${key}" data-s="${s}">${SUBJ[s].name}</button>`).join("")}
 
 /* ---------- DASHBOARD ---------- */
-function renderHome(){{const hl=document.getElementById("helloLine");if(hl)hl.innerHTML="";}try{renderMasti()}catch(e){}try{renderFound()}catch(e){}{const eb=document.getElementById("heroEb");if(eb)eb.textContent="CBSE "+CLSNAME()+" · "+{"9":"Masti mode","10":"Board 2027 · Phase 1 from 16 Feb","11":"School exams","12":"Boards 2027"}[CLS];}try{renderInstall()}catch(e){}try{renderBkNudge()}catch(e){}try{renderAIHome()}catch(e){}try{renderHomeX()}catch(e){}try{renderEng()}catch(e){}
+function renderHome(){{const hl=document.getElementById("helloLine");if(hl)hl.innerHTML="";}try{renderMasti()}catch(e){}try{renderFound()}catch(e){}{const eb=document.getElementById("heroEb");if(eb)eb.textContent="CBSE "+CLSNAME()+" · "+{"9":"Masti mode","10":"Board 2027 · Phase 1 from 16 Feb","11":"School exams","12":"Boards 2027"}[CLS];}try{renderInstall()}catch(e){}try{renderBkNudge()}catch(e){}try{renderHomeX()}catch(e){}try{renderEng()}catch(e){}
   const up=KEYS.filter(s=>daysTo(s)!==null&&daysTo(s)>=0).sort((a,b)=>daysTo(a)-daysTo(b));
   const n=up.length?daysTo(up[0]):null;
   {const hn=document.getElementById("heroN");hn.textContent=n===null?"—":n;if(n!==null){hn.dataset.count=n;countUp(hn.parentNode)}}document.getElementById("heroN").hidden=n===null;
@@ -436,7 +432,7 @@ function renderAbout(){const box=document.getElementById("about");if(!box)return
   box.innerHTML=`<div class="stack"><div class="pagehead"><div class="eyebrow">Help</div><h1>About this app</h1><p>Class 9–12 Study Hub keeps school, board and entrance-exam preparation for Classes 9, 10, 11 and 12 in one place: notes, practice, tests, revision and progress. You are in <b>${TRACK?TRACKINFO[TRACK].sec+" (Class 11 + 12)":CLSNAME()}</b>.</p></div>
   <div class="card"><h2>Use it every day in 3 steps</h2><ol class="steps"><li><b>Open Home.</b> See the days left, your daily study goal and today's missions.</li><li><b>Start a Study session.</b> Learn, practise, take a quick quiz and fix your mistakes in rounds with breaks. Or finish the Today list: revise what is due, study one chapter, practise questions.</li><li><b>Take a timed test every week.</b> Wrong answers go to your Revision list and come back on a schedule in Due today.</li></ol></div>
   <div class="card"><h2>Where to find things</h2><p class="note">The app has 5 sections: <b>Home</b>, <b>Padhai</b>, <b>Tests</b>, <b>Revise</b> and <b>AI</b>. On a phone they are the buttons at the bottom of the screen; on a computer they are on the left. Tap <b>🔍</b> at the top to search everything, and your <b>profile</b> picture for settings and the list of every page.</p>${groups.map(([g,items])=>`<h3 class="ab-g">${g}</h3><div class="ab-list">${items.map(([id,l])=>`<button class="ab-i" data-go="${id}">${icon(id)}<span><b>${l}</b><small>${NAVDESC[id]||(SUBJ[id]?"Chapters, notes and tests":"")}</small></span></button>`).join("")}</div>`).join("")}</div>
-  <div class="card"><h2>Your data</h2><ul><li>Your progress is saved in this browser on this device. Nothing is uploaded, except two things you choose yourself: questions you send to AI Saathi go to the AI service to get an answer (they are not saved), and if you make an online profile in <button class="linkbtn" data-go="social">Friends</button>, your profile, study minutes, streak, level, friends and chats are kept on the Friends server.</li><li>With an account, each person on a shared device keeps separate progress. <button class="linkbtn" data-go="account">My account</button></li><li>To move progress to another phone or laptop, use the backup code in <button class="linkbtn" data-go="stats">My stats</button>.</li><li>Page descriptions show the first time you open a page. After that, tap <b>ⓘ About this page</b> to see them again.</li>${/^https?:$/.test(location.protocol)?`<li>Read the full <a href="privacy.html">privacy policy</a>.</li>`:""}</ul></div>
+  <div class="card"><h2>Your data</h2><ul><li>Your progress is saved in this browser on this device. Nothing is uploaded. A video you choose to play in a chapter comes from YouTube.</li><li>With an account, each person on a shared device keeps separate progress. <button class="linkbtn" data-go="account">My account</button></li><li>To move progress to another phone or laptop, use the backup code in <button class="linkbtn" data-go="stats">My stats</button>.</li><li>Page descriptions show the first time you open a page. After that, tap <b>ⓘ About this page</b> to see them again.</li>${/^https?:$/.test(location.protocol)?`<li>Read the full <a href="privacy.html">privacy policy</a>.</li>`:""}</ul></div>
   <div class="card ab-made"><div class="ab-logo">${logoSVG("ab",72)}</div><div><h2>Who made this</h2><p>Class 9–12 Study Hub was made by <b>Yash</b> and <b>Bhavishya</b>. The <b>Y</b> and <b>B</b> on the open book in the logo stand for their names.</p></div></div>
   <div class="card"><h2>Change class, stream or exam</h2><div class="row"><button class="btn ghost small" data-go="classes">Change class</button>${CLS==="9"?"":`<button class="btn ghost small" data-go="streams">${CLS==="10"?"Hindi course":"Change stream"}</button>`}${CLS==="9"||CLS==="10"?"":`<button class="btn ghost small" data-go="modes">Board or entrance exam</button>`}</div></div></div>`}
 function preTest(o){PRE=o;go("pretest")}
@@ -1585,8 +1581,8 @@ function renderFlash(){const box=document.getElementById("flashBox");if(!box)ret
 let qnotes=store.get("bph_qnotes",{}),doubts=store.get("bph_doubts",[]),SVS="all";
 function renderSaved(){const box=document.getElementById("savedBox");if(!box)return;const ids=Object.keys(bst).filter(id=>bst[id]&&bst[id].bm),items=ids.map(id=>{try{return getItem(id)}catch(e){return null}}).filter(Boolean),subs=[...new Set(items.map(x=>x.s))].filter(k=>SUBJ[k]);
   const list=items.filter(x=>SVS==="all"||x.s===SVS);
-  box.innerHTML=`<div class="card"><h2>My doubts</h2><p class="note" style="margin-top:0">Write down anything you didn't understand. Ask a teacher or friend${aiOn()?", or AI Saathi":""}, then tick it when it's clear.</p><div class="row"><input id="dbtIn" type="text" placeholder="e.g. Why is the C–X bond in haloarenes stronger?" style="flex:1;min-width:200px" aria-label="New doubt"><button class="btn small" data-dbtadd="1">Add doubt</button></div>
-   ${doubts.length?`<ul class="dbtlist">${doubts.map((x,i)=>`<li class="${x.ok?"done":""}"><label for="dbt-${i}"><input type="checkbox" id="dbt-${i}" data-dbtok="${i}" ${x.ok?"checked":""}> <span>${x.t.replace(/</g,"&lt;")}</span></label><small class="note">${new Date(x.at).toLocaleDateString("en-IN",{day:"numeric",month:"short"})}</small>${aiOn()&&!x.ok?`<button class="mini" data-aidbt="${i}"><span aria-hidden="true">✨</span> AI se poochho</button>`:""}<button class="mini" data-dbtdel="${i}" aria-label="Delete doubt">Delete</button></li>`).join("")}</ul>`:""}</div>
+  box.innerHTML=`<div class="card"><h2>My doubts</h2><p class="note" style="margin-top:0">Write down anything you didn't understand. Ask a teacher or friend, then tick it when it's clear.</p><div class="row"><input id="dbtIn" type="text" placeholder="e.g. Why is the C–X bond in haloarenes stronger?" style="flex:1;min-width:200px" aria-label="New doubt"><button class="btn small" data-dbtadd="1">Add doubt</button></div>
+   ${doubts.length?`<ul class="dbtlist">${doubts.map((x,i)=>`<li class="${x.ok?"done":""}"><label for="dbt-${i}"><input type="checkbox" id="dbt-${i}" data-dbtok="${i}" ${x.ok?"checked":""}> <span>${x.t.replace(/</g,"&lt;")}</span></label><small class="note">${new Date(x.at).toLocaleDateString("en-IN",{day:"numeric",month:"short"})}</small><button class="mini" data-dbtdel="${i}" aria-label="Delete doubt">Delete</button></li>`).join("")}</ul>`:""}</div>
   <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Saved questions (${items.length})</h2><button class="btn ghost small" data-print="1">Print / save as PDF</button></div><p class="note">Tap ☆ on any question in the Question bank or in a test result to save it here. Add your own note to each one.</p>
    ${subs.length>1?`<div class="pills">${[["all","All"],...subs.map(k=>[k,SUBJ[k].name])].map(([k,n])=>`<button class="pill ${SVS===k?"on":""}" style="--c:${k==="all"?"var(--ink)":C(k)}" data-svs="${k}">${n}</button>`).join("")}</div>`:""}
    <div class="qlist">${list.length?list.map(x=>qCard(x,"saved")+`<label class="qnote" for="qn-${x.id.replace(/\W/g,"")}">My note<textarea id="qn-${x.id.replace(/\W/g,"")}" data-qnote="${x.id}" rows="2" placeholder="Write a hint, the mistake you made, or a doubt">${(qnotes[x.id]||"").replace(/</g,"&lt;")}</textarea></label>`).join(""):`<div class="empty">No saved questions yet.</div>`}</div></div>`}
@@ -1674,7 +1670,7 @@ let BKPEND=null;
 /* Moving progress between devices, without any server.
    Combine: keeps everything from both devices (ticks, scores, study days, logs); device settings and this phone's paper files stay as they are.
    Codes: "SH2." + compressed data (much shorter to paste in WhatsApp); old plain codes still restore. */
-const BK_LOCAL=new Set(["bph_class","bph_stream","bph_stream9","bph_stream10","bph_stream11","bph_plhours","bph_hyset","bph_ncst","bph_lastch","bph_fstar_v2","bph_libidx","bph_bkat","bph_bksnooze","bph_aiok","bph_aiday","bph_ailang","bph_aitab","bph_srecent","bph_sess_cur","bph_snd","bph_ttsrate","bph_soc","bph_socme"]);
+const BK_LOCAL=new Set(["bph_class","bph_stream","bph_stream9","bph_stream10","bph_stream11","bph_plhours","bph_hyset","bph_ncst","bph_lastch","bph_fstar_v2","bph_libidx","bph_bkat","bph_bksnooze","bph_aiok","bph_aiday","bph_ailang","bph_aitab","bph_srecent","bph_sess_cur","bph_snd","bph_ttsrate"]);
 function bkId(x){return x&&typeof x==="object"&&!Array.isArray(x)&&typeof x.at==="number"?"at:"+x.at+"|"+String(x.t||x.k||x.title||x.pid||""):JSON.stringify(x)}
 function bkMergeVal(a,b){if(a===undefined||a===null)return b;if(b===undefined||b===null)return a;
   if(Array.isArray(a)&&Array.isArray(b)){
@@ -2740,7 +2736,7 @@ function contHTML(){const subs=gsSubs().filter(k=>CHAP[k]&&CHAP[k].length);if(!s
   return `<div class="card cont" style="--c:${C(s)}"><div class="cont-h"><span class="hti big">${subIcon(s)}</span><div class="cont-t"><small>${fresh?"Start learning":"Continue learning"} · ${escH(SUBJ[s].name)}</small><b>${CHAP[s][g]}</b>${P.n?`<span data-nomath>${nx?`Step ${P.st.indexOf(nx)+1} of ${P.n}: ${CSTEPL(s,nx)}`:"Chapter complete 🎉"} · ${P.p}%</span>`:""}</div></div>
   ${P.n?`<div class="bar"><i style="width:${P.p}%"></i></div>`:""}<div class="row">${btn}<button type="button" class="btn ghost small" data-go="learn">All subjects</button></div></div>`}
 function qaHTML(){let due=0;try{due=dueList().length}catch(e){}const B=MODE==="board";
-  const T=[[B?"quiz":"xdaily",B?"Quick quiz":"Daily practice",B?"10 questions":"Today's set"],["due","Revise",due?`${due} due today`:"All caught up"],["ai","AI Saathi","Ask a doubt"],[B?"builder":"xmock",B?"Chapter test":"Mock test",B?"Timed test":"Full paper"],["notes","Notes","Short notes"],["ncert","NCERT","Solved"],["formulas","Formulas","Formula sheets"],[B?"papers":"xpast",B?"Papers":"Past papers",B?"Full papers":"Year-wise"]].filter(([id])=>document.getElementById(id));
+  const T=[[B?"quiz":"xdaily",B?"Quick quiz":"Daily practice",B?"10 questions":"Today's set"],["due","Revise",due?`${due} due today`:"All caught up"],["saved","Doubts","Saved & doubts"],[B?"builder":"xmock",B?"Chapter test":"Mock test",B?"Timed test":"Full paper"],["notes","Notes","Short notes"],["ncert","NCERT","Solved"],["formulas","Formulas","Formula sheets"],[B?"papers":"xpast",B?"Papers":"Past papers",B?"Full papers":"Year-wise"]].filter(([id])=>document.getElementById(id));
   return `<div class="qa"><h2 class="hubh">Quick access</h2><div class="qagrid">${T.map(([id,l,sm])=>`<button type="button" class="qa-b" data-go="${id}"><span class="qa-i">${icon(id)}</span><b>${l}</b><small>${sm}</small></button>`).join("")}</div></div>`}
 function renderHomeX(){const t=document.getElementById("homeTop");if(t)t.innerHTML=homeTopHTML();
   const c=document.getElementById("contBox");if(c)c.innerHTML=contHTML();
@@ -2861,7 +2857,7 @@ function gsRender(){const box=document.getElementById("gsRes");if(!box||!GS.idx)
   const R=gsFind(q),order=GS.f==="all"?["chap","topic","formula","note","q","page"]:[GS.f],lim=GS.f==="all"?4:40;let h="",n=0;
   order.forEach(k=>{const list=R[k]||[];if(!list.length)return;n+=list.length;
     h+=`<div class="gsg"><h3>${GSHEAD[k]} <small>${list.length}</small></h3><ul class="gslist">${list.slice(0,lim).map(it=>{const i=GS.items.push(it)-1;return `<li>${gsRow(it,i,q)}</li>`}).join("")}</ul>${list.length>lim?`<button type="button" class="linkbtn gsmore" data-gsf="${k}">See all ${list.length} ${GSHEAD[k].toLowerCase()}</button>`:""}</div>`});
-  if(!n){h=`<div class="gsnone"><p>Nothing found for <b>"${escH(q)}"</b>.</p><p class="note">Check the spelling, or try a shorter word (like "ohm" or "mole").</p>${typeof aiOn==="function"&&aiOn()?`<button type="button" class="btn small" data-gsai="1"><span aria-hidden="true">✨</span> Ask AI Saathi</button>`:""}</div>`}
+  if(!n){h=`<div class="gsnone"><p>Nothing found for <b>"${escH(q)}"</b>.</p><p class="note">Check the spelling, or try a shorter word (like "ohm" or "mole").</p></div>`}
   box.innerHTML=h;document.getElementById("gsSay").textContent=n?`${n} results`:"No results"}
 function gsRow(it,i,q){const k=it.k,ic=k==="chap"||k==="topic"||k==="note"||k==="formula"||k==="q"?(it.s&&SUBJ[it.s]?`<span class="gsi-ic" style="--c:${C(it.s)}">${subIcon(it.s)}</span>`:`<span class="gsi-ic">${icon("notes")}</span>`):`<span class="gsi-ic">${SUBJ[it.go]?subIcon(it.go):icon(it.go)}</span>`;
   if(k==="q"){const o=GS.open[it.id];return `<button type="button" class="gsi" data-gsi="${i}" aria-expanded="${!!o}">${ic}<span class="gsi-t"><b>${gsMark(gsCut(it.t,q,140),q)}</b><small>${escH(it.d)}</small></span></button>${o?gsQHTML(it):""}`}
@@ -2882,7 +2878,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
   if(d.gsclear){store.set("bph_srecent",[]);gsRender()}
   if(d.gsi!=null){const it=GS.items[+d.gsi];gsGo(it);if(it&&it.k==="q"){const nb=document.querySelector(`#gs [data-gsi="${GS.items.indexOf(it)}"]`);if(nb)nb.focus()}}
   if(d.gschgo){gsKeep(GS.q);gsClose();gsChgo(d.gschgo)}
-  if(d.gsai){const q=GS.q.trim();gsClose();if(typeof AIS!=="undefined"){AIS.pre.doubt=q;AIS.tab="doubt"}go("ai")}});
+  });
 document.addEventListener("click",e=>{const ov=document.getElementById("gs");if(ov&&!ov.hidden&&e.target===ov)gsClose()});
 document.addEventListener("input",e=>{if(e.target&&e.target.id==="gsIn"){GS.q=e.target.value;clearTimeout(GS.t);GS.t=setTimeout(gsRender,120)}});
 document.addEventListener("keydown",e=>{const ov=document.getElementById("gs"),open=ov&&!ov.hidden,t=e.target,typing=t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="SELECT"||t.isContentEditable);
@@ -3054,239 +3050,8 @@ document.addEventListener("change",e=>{const t=e.target;if(!t)return;
   if(t.dataset&&t.dataset.fit){const [dt,a]=t.dataset.fit.split("|");fitlog=store.get("bph_fit",{});const o=fitlog[dt]||{};if(t.checked)o[a]=1;else delete o[a];if(Object.keys(o).length)fitlog[dt]=o;else delete fitlog[dt];store.set("bph_fit",fitlog);
     const fb=document.getElementById("fitBox");if(fb){const p=fb.querySelector("p");const tmp=document.createElement("div");tmp.innerHTML=fitGridHTML();const np=tmp.querySelector("p");if(p&&np)p.innerHTML=np.innerHTML}}});
 
-/* ---------- AI SAATHI: AI study helper ----------
-   The app asks /api/ai on the website. That small server function holds the AI key; the app never sees it.
-   Rules kept here: one-time note + tick before first use, 20 questions a day per phone, every answer labelled AI,
-   nothing the student asks is saved (only the day's count is kept on this phone). */
-const AI_DAY=20,AI_NOTE=1;
-try{window.__AIMO&&window.__AIMO.disconnect()}catch(e){}window.__AIMO=null;
-const AIS={st:null,pend:null,n:0,info:{},res:{},lm:{},after:{},busy:{},mine:{},form:{},pre:{},ctl:null,stop:false,raf:0,was:null,tab:store.get("bph_aitab","doubt")};
-if(!["doubt","explain","check","plan"].includes(AIS.tab))AIS.tab="doubt";
-const AITABS=[["doubt","Doubt poochho"],["explain","Question samjhao"],["check","Mera answer check karo"],["plan","Study plan banao"]];
-const aiOn=()=>!!(AIS.st&&AIS.st.on);
-const aiOK=()=>{const c=store.get("bph_aiok",null);return !!(c&&c.v===AI_NOTE)};
-const aiUsed=()=>{const u=store.get("bph_aiday",null);return u&&u.d===dateKey(new Date())?(+u.n||0):0};
-const aiLeft=()=>Math.max(0,AI_DAY-aiUsed());
-const aiLang=()=>{const l=store.get("bph_ailang","hinglish");return ["hinglish","english","hindi"].includes(l)?l:"hinglish"};
-const aiVercel=()=>{const h=location.hostname;return h===MAINHOST||/\.vercel\.app$/.test(h)||h==="localhost"||h==="127.0.0.1"};
-const aiT=el=>el?String(el.textContent||"").replace(/\s+/g," ").trim():"";
-function aiHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
-function aiSetSt(st,keep){st.t=Date.now();AIS.st=st;if(!keep)try{sessionStorage.setItem("bph_aist",JSON.stringify(st))}catch(e){}return st}
-/* is the AI set up and working? asks the website once, then remembers for 10 minutes (1 minute if it was off) */
-function aiStatus(force){const done=st=>{aiAfter();return st};
-  if(!/^https?:$/.test(location.protocol))return Promise.resolve(done(aiSetSt({on:false,why:"notsite"},1)));
-  const fresh=s=>s&&s.t&&Date.now()-s.t<(s.on?6e5:6e4);
-  if(!force&&fresh(AIS.st))return Promise.resolve(done(AIS.st));
-  if(!force&&!AIS.st){try{const c=JSON.parse(sessionStorage.getItem("bph_aist")||"null");if(c&&typeof c==="object"&&fresh(c)){AIS.st=c;return Promise.resolve(done(c))}}catch(e){}}
-  if(navigator.onLine===false)return Promise.resolve(done(aiOn()?AIS.st:aiSetSt({on:false,why:"offline"},1)));
-  if(AIS.pend)return AIS.pend;
-  const v=aiVercel();
-  AIS.pend=fetch("/api/ai",{cache:"no-store",headers:{Accept:"application/json"}}).then(r=>{
-      if(!/json/.test(r.headers.get("content-type")||""))return {on:false,why:v?(r.status===404?"nofile":"down"):"notsite"};
-      return r.json().then(j=>j&&typeof j==="object"?{on:!!j.on,why:j.on?"":String(j.why||"down"),model:String(j.model||"").slice(0,40)}:{on:false,why:"down"},()=>({on:false,why:v?"down":"notsite"}))},
-    ()=>({on:false,why:navigator.onLine===false?"offline":v?"down":"notsite"}))
-    .then(st=>{AIS.pend=null;return done(aiSetSt(st,st.why==="offline"))});
-  return AIS.pend}
-/* after the status is known: menu text, home card, the AI page, buttons under answers */
-function aiAfter(){const on=aiOn(),ch=AIS.was!==on;AIS.was=on;try{updateNavMeta()}catch(e){}try{renderAIHome()}catch(e){}
-  const p=curPage();if(p==="ai")renderAI0();else if(p==="saved"&&ch)try{renderSaved()}catch(e){}if(on){aiWatch();aiScanSoon()}}
-/* answers on every page get "AI se samjho" (and "Mera answer check karo" for written answers) */
-const AISKIP=new Set(["fun","relax","gate","ai","focus","classes","streams","modes","account"]);
-function aiWatch(){if(window.__AIMO||!aiOn())return;const m=document.querySelector("main")||document.body;try{window.__AIMO=new MutationObserver(aiScanSoon);window.__AIMO.observe(m,{childList:true,subtree:true})}catch(e){}}
-function aiScanSoon(){if(AIS.raf||!aiOn())return;AIS.raf=requestAnimationFrame(()=>{AIS.raf=0;try{aiScan()}catch(e){}})}
-function aiScan(){if(!aiOn())return;const sec=document.querySelector(".sec.on");if(!sec||AISKIP.has(sec.id))return;
-  sec.querySelectorAll(".ans:not([data-aix])").forEach(a=>{a.setAttribute("data-aix","1");if(a.closest(".aiout"))return;const inf=aiInfo(a);if(!inf)return;
-    const n=++AIS.n;AIS.info[n]=inf;const row=document.createElement("div");row.className="airow";
-    row.innerHTML=`<button type="button" class="aibtn" data-aiexp="${n}"><span aria-hidden="true">✨</span> AI se samjho</button>${inf.mc?"":`<button type="button" class="aibtn ghost" data-aichk="${n}"><span aria-hidden="true">✍️</span> Mera answer check karo</button>`}`;
-    const out=document.createElement("div");out.className="aiout";out.id="aio-"+n;out.dataset.aikey=inf.key;out.setAttribute("aria-live","polite");
-    a.after(row,out);const r=AIS.res[inf.key];if(r)out.innerHTML=aiAnsHTML(r,inf.key,n)})}
-/* the question that belongs to an answer box, read from the page itself */
-function aiInfo(a){let box=a.parentElement,qt=null;
-  for(let i=0;i<6&&box&&!box.classList.contains("sec");i++,box=box.parentElement){
-    const qs=[...box.querySelectorAll(".qt")].filter(q=>!q.contains(a)&&(q.compareDocumentPosition(a)&4));
-    if(qs.length){qt=qs[qs.length-1];break}
-    if(box.classList.contains("card"))break}
-  if(!qt)return null;
-  const unit=qt.closest(".q,.ncq,.ovq,.duecardq")||box,q=aiT(qt),ans=aiT(a);
-  if(q.length<4||!ans)return null;
-  const strip=t=>t.replace(/^[A-F][.)]\s*/,""),os=[...unit.querySelectorAll(".opt")],w=unit.querySelector(".opt.wrong"),rt=unit.querySelector(".opt.right");
-  const tags=[...unit.querySelectorAll(".qhead .tag")].map(aiT).filter(t=>t&&!/^(Got it|Revise again|Generated|Answered wrong|NCERT|Old book)$/i.test(t));
-  const sm=aiT(unit.querySelector(".selfmark")),mk=/(\d+)\s*marks?\b/i.exec(tags.join(" "))||/out of (\d+)/i.exec(sm);
-  const ta=[...unit.querySelectorAll("textarea")].find(t=>!t.hasAttribute("data-qnote"));
-  const sec=document.querySelector(".sec.on"),inCh=sec&&sec.id==="chapter"&&CHS&&SUBJ[CHS.s],sk=sec&&SUBJ[sec.id]?sec.id:inCh?CHS.s:"";
-  return {key:aiHash(q+"\n"+ans),q,ans:(rt?`Correct option: ${aiT(rt)}\n`:"")+ans,mc:os.length>0,opts:os.map(o=>strip(aiT(o))).slice(0,6),picked:w?strip(aiT(w)):"",tags:tags.join(" · ").slice(0,200),marks:mk?Math.min(10,+mk[1]):0,ta:ta||null,
-    subj:sk?SUBJ[sk].name:"",chap:inCh&&CHAP[CHS.s]?String(CHAP[CHS.s][+CHS.g]||""):""}}
-/* checks before anything is sent (the server checks the same again) */
-const AIPII=[/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i,/(?:\+?91[\s-]?|\b0)?\b[6-9]\d{4}[\s-]?\d{5}\b/,/\b\d{4}\s\d{4}\s\d{4}\b/];
-const AISAD=[/\bkill(ing)? my ?self\b/,/\bend(ing)? my life\b/,/\b(want|wanna|wish) to die\b/,/\bself[\s-]?harm/,/\b(hurt|cut)(ting)? my ?self\b/,/\bmarn[ae] chaht[ai]\b/,/\bmar ja+n[ae] chaht[ai]\b/,/\bmar ja+u+n?\b/,/\bjee?na nahi+ chaht[ai]\b/,/\b(zindagi|life) khatam kar/,/\bkhud ko khatam\b/,/\bkhud ?kushi\b/,/\baa?tma?hatya\b/,/\bsuicide kar/,/आत्महत्या/,/खुदकुशी/,/मरना चाहत/,/जीना नहीं चाहत/,/मर जाना चाहत/];
-const aiSad=t=>{const s=String(t).toLowerCase();return AISAD.some(r=>r.test(s))||(/\bsuicide\b/.test(s)&&/\b(i|i'm|im|me|my|myself|main|mai|mein|mujhe|mujh|mera|meri)\b|मैं|मुझे|मेरा|मेरी/.test(s))};
-const aiPII=t=>AIPII.some(r=>r.test(String(t)));
-const AICARE="Lagta hai tum abhi kaafi mushkil waqt se guzar rahe ho. Tum akele nahi ho, aur madad maangna bilkul theek hai.\n- Abhi kisi bharose wale insaan se baat karo: mummy-papa, koi teacher, ya koi dost.\n- Tele-MANAS par free mein, 24 ghante, apni bhasha mein baat kar sakte ho: **14416** ya **1-800-891-4416**.\n- Agar turant khatra lag raha hai, to **112** par call karo.\nJab thoda behtar lage, padhai mein main yahin hoon.";
-const AIWHY={setup:"AI abhi chalu nahi hua hai. App banane wale ise set up kar rahe hain.",paused:"AI Saathi abhi kuch der ke liye band hai.",
-  notsite:`AI sirf website par chalta hai: <a href="https://${MAINHOST}/#ai" target="_blank" rel="noopener">${MAINHOST}</a>`,offline:"Internet nahi hai. AI ke liye internet chahiye; baaki app bina internet ke chalta rahega.",
-  quota:"Aaj ka free AI khatam ho gaya (sab students ka mila ke). Kal subah 5:30 baje se phir chalega.",busy:"AI abhi busy hai. Ek minute baad phir try karo.",
-  rate:"Bahut jaldi-jaldi sawaal aa rahe hain. Ek minute ruk kar try karo.",slow:"AI ne jawab dene mein bahut der laga di. Phir try karo.",down:"AI service abhi nahi mil rahi. Thodi der baad try karo.",
-  key:"AI se jud nahi paa rahe. App banane walon ko bata do (code: key).",model:"AI model abhi nahi mil raha. App banane walon ko bata do (code: model).",
-  limit:`Aaj ke ${AI_DAY} sawaal ho gaye. Kal phir poochna! Tab tak notes aur practice karte raho.`,pii:"Isme phone number ya email jaisa kuch dikh raha hai. Apni personal details mat bhejo; hata kar phir try karo.",
-  toolong:"Ye bahut lamba hai. Thoda chhota karke bhejo.",empty:"AI ne khaali jawab diya. Phir try karo.",bad:"Ye bhej nahi paaye. Thoda badal kar phir try karo.",stopped:"Ruk gaya. Jab chaho phir poochho.",origin:"Ye request website se nahi aayi. Page reload karke try karo."};
-function aiMsgHTML(why,again){const re=["busy","slow","down","empty","rate","stopped","bad"].includes(why)&&again!=null;return `<div class="aierr" role="alert"><span>${AIWHY[why]||AIWHY.down}</span>${re?` <button type="button" class="mini" data-aiagain="${again}">Phir try karo</button>`:""}</div>`}
-/* AI text -> safe HTML: paragraphs, "- " lists, numbered lists and **bold** only */
-function aiFmt(t){const inl=s=>s.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,"$1").replace(/^([A-Z][A-Za-z0-9 ()/'’.-]{1,38}:)(\s|$)/,"<b>$1</b>$2");
-  let h="",list=null;const close=()=>{if(list){h+=`</${list}>`;list=null}};
-  escH(t).split("\n").forEach(l=>{const s=l.trim();let m;if(!s){close();return}
-    if((m=/^[-*•]\s+(.*)$/.exec(s))){if(list!=="ul"){close();h+="<ul>";list="ul"}h+=`<li>${inl(m[1])}</li>`;return}
-    if((m=/^(\d{1,2})[.)]\s+(.*)$/.exec(s))){if(list!=="ol"){close();h+=`<ol start="${m[1]}">`;list="ol"}h+=`<li>${inl(m[2])}</li>`;return}
-    close();if((m=/^#{1,4}\s+(.*)$/.exec(s))){h+=`<p class="aih"><b>${inl(m[1])}</b></p>`;return}h+=/^marks\s*:/i.test(s)?`<p data-nomath>${inl(s)}</p>`:`<p>${inl(s)}</p>`});
-  close();return h}
-function aiAnsHTML(r,key,again){
-  if(r.care)return `<div class="aians aicare"><div class="aihead"><span class="aibadge care">Madad</span><small>Tum akele nahi ho</small></div><div class="aibody">${aiFmt(r.text)}</div></div>`;
-  return `<div class="aians"><div class="aihead"><span class="aibadge"><span aria-hidden="true">✨</span> AI</span><small>AI ka jawab${r.model?" · "+escH(r.model):""} · galti ho sakti hai, NCERT se milao</small></div><div class="aibody">${aiFmt(r.text)}</div>
-  <div class="row aifoot"><button type="button" class="mini" data-aicopy="${escH(key)}">Copy</button>${again!=null?`<button type="button" class="mini" data-aiagain="${again}">Phir se poochho</button>`:""}<small class="note" data-nomath>Aaj bache: <b data-aileft>${aiLeft()}</b>/${AI_DAY}</small></div></div>`}
-const aiLoadHTML=()=>`<div class="aiload" role="status"><span class="aispin" aria-hidden="true"></span><span>AI soch raha hai…</span> <button type="button" class="mini" data-aistop="1">Ruko</button></div>`;
-function aiConsentHTML(ctx){return `<div class="aicons" role="group" aria-labelledby="aicn-${ctx}"><h3 id="aicn-${ctx}"><span aria-hidden="true">✨</span> AI Saathi use karne se pehle</h3><ul>
-  <li>Aapka sawaal jawab banane ke liye <b>Cloudflare</b> ki AI service ko bheja jaata hai. Hum ise kahin save nahi karte. Cloudflare bhi ise save nahi karta aur AI sikhane (training) mein use nahi karta.</li>
-  <li><b>Apna naam, phone number, email, address ya school ka naam mat likho.</b></li>
-  <li>AI galti kar sakta hai. Zaroori baatein NCERT book ya teacher se milao.</li>
-  <li>Ek phone par roz ${AI_DAY} sawaal free.</li>
-  <li>18 saal se kam ho? Ghar par bata do ki tum padhai mein AI ki madad le rahe ho.</li></ul>
-  <label class="aitick" for="aick-${ctx}"><input type="checkbox" id="aick-${ctx}" data-aitick="${ctx}"> Maine padh liya aur samajh liya</label>
-  <div class="row"><button type="button" class="btn small" data-aiagree="${ctx}" disabled>AI chalu karo</button>${/^https?:$/.test(location.protocol)?`<a href="privacy.html#ai" target="_blank" rel="noopener">Privacy policy</a>`:""}</div></div>`}
-function aiAgree(ctx){const t=document.getElementById("aick-"+ctx);if(!t||!t.checked){alertBox("Pehle tick karo.");return}
-  store.set("bph_aiok",{v:AI_NOTE,at:Date.now()});const f=AIS.after[ctx];delete AIS.after[ctx];if(f)f();else if(curPage()==="ai")renderAI0()}
-/* status, note, daily limit: true when a question may be sent now */
-function aiGate(out,ctx,next){
-  if(!aiOn()){out.innerHTML=aiMsgHTML(AIS.st?AIS.st.why:"down");return false}
-  if(!aiOK()){AIS.after[ctx]=next;out.innerHTML=`<div class="aians">${aiConsentHTML(ctx)}</div>`;return false}
-  if(navigator.onLine===false){out.innerHTML=aiMsgHTML("offline");return false}
-  if(aiLeft()<=0){out.innerHTML=aiMsgHTML("limit");return false}
-  return true}
-async function aiSend(body){const ctl=new AbortController();AIS.ctl=ctl;AIS.stop=false;const tm=setTimeout(()=>{try{ctl.abort()}catch(e){}},45000);
-  try{const r=await fetch("/api/ai",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body),signal:ctl.signal,cache:"no-store"});
-    let j=null;try{j=await r.json()}catch(e){}
-    if(!j||typeof j!=="object")return {ok:false,why:r.status===404?"setup":r.status===504?"slow":"down"};
-    if(!r.ok||!j.ok)return {ok:false,why:String(j.why||"down")};
-    return {ok:true,text:String(j.text||""),model:String(j.model||"").slice(0,40),care:!!j.care}}
-  catch(e){return {ok:false,why:e&&e.name==="AbortError"?(AIS.stop?"stopped":"slow"):(navigator.onLine===false?"offline":"down")}}
-  finally{clearTimeout(tm);if(AIS.ctl===ctl)AIS.ctl=null}}
-const aiOut=(out,key)=>out&&out.isConnected?out:document.querySelector(`.aiout[data-aikey="${key}"]`)||out;
-async function aiAsk(out,key,body,again,typed){
-  if(typed.some(aiSad)){AIS.res[key]={care:true,text:AICARE};out.innerHTML=aiAnsHTML(AIS.res[key],key,again);return}
-  if(typed.some(aiPII)){out.innerHTML=aiMsgHTML("pii");return}
-  if(AIS.busy[key])return;AIS.busy[key]=1;AIS.lm[key]=body.mode;out.innerHTML=aiLoadHTML();
-  const r=await aiSend(Object.assign({cls:CLS,lang:aiLang()},body));AIS.busy[key]=0;out=aiOut(out,key);
-  if(r.ok&&r.text){if(!r.care){const u=aiUsed()+1;store.set("bph_aiday",{d:dateKey(new Date()),n:u})}
-    AIS.res[key]={text:r.text,model:r.model,care:r.care};out.innerHTML=aiAnsHTML(AIS.res[key],key,again);
-    document.querySelectorAll("[data-aileft]").forEach(x=>{x.textContent=String(aiLeft())});try{updateNavMeta();renderAIHome()}catch(e){}return}
-  if(["quota","setup","key","model","paused"].includes(r.why)){aiSetSt({on:false,why:r.why});try{updateNavMeta();renderAIHome()}catch(e){}}
-  out.innerHTML=aiMsgHTML(r.ok?"empty":r.why,again)}
-/* inline buttons under answers */
-function aiInline(n,mode){const inf=AIS.info[n],out=document.getElementById("aio-"+n);if(!inf||!out)return;
-  if(!aiGate(out,"i"+n,()=>aiInline(n,mode)))return;
-  if(mode==="check"){const v=inf.ta&&inf.ta.isConnected&&inf.ta.value.trim()?inf.ta.value.trim():(AIS.mine[inf.key]||"");
-    out.innerHTML=`<div class="aians aichkf"><label for="aim-${n}"><b>Apna answer yahan likho</b>${inf.marks?` <small class="note">(${inf.marks} marks)</small>`:""}</label><textarea id="aim-${n}" rows="5" maxlength="4000" placeholder="Jaise exam mein likhoge, waise likho" data-aimine="${escH(inf.key)}">${escH(v)}</textarea><div class="row"><button type="button" class="btn small" data-aichkgo="${n}">Check karo</button><small class="note">AI ise model answer se milayega.</small></div></div>`;
-    try{document.getElementById("aim-"+n).focus()}catch(e){}return}
-  aiAsk(out,inf.key,{mode:"explain",src:"app",q:inf.q.slice(0,2900),ans:inf.ans.slice(0,3400),opts:inf.opts,picked:inf.picked,tags:inf.tags,subj:inf.subj,chap:inf.chap},n,[])}
-function aiInlineCheck(n){const inf=AIS.info[n],ta=document.getElementById("aim-"+n);if(!inf||!ta)return;const mine=ta.value.trim();
-  if(mine.length<3){alertBox("Pehle apna answer likho.");ta.focus();return}if(mine.length>4000){alertBox(AIWHY.toolong);return}
-  AIS.mine[inf.key]=mine;aiDoCheck(n)}
-function aiDoCheck(n){const inf=AIS.info[n],out=document.getElementById("aio-"+n);if(!inf||!out)return;const mine=AIS.mine[inf.key]||"";if(!mine){aiInline(n,"check");return}
-  if(!aiGate(out,"i"+n,()=>aiInline(n,"check")))return;
-  aiAsk(out,inf.key,{mode:"check",src:"app",q:inf.q.slice(0,2400),model:inf.ans.slice(0,3400),mine,marks:inf.marks,tags:inf.tags,subj:inf.subj,chap:inf.chap},n,[mine])}
-/* ---------- the AI Saathi page ---------- */
-function aiSubs(){let l=[];try{l=modeSubjects()}catch(e){l=KEYS}return l.filter(k=>SUBJ[k])}
-function aiPlanCtx(){const L=[],subs=aiSubs(),E=MODE!=="board"?EXAMS[CUREX()]:null;
-  L.push(`Class ${CLS}${E?" · preparing for "+E.name:" · CBSE board exams"}`);
-  if(E&&exDates[CUREX()])L.push(`Exam date: ${exDates[CUREX()]}`);
-  subs.forEach(s=>{let p="";try{p=SUBJ[s].units?pct(s)+"% of chapters ticked as done":""}catch(e){}const d=MODE==="board"?daysTo(s):null;
-    L.push(`${SUBJ[s].name}: ${[p,d!=null&&d>=0?`exam in ${d} days (${dates[s]})`:""].filter(Boolean).join(", ")||"no data yet"}`)});
-  const wk=Object.entries(att).map(([k,v])=>{const i=k.indexOf("|"),s=k.slice(0,i),c=k.slice(i+1);return {s,c,t:v[1],a:v[1]?Math.round(v[0]*100/v[1]):0}}).filter(x=>subs.includes(x.s)&&x.c&&x.c!=="General"&&x.t>=3&&x.a<70).sort((a,b)=>a.a-b.a).slice(0,8);
-  if(wk.length)L.push("Weak chapters (accuracy in practice): "+wk.map(x=>`${SUBJ[x.s].name} – ${x.c} (${x.a}%)`).join("; "));
-  let due=0;try{due=dueList().length}catch(e){}if(due)L.push(`Questions due for revision today: ${due}`);
-  return L.join("\n").slice(0,2900)}
-const aiF=(k,d)=>AIS.form[k]!=null?AIS.form[k]:(d==null?"":d);
-function aiLangSel(){const l=aiLang();return `<label for="aiLang">Jawab ki bhasha <select id="aiLang" class="ailang">${[["hinglish","Hinglish"],["english","English"],["hindi","हिंदी"]].map(([k,t])=>`<option value="${k}" ${k===l?"selected":""}>${t}</option>`).join("")}</select></label>`}
-function aiChOpts(s){const L=SUBJ[s]?(typeof ALLCH==="function"?ALLCH(s):CHAP[s]||[]):[],v=aiF("aiCh");return `<option value="">Koi bhi chapter</option>`+L.map(c=>`<option ${c===v?"selected":""}>${escH(c)}</option>`).join("")}
-function aiFormHTML(tab){const off=aiLeft()<=0?" disabled":"",go=(m,t)=>`<div class="row"><button type="button" class="btn" data-aigo="${m}"${off}>${t}</button>${aiLangSel()}</div>`;
-  if(tab==="doubt"){const s=aiF("aiSub");return `<label for="aiQ">Apna doubt likho</label><textarea id="aiQ" rows="4" maxlength="1500" placeholder="Jaise: Resistance aur resistivity mein kya fark hai?">${escH(aiF("aiQ"))}</textarea>
-    <div class="row"><label for="aiSub">Subject <select id="aiSub"><option value="">Koi bhi</option>${aiSubs().map(k=>`<option value="${k}" ${k===s?"selected":""}>${escH(SUBJ[k].name)}</option>`).join("")}</select></label><label for="aiCh">Chapter <select id="aiCh" ${s?"":"disabled"}>${aiChOpts(s)}</select></label></div>${go("doubt","Poochho")}`}
-  if(tab==="explain")return `<p class="note" style="margin:0">Practice mein kisi bhi answer ke neeche <b>✨ AI se samjho</b> button hai; wahan se aur aasaan hai. Yahan koi bhi question paste kar sakte ho.</p>
-    <label for="aiEQ">Question</label><textarea id="aiEQ" rows="4" maxlength="3000" placeholder="Question yahan likho ya paste karo">${escH(aiF("aiEQ"))}</textarea>
-    <label for="aiEA">Sahi answer ya solution (agar pata ho)</label><textarea id="aiEA" rows="3" maxlength="3000" placeholder="Optional">${escH(aiF("aiEA"))}</textarea>${go("explain","Samjhao")}`;
-  if(tab==="check"){const mk=+aiF("aiCM",0)||0;return `<label for="aiCQ">Question</label><textarea id="aiCQ" rows="3" maxlength="2500" placeholder="Jis question ka answer likha hai">${escH(aiF("aiCQ"))}</textarea>
-    <label for="aiCM">Kitne marks ka? <select id="aiCM"><option value="0">Pata nahi</option>${[1,2,3,4,5,6].map(n=>`<option value="${n}" ${n===mk?"selected":""}>${n} marks</option>`).join("")}</select></label>
-    <label for="aiCA">Tumhara answer</label><textarea id="aiCA" rows="6" maxlength="4000" placeholder="Jaise exam mein likhoge, waise likho">${escH(aiF("aiCA"))}</textarea>
-    <label for="aiCK">Model answer (agar hai; optional)</label><textarea id="aiCK" rows="3" maxlength="3500" placeholder="Book ya teacher ka answer, agar paas ho">${escH(aiF("aiCK"))}</textarea>${go("check","Check karo")}`}
-  const hrs=+aiF("aiPH",plan2&&plan2.hours?plan2.hours:3)||3,dy=+aiF("aiPD",7)||7;
-  return `<p class="note" style="margin:0">App tumhare subjects, exam dates, progress aur weak chapters AI ko batayega, taaki plan tumhare hisaab se bane. Naam ya koi personal detail nahi jaati.</p>
-    <details class="aictxd"><summary>Dekho kya bheja jaayega</summary><pre class="aictx" data-nomath>${escH(aiPlanCtx())}</pre></details>
-    <div class="row"><label for="aiPH">Roz kitne ghante? <select id="aiPH">${[1,2,3,4,5,6,8,10].map(n=>`<option value="${n}" ${n===hrs?"selected":""}>${n}</option>`).join("")}</select></label><label for="aiPD">Kitne din ka plan? <select id="aiPD">${[3,5,7].map(n=>`<option value="${n}" ${n===dy?"selected":""}>${n} din</option>`).join("")}</select></label></div>
-    <label for="aiPI">Apne din ke baare mein batao (optional)</label><textarea id="aiPI" rows="3" maxlength="1500" placeholder="Jaise: School 8 se 2 baje tak, tuition 5 se 7. Physics numericals mein dikkat hoti hai.">${escH(aiF("aiPI"))}</textarea>${go("plan","Plan banao")}
-    <p class="note" style="margin:0">Poore exam tak ka chapter-wise plan: <button type="button" class="linkbtn" data-go="myplan">My study plan</button></p>`}
-const AIFIX={nofile:`Website par <code>api/ai.js</code> file nahi mili. GitHub par <code>api</code> naam ke folder ke andar <code>ai.js</code> (aur <code>social.js</code>) daalo, kyunki Vercel server files sirf wahin se chalata hai. <b>Computer se:</b> <b>Add file → Upload files</b> par zip ka poora <code>api</code> folder drag karo → <b>Commit changes</b>. <b>Phone se:</b> <b>Add file → Create new file</b>, naam <code>api/readme.txt</code> likho (<code>/</code> likhne se folder banta hai), kuch bhi likh kar <b>Commit changes</b>; phir naye <code>api</code> folder mein jaakar <b>Add file → Upload files</b> se <code>ai.js</code> aur <code>social.js</code> chuno → <b>Commit changes</b>. 1–2 minute baad yahan <b>Phir check karo</b> dabao.`,
-  setup:`<code>api/ai.js</code> mil gayi ✓. Ab Cloudflare ki 2 cheezein chahiye (Cloudflare ka free account koi bada/adult banaye): Vercel → <b>Settings → Environment Variables</b> mein <code>CF_ACCOUNT_ID</code> aur <code>CF_API_TOKEN</code> daalo, phir <b>Deployments → ⋯ → Redeploy</b>.`,
-  key:`Vercel mein keys hain, par Cloudflare unhe nahi maan raha. Account ID (32 akshar) aur token dobara copy karke Vercel mein daalo (aage-peeche space nahi), phir <b>Redeploy</b>.`,
-  model:`Cloudflare par AI model nahi mila. Vercel mein <code>AI_MODEL</code> naam ka variable ho to hata do, phir <b>Redeploy</b>.`};
-function aiFixHTML(why){const f=AIFIX[why];return f?`<details class="aifix"><summary>App banane walon ke liye: kya baaki hai?</summary><p>${f}</p><p class="note">Poora tareeka: README mein "AI Saathi setup". Token kabhi chat, GitHub ya WhatsApp par mat bhejna.</p></details>`:""}
-function aiOffHTML(why){const T={setup:["AI Saathi jald aa raha hai","AI abhi chalu nahi hua hai. App banane wale ise set up kar rahe hain. Tab tak Notes, NCERT corner aur Question bank ka use karo."],
-  paused:["AI Saathi abhi band hai","App banane walon ne AI ko kuch der ke liye band kiya hai. Baaki app chal raha hai."],
-  notsite:["AI sirf website par chalta hai",`Ye copy internet wali website nahi hai, isliye isme AI nahi chal sakta. AI ke liye kholo: <a href="https://${MAINHOST}/#ai" target="_blank" rel="noopener">${MAINHOST}</a>`],
-  offline:["Internet nahi hai","AI ke liye internet chahiye. Baaki app bina internet ke chalta rahega."],
-  quota:["Aaj ka free AI khatam","Aaj sab students ne milkar free AI ka poora hissa use kar liya. Kal subah 5:30 baje se phir chalega."],
-  key:["AI se jud nahi paa rahe","App banane walon ko bata do (code: key)."],model:["AI model nahi mil raha","App banane walon ko bata do (code: model)."],
-  busy:["AI abhi busy hai","Ek minute baad phir try karo."],down:["AI service abhi nahi mil rahi","Thodi der baad phir try karo."]}[why==="nofile"?"setup":why]||["AI service abhi nahi mil rahi","Thodi der baad phir try karo."];
-  return `<div class="card aioff"><h2>${T[0]}</h2><p>${T[1]}</p>${aiFixHTML(why)}${why==="notsite"?"":`<button type="button" class="btn ghost small" data-aicheck="1">Phir check karo</button>`}</div>`}
-const AIUSE=`<div class="card"><h2>Kya kar sakte ho</h2><ul class="aitips"><li><b>Doubt poochho:</b> kisi bhi chapter ka sawaal, apni bhasha mein.</li><li><b>Question samjhao:</b> Practice, Question bank, NCERT corner aur tests mein har answer ke neeche <b>✨ AI se samjho</b> button hai.</li><li><b>Mera answer check karo:</b> likhne wale questions mein apna answer likho; AI marks, kami aur behtar answer batayega.</li><li><b>Study plan banao:</b> tumhare exam dates aur weak chapters ke hisaab se agle kuch din ka plan.</li><li>AI galti kar sakta hai. Exam ke liye NCERT book aur teacher ki baat sabse upar.</li></ul></div>`;
-function renderAI(){const box=document.getElementById("aiBox");if(!box)return;
-  if(!AIS.st){box.innerHTML=`<div class="card"><p class="note" role="status" style="margin:0">AI ka status dekh rahe hain…</p></div>`;aiStatus();return}
-  renderAI0();if(Date.now()-AIS.st.t>(aiOn()?6e5:3e4))aiStatus(true)}
-function renderAI0(){const box=document.getElementById("aiBox");if(!box)return;const st=AIS.st||{on:false,why:"down"};
-  if(!st.on){box.innerHTML=aiOffHTML(st.why)+AIUSE;return}
-  if(!aiOK()){box.innerHTML=`<div class="card">${aiConsentHTML("page")}</div>${AIUSE}`;return}
-  if(AIS.pre.doubt){AIS.form.aiQ=AIS.pre.doubt;AIS.pre.doubt="";AIS.tab="doubt"}
-  const tab=AIS.tab,left=aiLeft(),k="page-"+tab;
-  box.innerHTML=`<div class="card aitop"><span class="aion"><i class="aidot" aria-hidden="true"></i>AI chalu hai</span><span data-nomath>Aaj bache: <b data-aileft>${left}</b>/${AI_DAY}</span><span class="note" style="margin:0">Free · sawaal save nahi hote</span></div>
-  ${left<=0?`<div class="aierr" role="status">${AIWHY.limit}</div>`:""}
-  <div class="card"><div class="chtabs aitabs" role="tablist" aria-label="AI Saathi se kya karna hai" style="--c:var(--tint)">${AITABS.map(([t,l])=>`<button type="button" role="tab" id="aitab-${t}" class="pill chtab ${t===tab?"on":""}" data-aitab="${t}" aria-selected="${t===tab}" aria-controls="aipanel" tabindex="${t===tab?0:-1}">${l}</button>`).join("")}</div>
-   <div class="aiform" role="tabpanel" id="aipanel" aria-labelledby="aitab-${tab}">${aiFormHTML(tab)}</div></div>
-  <div id="aio-page" class="aiout" aria-live="polite" data-aikey="${k}">${AIS.res[k]?aiAnsHTML(AIS.res[k],k,"page"):""}</div>
-  <p class="note">AI ka jawab galat bhi ho sakta hai: NCERT se milao. Tumhare sawaal kahin save nahi hote; sirf aaj ki ginti is phone mein rehti hai.${/^https?:$/.test(location.protocol)?` <a href="privacy.html#ai" target="_blank" rel="noopener">Privacy</a>`:""}</p>`}
-function aiPage(){const tab=AIS.tab,out=document.getElementById("aio-page");if(!out)return;const g=id=>{const el=document.getElementById(id);return el?el.value.trim():""};
-  let body={mode:tab,src:"page"},typed=[],err="";
-  if(tab==="doubt"){body.q=g("aiQ");const s=g("aiSub");if(s&&SUBJ[s]){body.subj=SUBJ[s].name;if(g("aiCh"))body.chap=g("aiCh")}typed=[body.q];if(!body.q)err="Pehle apna doubt likho."}
-  if(tab==="explain"){body.q=g("aiEQ");body.ans=g("aiEA");typed=[body.q,body.ans];if(!body.q)err="Pehle question likho ya paste karo."}
-  if(tab==="check"){body.q=g("aiCQ");body.mine=g("aiCA");body.model=g("aiCK");body.marks=+g("aiCM")||0;typed=[body.q,body.mine,body.model];if(!body.q)err="Pehle question likho.";else if(body.mine.length<3)err="Apna answer likho."}
-  if(tab==="plan"){body.ctx=aiPlanCtx();body.info=g("aiPI");body.hours=+g("aiPH")||3;body.days=+g("aiPD")||7;typed=[body.info];
-    body.today=new Date().toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"})}
-  if(err){alertBox(err);return}
-  if(!aiGate(out,"page",()=>{renderAI0();aiPage()}))return;
-  aiAsk(out,"page-"+tab,body,"page",typed)}
-function renderAIHome(){const box=document.getElementById("aiHome");if(!box)return;const on=aiOn();box.hidden=!on;
-  box.innerHTML=on?`<button type="button" class="hcta aihome" data-go="ai"><span class="hti big">${icon("ai")}</span><span class="htx"><small>Naya · AI Saathi</small><b>Doubt hai? AI se poochho</b><small data-nomath>Question samjho, answer check karao, study plan banao · aaj ${aiLeft()}/${AI_DAY} bache</small></span><span class="hgo" aria-hidden="true">›</span></button>`:""}
-async function aiCopy(key){const r=AIS.res[key];if(!r)return;const t=r.text;
-  try{await navigator.clipboard.writeText(t);alertBox("Copy ho gaya.")}catch(e){try{const ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;left:-9999px;top:0";document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();alertBox("Copy ho gaya.")}catch(_){alertBox("Copy nahi ho paaya.")}}}
-document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
-  if(d.aiexp)aiInline(+d.aiexp,"explain");
-  if(d.aichk)aiInline(+d.aichk,"check");
-  if(d.aichkgo)aiInlineCheck(+d.aichkgo);
-  if(d.aiagree)aiAgree(d.aiagree);
-  if(d.aistop){AIS.stop=true;try{AIS.ctl&&AIS.ctl.abort()}catch(_){}}
-  if(d.aicopy)aiCopy(d.aicopy);
-  if(d.aigo)aiPage();
-  if(d.aiagain!=null){if(d.aiagain==="page")aiPage();else{const n=+d.aiagain,inf=AIS.info[n];if(inf){if(AIS.lm[inf.key]==="check")aiDoCheck(n);else aiInline(n,"explain")}}}
-  if(d.aitab){AIS.tab=d.aitab;store.set("bph_aitab",AIS.tab);renderAI0();try{document.getElementById("aitab-"+AIS.tab).focus()}catch(_){}}
-  if(d.aicheck){const box=document.getElementById("aiBox");if(box)box.innerHTML=`<div class="card"><p class="note" role="status" style="margin:0">Check kar rahe hain…</p></div>`;aiStatus(true)}
-  if(d.aidbt!=null){const x=doubts[+d.aidbt];if(x){AIS.pre.doubt=x.t;AIS.form.aiSub="";AIS.form.aiCh="";AIS.res["page-doubt"]=null;AIS.tab="doubt";go("ai")}}
-});
-document.addEventListener("keydown",e=>{const t=e.target;if(!t||!t.dataset||t.dataset.aitab==null)return;const i=AITABS.findIndex(([k])=>k===t.dataset.aitab);let j=-1;
-  if(e.key==="ArrowRight")j=(i+1)%AITABS.length;else if(e.key==="ArrowLeft")j=(i+AITABS.length-1)%AITABS.length;else if(e.key==="Home")j=0;else if(e.key==="End")j=AITABS.length-1;
-  if(j<0)return;e.preventDefault();AIS.tab=AITABS[j][0];store.set("bph_aitab",AIS.tab);renderAI0();try{document.getElementById("aitab-"+AIS.tab).focus()}catch(_){}});
-document.addEventListener("change",e=>{const t=e.target;if(!t||!t.id)return;
-  if(t.dataset&&t.dataset.aitick!=null){const b=document.querySelector(`[data-aiagree="${t.dataset.aitick}"]`);if(b)b.disabled=!t.checked}
-  if(t.id==="aiLang")store.set("bph_ailang",t.value);
-  if(/^ai(Sub|Ch|CM|PH|PD)$/.test(t.id)){AIS.form[t.id]=t.value;if(t.id==="aiSub"){AIS.form.aiCh="";const c=document.getElementById("aiCh");if(c){c.innerHTML=aiChOpts(t.value);c.disabled=!t.value}}}});
-document.addEventListener("input",e=>{const t=e.target;if(!t||!t.id)return;if(/^ai(Q|EQ|EA|CQ|CA|CK|PI)$/.test(t.id))AIS.form[t.id]=t.value;if(t.dataset&&t.dataset.aimine)AIS.mine[t.dataset.aimine]=t.value});
-window.addEventListener("online",()=>{if(AIS.st&&!AIS.st.on&&AIS.st.why==="offline")aiStatus(true)});
-setTimeout(()=>{try{aiStatus()}catch(e){}},1500);
+/* AI Saathi and Friends & leaderboard were removed (13 Dec 2026): clear what they kept on this device */
+try{["bph_aiok","bph_aiday","bph_ailang","bph_aitab","bph_soc","bph_socme"].forEach(k=>localStorage.removeItem(k));["bph_aist","bph_socst"].forEach(k=>sessionStorage.removeItem(k))}catch(e){}
 
 
 /* ================= ENGAGEMENT: study time + daily goal, Study Session rounds, XP / levels / missions / medals for every class, celebrations =================
@@ -3721,232 +3486,6 @@ function frzEarn(){const n=streak(),k=todayKey();if(n>0&&n%7===0&&!FRZ.earned[k]
 function frzLine(){return `❄️ Streak freezes: <b>${FRZ.n}</b> of 2. Miss a day and one is used by itself, so your streak stays. You earn one for every 7 days in a row.`}
 frzCheck();
 
-
-/* ================= FRIENDS & LEADERBOARD: an optional online profile (needs the /api/social server) =================
-   Username + display name + avatar only (no photo, email, phone, school or real name; birth year stays private and is
-   used only for the age rule). The app sends study minutes (last 7 days and today), streak and level. Everyone who
-   chooses to be shown appears on the leaderboard; friend requests; a small chat between friends with links, numbers and
-   social IDs blocked; block and report. Without the server the page says so and shows the setup steps. */
-const AVS=["🦊","🐼","🐯","🦁","🐨","🐸","🐵","🐧","🦉","🐙","🦄","🐲","🐳","🦋","🐝","🐞","🐢","🦖","🐱","🐶","🐰","🐻","🐮","🐷","🚀","🌟","⚡","🔥","🌈","🍀","🌻","🌙","☀️","🎯","🎨","🎸","🎧","⚽","🏏","🏀","📚","✏️","🔬","🧪","🧠","💡","🎓","🏆"];
-const AVC=["#2563eb","#7c3aed","#db2777","#dc2626","#ea580c","#16a34a","#0d9488","#475569"];
-const SOC={on:null,why:"",tok:store.get("bph_soc",null),me:store.get("bph_socme",null),tab:"board",kind:"week",board:null,fr:null,chat:null,msgs:[],sv:undefined,rin:0,unread:0,by:{},names:{},q:"",res:null,mode:"login",rc:null,lastSync:0,lastPush:0,lastPoll:0,lastNew:0,lastBody:"",av:null,report:null,modKey:null,mod:null,busy:false};
-const socAv=(av,cls)=>{const p=String(av||"0-0").split("-"),e=+p[0],c=+p[1];return `<span class="sav${cls?" "+cls:""}" style="--avc:${AVC[c]||AVC[0]}" aria-hidden="true">${AVS[e]||AVS[0]}</span>`};
-const socT=m=>{m=+m||0;return m<60?m+"m":Math.floor(m/60)+"h"+(m%60?" "+(m%60)+"m":"")};
-function socNotes(){return SOC.tok?(SOC.rin||0)+(SOC.unread||0):0}
-async function socApi(a,b){const h={"Content-Type":"application/json"};if(SOC.tok)h.Authorization="Bearer "+SOC.tok;let r,j=null;
-  try{r=await fetch("/api/social",{method:"POST",headers:h,body:JSON.stringify(Object.assign({a},b||{})),cache:"no-store"})}catch(e){return {ok:false,why:navigator.onLine===false?"offline":"net"}}
-  try{j=await r.json()}catch(e){if(r.status===404){SOC.on=false;SOC.why="nofile";try{sessionStorage.removeItem("bph_socst")}catch(_){}return {ok:false,why:"nofile"}}return {ok:false,why:"down"}}
-  if(r.status===401&&j&&j.why==="auth"&&SOC.tok)socOut(true);
-  if(r.status===503&&j&&["setup","paused","key","db","limit"].includes(j.why)){SOC.on=false;SOC.why=j.why;try{sessionStorage.removeItem("bph_socst")}catch(e){}}
-  return j||{ok:false,why:"down"}}
-async function socStatus(force){
-  if(!force){if(SOC.on!==null)return SOC.on;try{const o=JSON.parse(sessionStorage.getItem("bph_socst")||"null");if(o&&Date.now()-o.t<300000){SOC.on=o.on;SOC.why=o.why;return SOC.on}}catch(e){}}
-  if(location.protocol==="file:"){SOC.on=false;SOC.why="file";return false}
-  const site=typeof aiVercel==="function"?aiVercel():true;
-  try{const r=await fetch("/api/social",{cache:"no-store",headers:{Accept:"application/json"}});
-    if(!/json/.test(r.headers.get("content-type")||"")){SOC.on=false;SOC.why=!site?"notsite":r.status===404?"nofile":"down"}
-    else{let j=null;try{j=await r.json()}catch(e){}SOC.on=!!(j&&j.on);SOC.why=SOC.on?"":String(j&&j.why||"down")}}
-  catch(e){SOC.on=false;SOC.why=navigator.onLine===false?"offline":site?"net":"notsite"}
-  try{sessionStorage.setItem("bph_socst",JSON.stringify({t:Date.now(),on:SOC.on,why:SOC.why}))}catch(e){}return SOC.on}
-function socSave(j){if(j.tok){SOC.tok=j.tok;store.set("bph_soc",j.tok)}if(j.me){SOC.me=j.me;store.set("bph_socme",j.me)}}
-function socOut(expired){SOC.tok=null;SOC.me=null;SOC.fr=null;SOC.board=null;SOC.chat=null;SOC.rin=0;SOC.unread=0;SOC.sv=undefined;try{localStorage.removeItem("bph_soc");localStorage.removeItem("bph_socme");delete window.__MEM.bph_soc;delete window.__MEM.bph_socme}catch(e){}socBadge();if(expired)alertBox("You were logged out of Friends. Please log in again.");if(curPage()==="social")renderSocial()}
-/* the numbers others see: the last 7 days of study time, today's time, streak and level */
-function socStatsBody(){let wk=0;try{stDays(7).forEach(x=>{wk+=timeOn(x.k)})}catch(e){}const L=lv9(XP9.t);return {wk:Math.round(wk/60),td:Math.round(timeToday()/60),tdk:todayKey(),st:streak(),li:L.i,lv:L.name}}
-async function socPush(mode){if(!SOC.tok||!SOC.on)return;const body=socStatsBody(),key=JSON.stringify(body);
-  if(mode!==true&&(key===SOC.lastBody||Date.now()-SOC.lastPush<(mode==="board"?55000:890000)))return;SOC.lastPush=Date.now();SOC.lastBody=key;await socApi("stats",body)}
-async function socSync(){if(!SOC.tok||!SOC.on||document.visibilityState==="hidden")return;SOC.lastSync=Date.now();const j=await socApi("sync",{v:SOC.sv});if(!j||!j.ok||j.same)return;socApplySync(j)}
-function socApplySync(j){
-  const pr=SOC.rin,pu=SOC.unread,pby=SOC.by||{};SOC.sv=j.v;SOC.rin=j.rin||0;SOC.unread=j.unread||0;SOC.by=j.by||{};SOC.names=j.names||{};
-  const inChat=curPage()==="social"&&SOC.chat;
-  if(SOC.rin>pr&&j.newest){alertBox("👋 "+j.newest.dn+" sent you a friend request");try{if(sndOn())chime(false)}catch(e){}}
-  else if(SOC.unread>pu){const who=Object.keys(SOC.by).find(id=>(SOC.by[id]||0)>(pby[id]||0)&&!(inChat&&SOC.chat.id===id));if(who){alertBox("💬 New message from "+(SOC.names[who]||"a friend"));try{if(sndOn())chime(false)}catch(e){}}}
-  socBadge();if(curPage()==="social"&&!SOC.chat&&SOC.tab==="friends")socLoadFriends()}
-function socBadge(){const n=socNotes(),b=document.querySelector(".mbell");if(b){b.hidden=!SOC.tok;const d=b.querySelector(".mbdg");if(d){d.hidden=!n;d.textContent=n>9?"9+":String(n)}b.setAttribute("aria-label",n?`Friends: ${n} new`:"Friends")}
-  try{updateNavMeta()}catch(e){}const t=document.querySelector('#socBox [data-soctab="friends"] .stbdg');if(t){t.hidden=!n;t.textContent=String(n)}}
-function socTick(){if(!SOC.tok)return;if(SOC.on===null){socStatus().then(on=>{if(on){socSync();socPush(true)}});return}if(!SOC.on)return;
-  if(Date.now()-SOC.lastSync>=(curPage()==="social"?30000:120000))socSync();if(Date.now()-SOC.lastPush>=900000)socPush()}
-setInterval(socTick,15000);
-setTimeout(socTick,3500);
-/* chat: a cheap "anything new?" check every 4 seconds while it is open, every 8 seconds after a quiet minute and
-   every 15 seconds after 3 quiet minutes; the messages themselves are asked for only when something changed */
-function socChatTick(){if(!SOC.chat||curPage()!=="social"||document.visibilityState==="hidden"||!SOC.tok)return;const q=Date.now()-SOC.lastNew,gap=q>180000?15000:q>60000?8000:4000;if(Date.now()-SOC.lastPoll>=gap)socPoll()}
-setInterval(socChatTick,2000);
-async function socPoll(full){const c=SOC.chat;if(!c)return;SOC.lastPoll=Date.now();
-  if(!full&&SOC.sv!==undefined){const s=await socApi("sync",{v:SOC.sv});if(SOC.chat!==c||(s&&s.ok&&s.same))return;if(s&&s.ok)socApplySync(s)}
-  const since=SOC.msgs.length?SOC.msgs[SOC.msgs.length-1].ts:0;const j=await socApi("msgs",{with:c.id,since});
-  if(SOC.chat!==c)return;if(!j.ok){if(j.why==="notfriend"){SOC.chat=null;alertBox("You are no longer friends with this person.");renderSocial()}return}
-  const have=new Set(SOC.msgs.map(m=>m.i)),add=(j.msgs||[]).filter(m=>!have.has(m.i));if(add.length){SOC.msgs=SOC.msgs.concat(add).slice(-200);SOC.lastNew=Date.now();socPaintMsgs(true)}
-  if(SOC.by[c.id]){SOC.unread=Math.max(0,SOC.unread-SOC.by[c.id]);delete SOC.by[c.id];socBadge()}}
-function socPaintMsgs(scroll){const box=document.getElementById("scMsgs");if(!box)return;const me=SOC.me&&SOC.me.id;
-  box.innerHTML=SOC.msgs.length?SOC.msgs.map(m=>`<div class="scm${m.f===me?" mine":""}"><span class="sct">${escH(m.t)}</span><small>${new Date(m.ts).toLocaleString("en-IN",{hour:"numeric",minute:"2-digit",day:"numeric",month:"short"})}</small></div>`).join(""):`<p class="note scempty">No messages yet. Say hi and plan a study session together!</p>`;
-  if(scroll)box.scrollTop=box.scrollHeight}
-/* ---------- page ---------- */
-const SOCWHY={setup:"The Friends server is not set up yet on this website.",nofile:"The Friends server file is not on this website yet.",notsite:"Friends work only on the real website, not in this copy.",limit:"Friends has used up this month's free database limit, so it is resting until next month. Everything else in the app works as usual.",paused:"Friends are switched off for now by the people who run the app.",key:"The Friends server's database key is not right.",db:"The Friends database is not answering right now. Try again in a little while.",offline:"You're offline. Friends need internet.",file:"Friends work on the website, not in the saved one-file version.",net:"Couldn't reach the server. Check your internet and try again.",down:"The Friends server had a problem. Try again in a little while."};
-const SOCERR={un:"Username: 3 to 20 small letters, numbers or _ (no rude or reserved words).",dn:"Please choose a different display name.",pw:"Password: at least 8 characters.",age:"Online friends are for ages 13 and up. Check your birth year.",agree:"Please tick that you agree to the safety rules.",taken:"That username is taken. Try another one.",login:"Wrong username or password.",code:"That recovery code doesn't match this username.",rate:"Too many tries. Please wait a few minutes.",banned:"This account has been blocked by the moderators.",oldpw:"Your current password is not right.",net:SOCWHY.net,offline:SOCWHY.offline,down:SOCWHY.down,db:SOCWHY.db};
-const SOCDN={length:"Display name: 2 to 24 characters.",link:"Links can't be in a display name.",contact:"Phone numbers or emails can't be in a display name.",social:"Social media IDs can't be in a display name.",rude:"Please choose a kind display name."};
-const SOCFILTER={link:"Links can't be sent here, to keep everyone safe.",contact:"Phone numbers and emails can't be shared here, to keep everyone safe.",social:"Social media IDs can't be shared here, to keep everyone safe.",rude:"Please keep it kind: that message has a rude word."};
-function socErr(j){return j.why==="dn"?SOCDN[j.reason]||SOCERR.dn:SOCERR[j.why]||SOCWHY[j.why]||"Something went wrong. Please try again."}
-const SOCFIX={
-  nofile:`<p>Put <code>api/social.js</code> on GitHub inside a folder named <code>api</code> (Vercel only runs server files from there):</p><ol>
-  <li><b>On a computer:</b> GitHub → your repository → <b>Add file → Upload files</b> → drag the whole <code>api</code> folder from the zip onto the page → <b>Commit changes</b>.</li>
-  <li><b>On a phone:</b> <b>Add file → Create new file</b> → name it <code>api/readme.txt</code> (typing the <code>/</code> makes the folder) → type anything → <b>Commit changes</b>. Open the new <code>api</code> folder → <b>Add file → Upload files</b> → choose <code>social.js</code> and <code>ai.js</code> → <b>Commit changes</b>.</li></ol>
-  <p>Vercel publishes it in 1–2 minutes. Then press <b>Check again</b>.</p>`,
-  setup:`<p><code>api/social.js</code> is on the website ✓. Now add the free database (an adult should make this account):</p><ol>
-  <li><b>vercel.com</b> → your project → <b>Storage</b> → <b>Create Database</b> → <b>Upstash for Redis</b> → pick the <b>Free</b> plan.</li>
-  <li>Choose <b>Connect to project</b>. Vercel adds the database address and key to the project's Environment Variables by itself: never copy them into a file or a chat.</li>
-  <li>Optional, for moderators: add an Environment Variable <code>ADMIN_KEY</code> with a long secret password that only you know.</li>
-  <li><b>Deployments → ⋯ → Redeploy</b> (new variables work only after a redeploy).</li></ol><p class="note">Stay on the free plan and never add a card.</p>`,
-  key:`<p>The database address or key in Vercel is not right. Vercel → <b>Storage</b> → your Upstash database → <b>Connect to project</b> again (or check <code>KV_REST_API_URL</code> and <code>KV_REST_API_TOKEN</code> in Settings → Environment Variables, with no spaces), then <b>Redeploy</b>.</p>`,
-  paused:`<p>Friends were switched off with the Environment Variable <code>SOCIAL_OFF</code>. To switch them on, delete it in Vercel → Settings → Environment Variables, then <b>Redeploy</b>.</p>`};
-function socSetupHTML(){const w=SOC.why,off=w==="offline",away=w==="file"||w==="notsite",fix=SOCFIX[w]||(!w?SOCFIX.setup:"");
-  const title=off?"Friends need internet":away?"Friends work only on the website":w==="limit"?"Friends are resting until next month":w==="paused"?"Friends are switched off for now":w==="db"||w==="down"||w==="net"?"Friends can't connect right now":"Friends are not switched on yet";
-  return `<div class="card socset"><h2>${title}</h2><p>${escH(SOCWHY[w]||SOCWHY.setup)}${away?` Open <a href="https://${MAINHOST}/#social" target="_blank" rel="noopener">${MAINHOST}</a>.`:""}</p>${fix?`
-  <details class="socsteps"><summary>For the people who run the website: what's left?</summary>${fix}</details>`:""}
-  ${away?"":`<button type="button" class="btn ghost small" data-socretry="1">Check again</button>`}</div>`}
-function socAuthHTML(){const m=SOC.mode,y=new Date().getFullYear(),L=window.BPHAuth&&BPHAuth.available&&BPHAuth.available()&&BPHAuth.current&&BPHAuth.current();
-  const tabs=`<div class="ssegs" role="group" aria-label="Account">${[["login","Log in"],["signup","Create account"],["recover","Forgot password"]].map(([k,l])=>`<button type="button" class="sseg" data-socmode="${k}" aria-pressed="${m===k}">${l}</button>`).join("")}</div>`;
-  let f="";
-  if(m==="signup")f=`<form class="socform" data-socform="signup" novalidate>
-   <label for="sfUn">Username <small>(3–20 small letters, numbers or _ · people can find you by it)</small></label><input id="sfUn" autocomplete="username" maxlength="20" spellcheck="false" autocapitalize="none" value="${L&&/^[a-z0-9_]{3,20}$/.test(L.username)?escH(L.username):""}">
-   <label for="sfDn">Display name <small>(a nickname is best; no real full name needed)</small></label><input id="sfDn" maxlength="24" autocomplete="nickname">
-   <label for="sfPw">Password <small>(8 or more characters)</small></label><input id="sfPw" type="password" autocomplete="new-password" maxlength="100">
-   <label for="sfBy">Birth year <small>(private: never shown to anyone)</small></label><select id="sfBy"><option value="">Choose</option>${Array.from({length:60},(_,i)=>y-13-i).map(v=>`<option value="${v}">${v}</option>`).join("")}</select>
-   <fieldset class="socav"><legend>Avatar</legend>${socAvPick(SOC.av||"0-0")}</fieldset>
-   <label class="soccheck"><input type="checkbox" id="sfOk"> I'll be kind and keep chats about studies. I won't share my phone number, address, school or photos, and I'll tell a parent or teacher if anyone makes me uncomfortable.</label>
-   <button type="submit" class="btn">Create my profile</button></form>`;
-  else if(m==="recover")f=`<form class="socform" data-socform="recover" novalidate><p class="note">Use the recovery code you saved when you made your profile.</p>
-   <label for="sfUn">Username</label><input id="sfUn" autocomplete="username" maxlength="20" spellcheck="false" autocapitalize="none">
-   <label for="sfRc">Recovery code</label><input id="sfRc" maxlength="20" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX">
-   <label for="sfPw">New password</label><input id="sfPw" type="password" autocomplete="new-password" maxlength="100"><button type="submit" class="btn">Set new password</button></form>`;
-  else f=`<form class="socform" data-socform="login" novalidate><label for="sfUn">Username</label><input id="sfUn" autocomplete="username" maxlength="20" spellcheck="false" autocapitalize="none">
-   <label for="sfPw">Password</label><input id="sfPw" type="password" autocomplete="current-password" maxlength="100"><button type="submit" class="btn">Log in</button></form>`;
-  return `<div class="card socwel"><h2>Study with friends</h2><ul class="socpts"><li>🏆 A leaderboard of everyone's study time and streak</li><li>👋 Find classmates and send friend requests</li><li>💬 Chat with your friends about studies</li></ul><p class="note">Your study progress stays on this phone; only your study minutes, streak and level are shared.${/^https?:$/.test(location.protocol)?` <a href="privacy.html#friends" target="_blank" rel="noopener">What is saved online</a>`:""}</p></div>
-  <div class="card">${tabs}${f}<p class="socmsg" id="socMsg" role="status"></p></div>`}
-function socAvPick(av){const p=String(av).split("-"),e=+p[0]||0,c=+p[1]||0;
-  return `<div class="avgrid" role="group" aria-label="Choose a picture">${AVS.map((x,i)=>`<button type="button" class="avb${i===e?" on":""}" data-socave="${i}" aria-pressed="${i===e}" aria-label="Picture ${i+1}">${x}</button>`).join("")}</div>
-  <div class="avcol" role="group" aria-label="Choose a colour">${AVC.map((x,i)=>`<button type="button" class="avc${i===c?" on":""}" data-socavc="${i}" aria-pressed="${i===c}" aria-label="Colour ${i+1}" style="--avc:${x}"></button>`).join("")}</div>
-  <div class="avprev">${socAv(e+"-"+c,"big")}<span class="note">Preview</span></div>`}
-function socBtn(r){const id=escH(r.id);
-  if(r.rel==="me")return `<span class="lbyou">You</span>`;
-  if(r.rel==="friend")return `<button type="button" class="btn ghost small" data-socchat="${id}">💬 Chat</button>`;
-  if(r.rel==="in")return `<button type="button" class="btn small" data-socacc="${id}">Accept</button>`;
-  if(r.rel==="out")return `<button type="button" class="btn ghost small" data-soccancel="${id}">Requested · cancel</button>`;
-  if(r.rel==="age")return `<button type="button" class="btn ghost small" disabled aria-describedby="socAgeNote">Age gap</button>`;
-  return `<button type="button" class="btn small" data-socadd="${id}">+ Add friend</button>`}
-function socRow(r,i,showRank){const val=SOC.kind==="streak"?`<b>🔥 ${r.st}</b><small>day streak</small>`:`<b>${socT(r.wk)}</b><small>last 7 days</small>`;
-  return `<li class="lbrow${r.rel==="me"?" me":""}">${showRank?`<span class="lbrk">${i}</span>`:""}${socAv(r.av)}<span class="lbnm"><b>${escH(r.dn)}</b><small data-nomath>@${escH(r.un)}${r.lv?" · "+escH(r.lv):""}</small></span><span class="lbval">${val}</span><span class="lbact">${socBtn(r)}</span></li>`}
-function socBoardHTML(){const B=SOC.board;
-  let h=`<div class="soctools"><div class="ssegs" role="group" aria-label="Leaderboard type">${[["week","Study time"],["streak","Streak"]].map(([k,l])=>`<button type="button" class="sseg" data-sockind="${k}" aria-pressed="${SOC.kind===k}">${l}</button>`).join("")}</div>
-  <form class="socsearch" data-socsearch="1" role="search"><label for="socQ" class="vh">Search people by name or username</label><input id="socQ" type="search" placeholder="Search name or @username" maxlength="24" value="${escH(SOC.q)}" autocomplete="off" spellcheck="false"><button type="submit" class="btn small">Search</button></form></div>`;
-  if(SOC.res)h+=`<div class="card socres"><div class="today-h"><h3>Search: “${escH(SOC.q)}”</h3><button type="button" class="linkbtn" data-socclear="1">Clear</button></div>${SOC.res.length?`<ol class="lblist plain">${SOC.res.map(r=>socRow(r,0,false)).join("")}</ol>`:`<p class="note">Nobody found. Check the spelling, or ask your friend for their @username.</p>`}</div>`;
-  if(!B)return h+`<p class="note">Loading the leaderboard…</p>`;
-  if(B.err)return h+`<p class="socmsg">${escH(B.err)}</p>`;
-  h+=`<div class="card"><div class="today-h"><h3>${SOC.kind==="streak"?"Longest streaks":"Most study time, last 7 days"}</h3>${B.myRank?`<span class="note" style="margin:0">You: #${B.myRank} of ${B.total}</span>`:""}</div>
-  ${B.rows.length?`<ol class="lblist">${B.rows.map((r,i)=>socRow(r,B.off+i+1,true)).join("")}</ol>`:`<p class="note">Nobody here yet. Invite your classmates!</p>`}
-  ${B.rows.length>=50&&B.off<450?`<button type="button" class="btn ghost small" data-socmore="1">Show more</button>`:""}
-  <p class="note" id="socAgeNote">“Age gap”: when someone is under 18, friends must be born at most 3 years apart, to keep everyone safe. Study time is what each person's app counts.</p></div>`;
-  return h}
-function socFriendsHTML(){const F=SOC.fr;if(!F)return `<p class="note">Loading…</p>`;if(F.err)return `<p class="socmsg">${escH(F.err)}</p>`;const tk=todayKey();let h="";
-  if(F.rin.length)h+=`<div class="card"><h3>Friend requests</h3><ol class="lblist plain">${F.rin.map(r=>`<li class="lbrow">${socAv(r.av)}<span class="lbnm"><b>${escH(r.dn)}</b><small data-nomath>@${escH(r.un)}${r.lv?" · "+escH(r.lv):""}</small></span><span class="lbact two"><button type="button" class="btn small" data-socacc="${escH(r.id)}">Accept</button><button type="button" class="btn ghost small" data-socdec="${escH(r.id)}">Decline</button></span></li>`).join("")}</ol></div>`;
-  h+=`<div class="card"><h3>Friends${F.friends.length?" ("+F.friends.length+")":""}</h3>${F.friends.length?`<ol class="lblist plain">${F.friends.map(r=>`<li class="lbrow">${socAv(r.av)}<span class="lbnm"><b>${escH(r.dn)}${r.unread?` <span class="unr">${r.unread} new</span>`:""}</b><small data-nomath>${r.tdk===tk&&r.td?"Today "+socT(r.td):"Not studied today yet"} · 🔥 ${r.st} · ${socT(r.wk)} this week</small></span><span class="lbact"><button type="button" class="btn${r.unread?"":" ghost"} small" data-socchat="${escH(r.id)}">💬 Chat</button></span></li>`).join("")}</ol>`:`<p class="note">No friends yet. Find classmates on the leaderboard, or search their @username.</p><button type="button" class="btn small" data-soctab="board">Open the leaderboard</button>`}</div>`;
-  if(F.rout.length)h+=`<div class="card"><h3>Requests you sent</h3><ol class="lblist plain">${F.rout.map(r=>`<li class="lbrow">${socAv(r.av)}<span class="lbnm"><b>${escH(r.dn)}</b><small data-nomath>@${escH(r.un)}</small></span><span class="lbact"><button type="button" class="btn ghost small" data-soccancel="${escH(r.id)}">Cancel</button></span></li>`).join("")}</ol></div>`;
-  if(F.blocked.length)h+=`<details class="card socblk"><summary>Blocked (${F.blocked.length})</summary><ol class="lblist plain">${F.blocked.map(r=>`<li class="lbrow">${socAv(r.av)}<span class="lbnm"><b>${escH(r.dn)}</b>${r.un?`<small data-nomath>@${escH(r.un)}</small>`:""}</span><span class="lbact"><button type="button" class="btn ghost small" data-socunb="${escH(r.id)}">Unblock</button></span></li>`).join("")}</ol></details>`;
-  return h}
-function socChatHTML(){const c=SOC.chat,R=SOC.report;
-  return `<div class="card socchat"><div class="schead"><button type="button" class="btn ghost small" data-socback="1" aria-label="Back to friends">‹</button>${socAv(c.av)}<span class="lbnm"><b>${escH(c.dn)}</b><small data-nomath>@${escH(c.un)}</small></span>
-  <details class="scmenu"><summary aria-label="More options for this chat">⋯</summary><div class="scmenu-b"><button type="button" data-socrep="1">🚩 Report</button><button type="button" data-socblk="${escH(c.id)}">⛔ Block</button><button type="button" data-socunf="${escH(c.id)}">Remove friend</button></div></details></div>
-  <p class="scsafe">🛡️ Keep it about studies. Never share your phone number, address, school or photos. If anyone makes you uncomfortable, block and report them, and tell a parent or teacher.</p>
-  ${R?`<form class="screp" data-socrepf="1"><h3>Report ${escH(c.dn)}</h3><label for="srWhy">What happened?</label><select id="srWhy"><option>Rude or bullying</option><option>Asked for my number, address, school or photos</option><option>Shared something not okay</option><option>Spam</option><option>Something else</option></select><label for="srTx">More details (optional)</label><textarea id="srTx" maxlength="250" rows="2"></textarea><label class="soccheck"><input type="checkbox" id="srBl" checked> Also block ${escH(c.dn)}</label><div class="row"><button type="submit" class="btn small">Send report</button><button type="button" class="btn ghost small" data-socrepx="1">Cancel</button></div><p class="note">Moderators read reports and can remove accounts. If you feel unsafe, talk to a parent or teacher now.</p></form>`:""}
-  <div class="scmsgs" id="scMsgs" role="log" aria-label="Messages with ${escH(c.dn)}"></div>
-  <p class="scerr" id="scErr" role="status"></p><form class="scform" data-socsend="1"><label for="scIn" class="vh">Message to ${escH(c.dn)}</label><textarea id="scIn" rows="1" maxlength="300" placeholder="Type a message…"></textarea><button type="submit" class="btn">Send</button></form></div>`}
-function socProfileHTML(){const me=SOC.me||{},av=SOC.av||me.av||"0-0",M=SOC.mod;
-  return `<div class="card"><h3>Picture and name</h3><form class="socform" data-socform="profile" novalidate><fieldset class="socav"><legend>Avatar</legend>${socAvPick(av)}</fieldset>
-   <label for="spDn">Display name</label><input id="spDn" maxlength="24" value="${escH(me.dn||"")}"><button type="submit" class="btn small">Save</button><p class="socmsg" id="spMsg" role="status"></p></form>
-   <p class="note">Real photos can't be uploaded: strangers can see the leaderboard, so a picture of you is not safe there.</p></div>
-  <div class="card"><h3>Privacy</h3><label class="soccheck"><input type="checkbox" data-soclb="1"${me.lb!==false?" checked":""}> Show me on the leaderboard and in search</label><p class="note">If you turn this off, only your friends can see you.</p></div>
-  <div class="card"><h3>Password and recovery code</h3><form class="socform" data-socform="password" novalidate><label for="spOld">Current password</label><input id="spOld" type="password" autocomplete="current-password" maxlength="100"><label for="spNew">New password</label><input id="spNew" type="password" autocomplete="new-password" maxlength="100"><div class="row"><button type="submit" class="btn small">Change password</button><button type="button" class="btn ghost small" data-socnewrc="1">Get a new recovery code</button></div><p class="socmsg" id="spPwMsg" role="status"></p></form></div>
-  <div class="card"><h3>This device</h3><div class="row"><button type="button" class="btn ghost small" data-soclogout="1">Log out of Friends</button></div>
-   <details class="socdel"><summary>Delete my online profile</summary><p>This removes your profile, friends, requests and chats from the server for good. Your study progress on this phone stays.</p><form class="socform" data-socform="delete" novalidate><label for="spDel">Password</label><input id="spDel" type="password" autocomplete="current-password" maxlength="100"><button type="submit" class="btn small danger">Delete for good</button><p class="socmsg" id="spDelMsg" role="status"></p></form></details></div>
-  <details class="card socmodc"${M?" open":""}><summary>Moderator tools</summary>${M?socModHTML():`<form class="socform" data-socform="mod" novalidate><label for="smKey">Moderator key</label><input id="smKey" type="password" autocomplete="off" maxlength="200"><button type="submit" class="btn small">Open reports</button><p class="socmsg" id="smMsg" role="status"></p></form>`}</details>`}
-function socModHTML(){const L=SOC.mod||[];if(!L.length)return `<p class="note">No reports. 🎉</p>`;
-  return `<ol class="modlist">${L.map(r=>`<li class="card"><p><b>${escH(r.whoName)}</b> reported by ${escH(r.byName)} · ${new Date(r.ts).toLocaleString("en-IN")}</p><p>“${escH(r.why)}”</p>${r.msgs&&r.msgs.length?`<details><summary>Last messages (${r.msgs.length})</summary><ul class="modmsgs">${r.msgs.map(m=>`<li><b>${m.f===r.who?"Reported":"Reporter"}:</b> ${escH(m.t)}</li>`).join("")}</ul></details>`:""}<button type="button" class="btn small${r.banned?" ghost":" danger"}" data-socban="${escH(r.who)}" data-banned="${r.banned?1:0}">${r.banned?"Unban":"Ban account"}</button></li>`).join("")}</ol>`}
-function socRcHTML(){return `<div class="card socrc"><h2>Save your recovery code</h2><p>If you forget your password, this code is the only way back in. Write it in your notebook or take a screenshot. Don't share it.</p><p class="rccode num" data-nomath>${escH(SOC.rc)}</p><div class="row"><button type="button" class="btn ghost small" data-soccopy="1">Copy</button><button type="button" class="btn small" data-socrcok="1">I've saved it</button></div></div>`}
-function renderSocial(){const box=document.getElementById("socBox");if(!box)return;
-  if(SOC.on===null){box.innerHTML=`<p class="note">Checking the Friends server…</p>`;socStatus().then(()=>{if(curPage()==="social")renderSocial()});return}
-  if(!SOC.on){box.innerHTML=socSetupHTML();return}
-  if(SOC.rc){box.innerHTML=socRcHTML();return}
-  if(!SOC.tok){box.innerHTML=socAuthHTML();return}
-  const me=SOC.me||{},n=socNotes();
-  let h=`<div class="card socme">${socAv(me.av,"big")}<span class="lbnm"><b>${escH(me.dn||"")}</b><small data-nomath>@${escH(me.un||"")}</small></span></div>
-  <div class="ssegs soctabs" role="tablist" aria-label="Friends sections">${[["board","Leaderboard"],["friends","Friends"],["profile","My profile"]].map(([k,l])=>`<button type="button" role="tab" class="sseg" data-soctab="${k}" aria-selected="${SOC.tab===k&&!SOC.chat}">${l}${k==="friends"?`<span class="stbdg"${n?"":" hidden"}>${n}</span>`:""}</button>`).join("")}</div>`;
-  if(SOC.chat)h+=socChatHTML();else if(SOC.tab==="friends")h+=socFriendsHTML();else if(SOC.tab==="profile")h+=socProfileHTML();else h+=socBoardHTML();
-  box.innerHTML=h;if(SOC.chat)socPaintMsgs(true);socBadge()}
-async function socLoadBoard(more){if(!more)SOC.board=SOC.board&&SOC.board.kind===SOC.kind?SOC.board:null;const off=more&&SOC.board?SOC.board.off+50:0;const j=await socApi("board",{kind:SOC.kind,off});
-  if(j.ok){j.kind=SOC.kind;if(more&&SOC.board){j.rows=SOC.board.rows.concat(j.rows);j.off=0}SOC.board=j}else SOC.board={kind:SOC.kind,rows:[],err:socErr(j)};if(curPage()==="social"&&SOC.tab==="board"&&!SOC.chat)renderSocial()}
-async function socLoadFriends(){const j=await socApi("friends");SOC.fr=j.ok?j:{err:socErr(j)};if(j.ok){SOC.rin=j.rin.length;SOC.unread=j.friends.reduce((a,f)=>a+(f.unread||0),0);socBadge()}if(curPage()==="social"&&SOC.tab==="friends"&&!SOC.chat)renderSocial()}
-function socOpen(){if(!SOC.tok||!SOC.on)return;if(SOC.chat){socPoll(true);return}if(SOC.tab==="board"){socPush("board");socLoadBoard()}else if(SOC.tab==="friends")socLoadFriends()}
-function socMsg(id,t){const el=document.getElementById(id);if(el)el.textContent=t}
-function socVal(id){const el=document.getElementById(id);return el?el.value:""}
-async function socForm(kind,f){if(SOC.busy)return;SOC.busy=true;const btn=f.querySelector('[type="submit"]');if(btn)btn.disabled=true;
-  try{
-  if(kind==="login"||kind==="signup"||kind==="recover"){const b={un:socVal("sfUn").trim().toLowerCase(),pw:socVal("sfPw")};
-    if(kind==="signup")Object.assign(b,{dn:socVal("sfDn").trim(),by:+socVal("sfBy"),av:SOC.av||"0-0",agree:!!(document.getElementById("sfOk")||{}).checked});
-    if(kind==="recover")b.rc=socVal("sfRc");
-    if(kind==="signup"&&!b.agree){socMsg("socMsg",SOCERR.agree);return}if(kind==="signup"&&!b.by){socMsg("socMsg",SOCERR.age);return}
-    const j=await socApi(kind,b);if(!j.ok){socMsg("socMsg",socErr(j));
-      if(j.why==="banned"&&!document.getElementById("socErase")){const m=document.getElementById("socMsg");if(m)m.insertAdjacentHTML("afterend",`<p class="note" id="socErase">You can still delete this profile and everything in it from the server. <button type="button" class="btn small ghost" data-soceraseb="1">Delete this profile</button></p>`)}return}
-    socSave(j);SOC.av=null;SOC.tab="board";SOC.board=null;SOC.sv=undefined;if(j.rc)SOC.rc=j.rc;socPush(true);socSync();renderSocial();if(!j.rc){alertBox("Welcome, "+j.me.dn+"! 👋");socOpen()}return}
-  if(kind==="profile"){const j=await socApi("profile",{dn:socVal("spDn").trim(),av:SOC.av||(SOC.me||{}).av||"0-0"});if(!j.ok){socMsg("spMsg",socErr(j));return}socSave(j);SOC.av=null;SOC.board=null;renderSocial();alertBox("Profile saved ✓");return}
-  if(kind==="password"){const j=await socApi("password",{old:socVal("spOld"),pw:socVal("spNew")});socMsg("spPwMsg",j.ok?"Password changed ✓":socErr(j));if(j.ok){document.getElementById("spOld").value="";document.getElementById("spNew").value=""}return}
-  if(kind==="delete"){const j=await socApi("delete",{pw:socVal("spDel")});if(!j.ok){socMsg("spDelMsg",socErr(j));return}socOut(false);alertBox("Your online profile was deleted.");return}
-  if(kind==="mod"){const key=socVal("smKey");const j=await socApi("admin",{key,op:"reports"});if(!j.ok){socMsg("smMsg",j.why==="noadmin"?"Moderator tools are not set up (ADMIN_KEY).":j.why==="badkey"?"Wrong moderator key.":socErr(j));return}SOC.modKey=key;SOC.mod=j.reports;renderSocial();return}
-  }finally{SOC.busy=false;if(btn&&btn.isConnected)btn.disabled=false}}
-async function socRel(a,id,okMsg){const key=a==="accept"||a==="decline"?"from":a==="req"||a==="cancel"?"to":"id";const j=await socApi(a,{[key]:id});
-  if(!j.ok){alertBox(j.why==="age"?"Friends must be of a similar age (born at most 3 years apart) when someone is under 18.":j.why==="blocked"?"You can't send a request to this person.":j.why==="full"?"This person has too many pending requests. Try later.":socErr(j));return false}
-  if(okMsg)alertBox(okMsg);SOC.board=SOC.board?Object.assign(SOC.board,{rows:SOC.board.rows.map(r=>r.id===id?Object.assign({},r,{rel:j.rel||(a==="cancel"||a==="decline"?"none":r.rel)}):r)}):null;
-  if(SOC.res)SOC.res=SOC.res.map(r=>r.id===id?Object.assign({},r,{rel:j.rel||(a==="cancel"?"none":r.rel)}):r);
-  if(curPage()==="social"){if(SOC.tab==="friends"&&!SOC.chat)socLoadFriends();else renderSocial()}return true}
-function socFocus(sel){setTimeout(()=>{const el=document.querySelector(sel);if(el)try{el.focus({preventScroll:true})}catch(e){}},30)}
-document.addEventListener("submit",e=>{const f=e.target;if(!f||!f.matches)return;
-  if(f.matches("[data-socform]")){e.preventDefault();socForm(f.dataset.socform,f);return}
-  if(f.matches("[data-socsearch]")){e.preventDefault();const q=socVal("socQ").trim();SOC.q=q;if(q.replace(/^@/,"").length<2){SOC.res=null;renderSocial();return}socApi("search",{q}).then(j=>{SOC.res=j.ok?j.rows:[];renderSocial();socFocus("#socQ")});return}
-  if(f.matches("[data-socsend]")){e.preventDefault();const inp=document.getElementById("scIn"),t=(inp&&inp.value||"").trim(),c=SOC.chat;if(!t||!c)return;
-    socApi("send",{to:c.id,t}).then(j=>{if(SOC.chat!==c)return;if(!j.ok){socMsg("scErr",j.why==="filter"?SOCFILTER[j.reason]||"That message can't be sent.":j.why==="long"?"Messages can be up to 300 characters.":j.why==="rate"?"Slow down a little: too many messages.":j.why==="notfriend"||j.why==="blocked"?"You can't message this person now.":socErr(j));try{f.scrollIntoView({block:"nearest"})}catch(_){}return}
-      inp.value="";socMsg("scErr","");SOC.msgs.push(j.msg);SOC.lastNew=Date.now();socPaintMsgs(true);inp.focus()});return}
-  if(f.matches("[data-socrepf]")){e.preventDefault();const c=SOC.chat;if(!c)return;const why=socVal("srWhy")+(socVal("srTx").trim()?": "+socVal("srTx").trim():""),bl=!!(document.getElementById("srBl")||{}).checked;
-    socApi("report",{id:c.id,why,block:bl}).then(j=>{if(!j.ok){alertBox(socErr(j));return}SOC.report=null;alertBox("Report sent. Thank you for keeping Study Hub safe.");if(bl){SOC.chat=null;SOC.tab="friends";socLoadFriends()}renderSocial()})}});
-document.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&e.target&&e.target.id==="scIn"){e.preventDefault();const f=e.target.closest("form");if(f)f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event("submit",{cancelable:true,bubbles:true}))}});
-document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
-  if(d.socmode){SOC.mode=d.socmode;renderSocial();socFocus(`[data-socmode="${d.socmode}"]`);return}
-  if(d.socretry){SOC.on=null;try{sessionStorage.removeItem("bph_socst")}catch(_){}renderSocial();return}
-  if(d.socave!=null||d.socavc!=null){const cur=String(SOC.av||(SOC.me||{}).av||"0-0").split("-");if(d.socave!=null)cur[0]=d.socave;else cur[1]=d.socavc;SOC.av=cur[0]+"-"+cur[1];
-    const f=b.closest("fieldset");if(f){f.innerHTML=`<legend>Avatar</legend>${socAvPick(SOC.av)}`;socFocus(d.socave!=null?`[data-socave="${cur[0]}"]`:`[data-socavc="${cur[1]}"]`)}return}
-  if(d.socrcok){SOC.rc=null;renderSocial();alertBox("Welcome, "+((SOC.me||{}).dn||"")+"! 👋");socOpen();return}
-  if(d.soceraseb){if(d.armed!=="1"){d.armed="1";b.textContent="Tap again to delete for good";return}
-    if(SOC.busy)return;SOC.busy=true;b.disabled=true;socApi("erase",{un:socVal("sfUn").trim().toLowerCase(),pw:socVal("sfPw")}).then(j=>{SOC.busy=false;
-      if(!j.ok){b.disabled=false;socMsg("socMsg",socErr(j));return}const n=document.getElementById("socErase");if(n)n.remove();["sfUn","sfPw"].forEach(id=>{const el=document.getElementById(id);if(el)el.value=""});socMsg("socMsg","");alertBox("Your online profile was deleted.")});return}
-  if(d.soccopy){try{navigator.clipboard.writeText(SOC.rc).then(()=>alertBox("Copied ✓"),()=>{})}catch(_){}return}
-  if(!SOC.tok)return;
-  if(d.soctab){SOC.tab=d.soctab;SOC.chat=null;SOC.report=null;renderSocial();socOpen();socFocus(`[data-soctab="${d.soctab}"]`);return}
-  if(d.sockind){SOC.kind=d.sockind;SOC.board=null;renderSocial();socLoadBoard();return}
-  if(d.socmore){socLoadBoard(true);return}
-  if(d.socclear){SOC.q="";SOC.res=null;renderSocial();return}
-  if(d.socadd){socRel("req",d.socadd,"Friend request sent 👋");return}
-  if(d.socacc){socRel("accept",d.socacc,"You are now friends! 🎉");return}
-  if(d.socdec){socRel("decline",d.socdec);return}
-  if(d.soccancel){socRel("cancel",d.soccancel,"Request cancelled");return}
-  if(d.socunb){socRel("unblock",d.socunb,"Unblocked");return}
-  if(d.socchat){const id=d.socchat,src=(SOC.fr&&SOC.fr.friends||[]).concat(SOC.board&&SOC.board.rows||[],SOC.res||[]).find(r=>r.id===id);if(!src)return;SOC.chat={id,dn:src.dn,un:src.un,av:src.av};SOC.msgs=[];SOC.report=null;SOC.lastNew=Date.now();renderSocial();socPoll(true);socFocus("#scIn");return}
-  if(d.socback){SOC.chat=null;SOC.report=null;SOC.tab="friends";renderSocial();socLoadFriends();return}
-  if(d.socrep){SOC.report=1;renderSocial();socFocus("#srWhy");return}
-  if(d.socrepx){SOC.report=null;renderSocial();return}
-  if(d.socblk){const c=SOC.chat;socRel("block",d.socblk,"Blocked. They can't message you or send requests.").then(ok=>{if(ok&&c){SOC.chat=null;SOC.tab="friends";socLoadFriends();renderSocial()}});return}
-  if(d.socunf){const c=SOC.chat;socRel("unfriend",d.socunf,"Removed from friends").then(ok=>{if(ok&&c){SOC.chat=null;SOC.tab="friends";socLoadFriends();renderSocial()}});return}
-  if(d.socnewrc){const pw=socVal("spOld");if(!pw){socMsg("spPwMsg","Type your current password first.");return}socApi("newrc",{pw}).then(j=>{if(!j.ok){socMsg("spPwMsg",socErr(j));return}SOC.rc=j.rc;renderSocial()});return}
-  if(d.soclogout){socApi("logout").then(()=>{socOut(false);alertBox("Logged out of Friends on this device.")});return}
-  if(d.socban){const ban=d.banned!=="1";socApi("admin",{key:SOC.modKey,op:ban?"ban":"unban",id:d.socban}).then(j=>{if(!j.ok){alertBox(socErr(j));return}alertBox(ban?"Account banned.":"Account unbanned.");socApi("admin",{key:SOC.modKey,op:"reports"}).then(r=>{if(r.ok){SOC.mod=r.reports;renderSocial()}})});return}});
-document.addEventListener("change",e=>{const t=e.target;if(t&&t.dataset&&t.dataset.soclb&&SOC.tok){socApi("profile",{lb:t.checked}).then(j=>{if(j.ok){socSave(j);SOC.board=null;alertBox(t.checked?"You're on the leaderboard again.":"Hidden from the leaderboard and search.")}else{t.checked=!t.checked;alertBox(socErr(j))}})}});
-
 var RUNID=(window.__RUNID=(window.__RUNID||0)+1),INITBOOT=true,
   INITQ=KEYS.map(k=>()=>renderSubject(k)).concat([()=>renderTracker(),()=>renderPYQ(),()=>renderTest(),()=>renderQuiz(),()=>renderImp(),()=>renderBuilder(),()=>renderPapers(),()=>renderExam(),()=>renderMistakes(),()=>renderStats(),()=>renderFocus(),()=>renderFormulas(),()=>renderCorner(),()=>renderPlanner(),()=>renderMock(),()=>renderNotes(),()=>renderNcert(),()=>renderBank(),()=>syncLabels()]);
 function initFlush(){while(INITQ.length){const f=INITQ.shift();try{f()}catch(e){console.error(e)}}}
@@ -3959,6 +3498,6 @@ INITBOOT=false;setTimeout(initDrain,50);
 try{const bt=document.getElementById("fxBoot");if(bt)setTimeout(()=>bt.classList.add("done"),350)}catch(e){}
 document.addEventListener("pointermove",e=>{if(document.documentElement.dataset.skin!=="future"||e.pointerType!=="mouse")return;const el=e.target.closest&&e.target.closest(".card,.qt2,.subcard,.stcard");if(!el)return;const r=el.getBoundingClientRect();el.style.setProperty("--mx",(e.clientX-r.left)+"px");el.style.setProperty("--my",(e.clientY-r.top)+"px")},{passive:true});
 
-;(function(){const ex={go:()=>go,MK:()=>MK,EXSEL:()=>EXSEL,renderAllX:()=>renderAllX,renderMock:()=>renderMock,mockPick:()=>mockPick,mockRows:()=>mockRows,EXAMS:()=>EXAMS,parseNum:()=>parseNum,alertBox:()=>alertBox,STREAM:()=>STREAM,MODE:()=>MODE,KEYS:()=>KEYS,GQ:()=>GQ,BANK:()=>BANK,SUBJ:()=>SUBJ,BANKRAW:()=>BANKRAW,fsData:()=>fsData,ALLCH:()=>ALLCH,modeSubjects:()=>modeSubjects,chTopics:()=>chTopics,chBank:()=>chBank,qTopic:()=>qTopic,JL_M:()=>JL_M,LV:()=>LV,lvPool:()=>lvPool,lvBuild:()=>lvBuild,lvCheck:()=>lvCheck,lvTyped:()=>lvTyped,lvScore:()=>lvScore,lvLevel:()=>lvLevel,lvNums:()=>lvNums,lvIsNum:()=>lvIsNum,lvNumMatch:()=>lvNumMatch,lvStart:()=>lvStart,addMistake:()=>addMistake,lvGenItem:()=>lvGenItem,ntHits:()=>ntHits,fsHits:()=>fsHits,NCST:()=>NCST,FSS:()=>FSS,lvNcOf:()=>lvNcOf,lvNoteItems:()=>lvNoteItems,chNC:()=>chNC,parseNotes:()=>parseNotes,CHAP:()=>CHAP,seededFor:()=>seededFor,AIS:()=>AIS,aiStatus:()=>aiStatus,aiScan:()=>aiScan,aiFmt:()=>aiFmt,aiPlanCtx:()=>aiPlanCtx,GS:()=>GS,gsOpen:()=>gsOpen,gsFind:()=>gsFind,chProg:()=>chProg,course:()=>course,CHS:()=>CHS,renderChapter:()=>renderChapter,resAll:()=>resAll,TRACK:()=>TRACK,trkNext:()=>trkNext,trkPhases:()=>trkPhases,trkHi:()=>trkHi,exDates:()=>exDates,CSC:()=>CSC,CUREX:()=>CUREX,NAV:()=>NAV,SECMAP:()=>SECMAP,dateKey:()=>dateKey,SS:()=>SS,TIMEST:()=>TIMEST,XP9:()=>XP9,lv9:()=>lv9,MEDAL:()=>MEDAL,medalOf:()=>medalOf,engSync:()=>engSync,timeToday:()=>timeToday,tTick:()=>tTick,GOALM:()=>GOALM,celebrate:()=>celebrate,MISS:()=>MISS,SKILL:()=>SKILL,ssStart:()=>ssStart,xpAdd:()=>xpAdd,xpDay:()=>xpDay,renderStime:()=>renderStime,renderSess:()=>renderSess,ssEnter:()=>ssEnter,att:()=>att,mist:()=>mist,ytParse:()=>ytParse,VIDS:()=>VIDS,TTS:()=>TTS,ttsStart:()=>ttsStart,ttsStop:()=>ttsStop,FRZ:()=>FRZ,streak:()=>streak,frzCheck:()=>frzCheck,HLT:()=>HLT,HC:()=>HC,days:()=>days,ttsClean:()=>ttsClean,SOC:()=>SOC,socApi:()=>socApi,socSync:()=>socSync,renderSocial:()=>renderSocial};for(const k in ex){try{Object.defineProperty(window,k,{get:ex[k],configurable:true})}catch(_){}}})();
+;(function(){const ex={go:()=>go,MK:()=>MK,EXSEL:()=>EXSEL,renderAllX:()=>renderAllX,renderMock:()=>renderMock,mockPick:()=>mockPick,mockRows:()=>mockRows,EXAMS:()=>EXAMS,parseNum:()=>parseNum,alertBox:()=>alertBox,STREAM:()=>STREAM,MODE:()=>MODE,KEYS:()=>KEYS,GQ:()=>GQ,BANK:()=>BANK,SUBJ:()=>SUBJ,BANKRAW:()=>BANKRAW,fsData:()=>fsData,ALLCH:()=>ALLCH,modeSubjects:()=>modeSubjects,chTopics:()=>chTopics,chBank:()=>chBank,qTopic:()=>qTopic,JL_M:()=>JL_M,LV:()=>LV,lvPool:()=>lvPool,lvBuild:()=>lvBuild,lvCheck:()=>lvCheck,lvTyped:()=>lvTyped,lvScore:()=>lvScore,lvLevel:()=>lvLevel,lvNums:()=>lvNums,lvIsNum:()=>lvIsNum,lvNumMatch:()=>lvNumMatch,lvStart:()=>lvStart,addMistake:()=>addMistake,lvGenItem:()=>lvGenItem,ntHits:()=>ntHits,fsHits:()=>fsHits,NCST:()=>NCST,FSS:()=>FSS,lvNcOf:()=>lvNcOf,lvNoteItems:()=>lvNoteItems,chNC:()=>chNC,parseNotes:()=>parseNotes,CHAP:()=>CHAP,seededFor:()=>seededFor,GS:()=>GS,gsOpen:()=>gsOpen,gsFind:()=>gsFind,chProg:()=>chProg,course:()=>course,CHS:()=>CHS,renderChapter:()=>renderChapter,resAll:()=>resAll,TRACK:()=>TRACK,trkNext:()=>trkNext,trkPhases:()=>trkPhases,trkHi:()=>trkHi,exDates:()=>exDates,CSC:()=>CSC,CUREX:()=>CUREX,NAV:()=>NAV,SECMAP:()=>SECMAP,dateKey:()=>dateKey,SS:()=>SS,TIMEST:()=>TIMEST,XP9:()=>XP9,lv9:()=>lv9,MEDAL:()=>MEDAL,medalOf:()=>medalOf,engSync:()=>engSync,timeToday:()=>timeToday,tTick:()=>tTick,GOALM:()=>GOALM,celebrate:()=>celebrate,MISS:()=>MISS,SKILL:()=>SKILL,ssStart:()=>ssStart,xpAdd:()=>xpAdd,xpDay:()=>xpDay,renderStime:()=>renderStime,renderSess:()=>renderSess,ssEnter:()=>ssEnter,att:()=>att,mist:()=>mist,ytParse:()=>ytParse,VIDS:()=>VIDS,TTS:()=>TTS,ttsStart:()=>ttsStart,ttsStop:()=>ttsStop,FRZ:()=>FRZ,streak:()=>streak,frzCheck:()=>frzCheck,HLT:()=>HLT,HC:()=>HC,days:()=>days,ttsClean:()=>ttsClean};for(const k in ex){try{Object.defineProperty(window,k,{get:ex[k],configurable:true})}catch(_){}}})();
 };
 window.__APP();

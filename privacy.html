@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy policy · Class 9–12 Study Hub</title>
-<meta name="description" content="How Class 9–12 Study Hub handles your data: your progress stays on your own device, and AI Saathi questions are answered without being stored.">
+<meta name="description" content="How Class 9–12 Study Hub handles your data: your progress stays on your own device, and nothing is collected, uploaded or shared.">
 <meta name="theme-color" content="#04060f">
 <link rel="icon" href="icon-192.png">
 <style>
@@ -27,65 +27,38 @@
   <a class="back" href="./">‹ Back to the app</a>
   <p><img src="logo-dark.svg" alt="Class 9–12 Study Hub" width="207" height="59"></p>
   <h1>Privacy policy</h1>
-  <p class="date">Class 9–12 Study Hub · made by Yash &amp; Bhavishya · Last updated 13 December 2026</p>
+  <p class="date">Class 9–12 Study Hub · made by Yash &amp; Bhavishya · Last updated 14 December 2026</p>
 
-  <div class="box"><p><b>In short:</b> what you do in the app is saved on your own phone or computer. We do not sell or share your personal data, and the app shows no ads. Only two things can leave your device, and only if you choose them: a question you send to <a href="#ai">AI Saathi</a> (it goes to an AI service to make the answer, and it is not stored), and, if you make an online profile in <a href="#friends">Friends &amp; leaderboard</a>, your profile and study numbers, which are kept on our Friends server so others can see the leaderboard and chat with you.</p></div>
+  <div class="box"><p><b>In short:</b> everything you do in the app is saved only on your own phone or computer. We do not collect, upload, sell or share your personal data, and the app shows no ads.</p></div>
 
   <h2>What the app saves, and where</h2>
   <p>To work, the app saves these things in your browser's storage on your device:</p>
   <ul>
-    <li>your study progress: chapters ticked, answers, scores, streak, saved questions and settings;</li>
+    <li>your study progress: chapters ticked, answers, scores, study time, streak, saved questions, doubts and settings;</li>
     <li>if you make an account: your name, a username and your password, which is stored only as a scrambled code (a salted PBKDF2 hash), never as plain text.</li>
   </ul>
-  <p>This data is not sent to us or to anyone else. We cannot see it. (An online Friends profile is separate: see <a href="#friends">Friends &amp; leaderboard</a>.)</p>
+  <p>This data is not sent to us or to anyone else. We cannot see it.</p>
 
   <h2>What we collect</h2>
-  <p>Nothing, unless you make an online Friends profile (see <a href="#friends">below</a>). The app has no analytics, no tracking and no advertising. No server stores your progress, your account on this device or your AI Saathi questions.</p>
+  <p>Nothing. The app has no analytics, no tracking and no advertising. There is no server that stores your account or your progress.</p>
 
   <h2>Other services the app uses</h2>
   <ul>
     <li><b>Hosting.</b> The app's files are delivered by Vercel. Like any website host, Vercel may keep short technical logs (such as IP address and time of request) to run and protect its service.</li>
     <li><b>Fonts.</b> The app loads its typefaces from Google Fonts, so your device asks Google's servers for those font files.</li>
-    <li><b>AI service.</b> AI Saathi answers come from Cloudflare Workers AI (see below).</li>
-    <li><b>Friends database.</b> Online Friends profiles are kept in a database run by Upstash, connected to the app through Vercel (see below).</li>
+    <li><b>Videos.</b> A video you add to a chapter plays in YouTube's privacy-enhanced player (youtube-nocookie.com), so your device connects to YouTube when the player loads, and YouTube's privacy policy applies. The YouTube search buttons open YouTube itself.</li>
+    <li><b>Reading notes aloud.</b> <i>Notes suno</i> uses the text-to-speech voices on your device. Some voices work online (for example the "Google" voices in Chrome on a computer); with those, the note text being read is sent to that voice service to make the sound. Nothing about you is added to it.</li>
     <li><b>Official links.</b> Some pages link to official websites such as CBSE, NCERT and NTA. Those sites have their own privacy policies.</li>
   </ul>
 
-  <h2 id="ai">AI Saathi (the AI study helper)</h2>
-  <p>AI Saathi is optional. Nothing is sent unless you press one of its buttons (for example <i>Poochho</i>, <i>AI se samjho</i> or <i>Check karo</i>).</p>
-  <ul>
-    <li><b>What is sent:</b> only what that button needs: the doubt you typed; or a question from the app with its answer; or the answer you wrote for checking; or, for a study plan, your class, subjects, exam dates, how much of each subject you have ticked as done, your weak chapters and the note you typed. Your class, the subject or chapter (when known) and your chosen answer language are sent too. Your name, account, username and device are never sent.</li>
-    <li><b>Where it goes:</b> to our small server function on Vercel (<code>/api/ai</code>), which passes it to <b>Cloudflare Workers AI</b> to write the answer (the AI model is Google's Gemma 4), and sends the answer back to your screen.</li>
-    <li><b>Not stored:</b> our function does not save or log your questions or answers. Cloudflare says Workers AI keeps them only as long as needed to give the answer, and does not use them to train AI models. Like any website host, Vercel and Cloudflare may keep short technical logs (such as IP address and time).</li>
-    <li><b>On your device:</b> the app keeps only your "I have read this" tick, your answer-language choice and today's number of AI questions (for the limit of 20 a day). It does not keep your questions.</li>
-    <li><b>Please do not type personal details</b> such as your name, phone number, email, address or school. The app refuses to send text that looks like a phone number or an email address.</li>
-    <li><b>AI can be wrong.</b> Answers are marked AI. Check important points with your NCERT book or a teacher.</li>
-    <li><b>If you are upset:</b> if you write about hurting yourself, AI Saathi does not send your message to the AI; it shows the free Tele-MANAS helpline (14416) instead.</li>
-  </ul>
-
-  <h2 id="friends">Friends &amp; leaderboard (online profile)</h2>
-  <p>Friends is optional. Nothing is saved online unless you make an online profile there. Online profiles are for ages 13 and up.</p>
-  <ul>
-    <li><b>What is saved on the server:</b> your username, display name and avatar (an emoji and a colour: photos cannot be uploaded); your birth year; your password and recovery code, stored only as scrambled codes (salted scrypt hashes), never as plain text; when you joined and whether you show on the leaderboard; the study numbers the app sends: minutes studied in the last 7 days, minutes today, your streak and your level; your friends, friend requests and blocks; your chats with friends; and, while you are logged in, a login key (stored scrambled; it ends after 60 days). The server does not get your name from this device's account, your progress, your answers or anything else.</li>
-    <li><b>Who sees what:</b> everyone with a profile can see your display name, @username, avatar, level, study minutes and streak on the leaderboard and in search. To hide, turn off <i>Show me on the leaderboard and in search</i> in Friends &rarr; Profile. Your friends see the same and can chat with you.</li>
-    <li><b>Your birth year is never shown.</b> It is used only for the age rule: if either person is under 18, friend requests and chat only work between people born at most 3 years apart. Others can only see that a request is not possible.</li>
-    <li><b>Chats:</b> only friends can chat. Links, phone numbers, emails, social media IDs and rude words are blocked. A chat is deleted from the server 30 days after its last message, and only the newest 200 messages of a chat are kept.</li>
-    <li><b>Reports:</b> you can report or block anyone. A report (your reason and the last 30 messages of that chat) is kept for the app's moderators for 90 days, then deleted automatically, even if one of the accounts is deleted sooner. Moderators can block profiles that break the rules.</li>
-    <li><b>Safety counters:</b> to stop abuse, the server keeps short counters, for example of sign-up and log-in tries from each internet address and of messages and reports from each profile, for up to a day. These counters delete themselves.</li>
-    <li><b>Deleting:</b> Friends &rarr; Profile &rarr; <i>Delete my online profile</i> removes your profile, friends, requests and chats from the server at once. If the moderators blocked your profile, you can still delete it from the log-in screen with your username and password. Logging out only ends the login on that device. Your study progress on your device is not touched.</li>
-    <li><b>Not used for anything else:</b> this data is used only to run Friends. It is not sold, shared or used for ads.</li>
-  </ul>
-
   <h2>Students and children</h2>
-  <p>The app is made for students of Classes 9, 10, 11 and 12. Because no personal data leaves the device, a student can use it without sharing anything with us. Before AI Saathi is used for the first time, the app shows a short note and asks students under 18 to tell a parent that they use it. Parents can see and remove everything the app has saved on their child's device, as explained below.</p>
-  <p>Online Friends profiles are for ages 13 and up. To keep students safe there are no photos, the birth year stays private, chat is only between friends and blocks links, numbers and contact details, the age rule above applies to anyone under 18, and every profile can be deleted at any time.</p>
+  <p>The app is made for students of Classes 9, 10, 11 and 12. Because no personal data leaves the device, a student can use it without sharing anything with us. Parents can see and remove everything the app has saved on their child's device, as explained below.</p>
 
   <h2>Keeping and deleting your data</h2>
   <p>Your data stays on your device until you remove it. To delete all of it, uninstall the app, or clear this website's data in your browser settings. You can also make a backup code in <i>My stats</i> to move your progress to another device yourself.</p>
-  <p>Clearing the app's data on your device does not delete an online Friends profile. Delete that in Friends &rarr; Profile, as explained <a href="#friends">above</a>.</p>
 
   <h2>Changes</h2>
-  <p>If we change what the app saves online, this policy will be updated first and will say exactly what is saved and why.</p>
+  <p>If the app starts saving data online in the future, this policy will be updated first and will say exactly what is saved and why.</p>
 
   <h2>Contact</h2>
   <p>Questions about privacy: write to the developer email address shown on the app's Google Play page.</p>
