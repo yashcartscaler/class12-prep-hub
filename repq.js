@@ -125,7 +125,7 @@ psy:[[0,"Explain Gardner's theory of multiple intelligences / Sternberg's triarc
 [2,"Explain the General Adaptation Syndrome and coping strategies.","Alarm, resistance, exhaustion; problem-focused, emotion-focused.",2],
 [3,"Describe the symptoms of anxiety disorders / schizophrenia / depression.","Key symptoms of each.",2],
 [4,"Explain cognitive behaviour therapy / client-centred therapy.","Beck, Ellis; Rogers — empathy, unconditional positive regard.",2],
-[6,"Explain the factors influencing conformity and obedience.","Group size, unanimity, status; Milgram's study.",1]],
+[6,"What is social loafing? Explain its causes and ways to reduce it.","Less effort per person in groups; shared responsibility, effort not identifiable; make efforts identifiable, raise commitment and group cohesiveness.",1]],
 soc:[[0,"Explain the theory of demographic transition / the significance of the sex ratio in India.","Stages; declining child sex ratio, causes.",2],
 [1,"Explain the features of the caste system and its changes in modern India.","Endogamy, hierarchy, occupation; sanskritisation, reservations.",2],
 [2,"What is social exclusion? Explain the struggles of Dalits / tribals / women.","Involuntary exclusion; reform movements.",2],

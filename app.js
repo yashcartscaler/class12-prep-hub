@@ -199,15 +199,15 @@ const NAV=(()=>{const MODEX=(STREAM&&STREAM.mode&&STREAM.mode!=="board")?STREAM.
     return [["Home",[["xhome","Overview"],["sess","Study session"],["stime","Study time & goal"],...(TRACK?[["tplan","Drop-year roadmap"]]:[]),["myplan","My study plan"]],"home"],
       ["Padhai",[...(TRACK?[["tsyl","Full syllabus (11 + 12)"]]:[]),["notes","Short notes"],["ncert","NCERT corner"],["formulas","Formula sheets"],...(["jee","neet"].includes(MODEX)&&CLS==="12"?[["diagrams","Diagram practice"]]:[]),...(["nda","clat","cuet"].includes(MODEX)?[["gk","GK & current affairs"]]:[]),...(TRACK==="nda"?[["tssb","SSB & fitness"]]:[]),...subs],"learn"],
       ["Tests",[["xdaily","Daily practice"],...(hasRq?[["repq","Repeated questions (10 yrs)"]]:[]),...(hasRep?[["xtopics","Topics asked again"]]:[]),["xchap","Chapter practice"],["level","Level practice"],["xmock","Mock tests"],...(hasRep?[["xpredict","Predicted paper"]]:[]),["xpast","Papers by year"],["results","My results"]],"practice"],
-      ["Revise",[["due","Due today"],["mistakes","Revision list"],["hy","High-yield revision"],["flash","Flashcards"],["saved","Saved & doubts"],["weak","Weak chapters"]],"revise"],
-      ["Profile",[["report","Report card"],["corner","Study corner"],["focus","Focus timer"],["fun","Fun zone"],["relax","Mind relax"],...(TRACK?[["tguide","Exam dates & eligibility"]]:[]),["examinfo",nm+" exam info"],["about","About this app"],["skills","Education skills"],["links",nm+" official links"],acct],"me"]]}
-  return [["Home",[["home","Dashboard"],...(CLS==="9"?[["fun","Masti zone 🎮"]]:[]),["sess","Study session"],["stime","Study time & goal"],["planner","Today's plan"],["myplan","My study plan"]],"home"],
+      ["Revise",[["due","Due today"],["mistakes","Revision list"],["hy","High-yield revision"],["flash","Flashcards"],["saved","Saved & doubts"],["doubt","Doubt Finder"],["weak","Weak chapters"]],"revise"],
+      ["Profile",[["report","Report card"],["friends","Study Buddies"],["corner","Study corner"],["focus","Focus timer"],["fun","Fun zone"],["relax","Mind relax"],...(TRACK?[["tguide","Exam dates & eligibility"]]:[]),["examinfo",nm+" exam info"],["about","About this app"],["skills","Education skills"],["links",nm+" official links"],acct],"me"]]}
+  return [["Home",[["home","Dashboard"],...(CLS==="9"?[["fun","Masti zone 🎮"]]:[]),["sess","Study session"],["stime","Study time & goal"],["planner","Today's plan"],["myplan","My study plan"],...(CLS==="10"||CLS==="12"?[["btime","Board exam timetable"]]:[])],"home"],
     ["Padhai",[...subs,["notes","Short notes"],["ncert","NCERT corner"],["formulas","Formula sheets"],...(KEYS.some(k=>["bio","phy","chem"].includes(k))?[["diagrams","Diagram practice"]]:[])],"learn"],
     ["Tests",[["bank","Question bank"],["impq","Must-do questions"],...(CLS==="12"?[["repq","Repeated questions (10 yrs)"]]:[]),["quiz","Quick quiz"],["level","Level practice"],...(KEYS.some(k=>k==="acc11"||k==="acc")?[["jlab","Journal Entry Lab"]]:[]),["builder","Chapter & unit tests"],["papers",CLS==="10"||CLS==="12"?"Full board papers":"Full practice papers"],...(CLS==="12"?[["pyq","Board past papers"],["pract","Practicals & projects"]]:[]),["results","My results"]],"practice"],
-    ["Revise",[["due","Due today"],["mistakes","Revision list"],["hy","High-yield revision"],["flash","Flashcards"],["saved","Saved & doubts"],["weak","Weak chapters"]],"revise"],
-    ["Profile",[["report","Report card"],["stats","My stats"],["corner","Study corner"],["focus","Focus timer"],...(CLS==="9"?[]:[["fun","Fun zone"]]),["relax","Mind relax"],["examinfo","Exam info"],["about","About this app"],["tips","Exam-day tips"],["skills","Education skills"],["links","Board official links"],["classes","Change class"],acct],"me"]]})();
+    ["Revise",[["due","Due today"],["mistakes","Revision list"],["hy","High-yield revision"],["flash","Flashcards"],["saved","Saved & doubts"],["doubt","Doubt Finder"],["weak","Weak chapters"]],"revise"],
+    ["Profile",[["report","Report card"],["stats","My stats"],["friends","Study Buddies"],["corner","Study corner"],["focus","Focus timer"],...(CLS==="9"?[]:[["fun","Fun zone"]]),["relax","Mind relax"],["examinfo","Exam info"],["about","About this app"],["tips","Exam-day tips"],["skills","Education skills"],["links","Board official links"],["classes","Change class"],acct],"me"]]})();
 /* one-line detail under every menu item */
-const NAVDESC={sess:"Learn, practise, quiz, fix · with breaks",stime:"Daily goal, calendar, weekly report",tguide:"Official 2027 dates, who can apply",tplan:"Phases to exam day",tsyl:"Every chapter, Class 11 + 12",tssb:"Interview guide, fitness log",results:"Scores, trend, weak chapters",learn:"Subjects, chapters, notes",practice:"Practice, tests, papers",revise:"Due today, mistakes, flashcards",me:"Progress, account, settings",classes:"Class 9, 10, 11 or 12",home:"Countdown, progress, focus",planner:"What to study today",myplan:"Week-by-week plan to exam day",due:"Spaced revision",
+const NAVDESC={btime:"Countdown + day-wise plan to the last paper",doubt:"Type a doubt, get matching notes and answers",friends:"Compare progress with friends",sess:"Learn, practise, quiz, fix · with breaks",stime:"Daily goal, calendar, weekly report",tguide:"Official 2027 dates, who can apply",tplan:"Phases to exam day",tsyl:"Every chapter, Class 11 + 12",tssb:"Interview guide, fitness log",results:"Scores, trend, weak chapters",learn:"Subjects, chapters, notes",practice:"Practice, tests, papers",revise:"Due today, mistakes, flashcards",me:"Progress, account, settings",classes:"Class 9, 10, 11 or 12",home:"Countdown, progress, focus",planner:"What to study today",myplan:"Week-by-week plan to exam day",due:"Spaced revision",
   notes:"Chapter summaries",ncert:"Textbook exercises, solved",formulas:"Every chapter, one sheet",hy:"Last-minute essentials",flash:"Flip and recall",diagrams:"Labelled, with 360° view",
   bank:"All questions by chapter",impq:"Most important to practise",repq:"Asked again and again",quiz:"10 quick questions",level:"Easy, medium, hard · 10 each",jlab:"Run a shop, pass every entry",
   builder:"Pick chapters, timed test",papers:"3-hour CBSE pattern",pyq:"Past papers library",pract:"Labs, viva, project dates",
@@ -228,6 +228,7 @@ function updateNavMeta(){document.querySelectorAll(".meta[data-meta]").forEach(e
 
 const PAGEGROUP={};NAV.forEach(([g,items])=>items.forEach(([id,l])=>PAGEGROUP[id]=[g,l]));
 const ICONS={tguide:"M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5 M9 15l2 2 4-4",tplan:"M6 21a2 2 0 1 0 0-4a2 2 0 1 0 0 4 M18 7a2 2 0 1 0 0-4a2 2 0 1 0 0 4 M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7",tsyl:"M10 6h10 M10 12h10 M10 18h10 M4 6l1.2 1.2L7.5 5 M4 12l1.2 1.2L7.5 11 M4 18l1.2 1.2L7.5 17",tssb:"M8 3h8l-2.5 6h-3z M12 9a6 6 0 1 0 0 12a6 6 0 1 0 0-12 M12 12.5l1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z",results:"M4 19.5h16 M5.5 15.5l4-4.5 3 3 5.5-6.5 M14.5 7.5h3.5v3.5",search:"M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14 M16.2 16.2L21 21",classes:"M12 4L2 9l10 5 10-5z M6 11v5c0 1.6 2.7 3 6 3s6-1.4 6-3v-5 M22 9v6",examinfo:"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M12 11v5.5 M12 7.6v.2",about:"M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h9 M9 8h5",due:"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M12 7v5l3 2",hy:"M13 2L4 14h7l-1 8 9-12h-7z",pract:"M9 3h6 M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3 M7.5 15h9",account:"M12 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8z M4 21c0-4 4-6 8-6s8 2 8 6",fun:"M8 12h4 M10 10v4 M15 11h.01 M17 13h.01 M7 7h10a4 4 0 0 1 4 4v2a4 4 0 0 1-7 2.6H10A4 4 0 0 1 3 13v-2a4 4 0 0 1 4-4z",relax:"M12 21c-5-3-8-7-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 4-3 8-8 11z",skills:"M12 3L2 8l10 5 10-5z M6 10v5c3 2 9 2 12 0v-5",repq:"M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z",myplan:"M4 5h16v15H4z M4 9h16 M8 3v4 M16 3v4 M8 13h3 M8 16h6",report:"M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h5",diagrams:"M4 4h7v7H4z M13 13h7v7h-7z M11 7.5h4.5V13",links:"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1",flash:"M4 6h12v12H4z M8 3h12v12",saved:"M6 3h12v18l-6-4-6 4z",weak:"M3 3v18h18 M7 14l4-4 3 3 5-6",gk:"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18",xhome:"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z",xdaily:"M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5",xmock:"M9 3h6v3H9z M6 5h12v16H6z M9 11h6 M9 15h4",xpredict:"M3 17l6-6 4 4 8-8 M15 7h6v6",xtopics:"M4 12a8 8 0 1 0 3-6.2 M4 4v5h5",xchap:"M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z M20 5h-6",xpast:"M12 8v4l3 2 M3 12a9 9 0 1 0 3-6.7 M3 4v4h4",com:"M4 20V10 M10 20V4 M16 20v-7 M22 20H2",arts:"M4 20c4 0 6-2 6-5s2-4 4-4 6 1 6-4-5-4-8-4S4 6 4 12z",mistakes:"M4 4h16v16H4z M8 9l3 3 5-5",jeeadv:"M12 3l8 4.5v9L12 21l-8-4.5v-9z",jee:"M12 3l8 4.5v9L12 21l-8-4.5v-9z M12 12l8-4.5 M12 12v9 M12 12L4 7.5",neet:"M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z",nda:"M12 2l3 6 6 1-4.5 4.5L18 20l-6-3-6 3 1.5-6.5L3 9l6-1z",mock:"M9 3h6v3H9z M6 5h12v16H6z M9 11h6 M9 15h4",streams:"M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z",notes:"M5 3h11l3 3v15H5z M8 9h8 M8 13h8 M8 17h5",ncert:"M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z M20 5h-6a3 3 0 0 0-3 3 M20 5v13h-6",planner:"M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5 M9 15l2 2 4-4",home:"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z",help:"M4 5h16v11H9l-5 4z M8 9h8 M8 12h5",formulas:"M6 3h12v18H6z M9 7h6 M9 11h6 M9 15h4",corner:"M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z",plan:"M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5",bank:"M4 7l8-4 8 4-8 4z M4 12l8 4 8-4 M4 17l8 4 8-4",builder:"M10 6h10 M10 12h10 M10 18h10 M4 6l1.5 1.5L8 5 M4 12l1.5 1.5L8 11 M4 18l1.5 1.5L8 17",papers:"M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7 M9 17h5",quiz:"M13 2L4 14h7l-1 8 9-12h-7z",pyq:"M12 7v5l3 2 M3.5 12a8.5 8.5 0 1 0 2.5-6 M3 4v4h4",tests:"M12 9v4l2 2 M9 2h6 M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16z",impq:"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z",mistakes:"M20 11a8 8 0 1 0-2.3 5.7 M20 4v7h-7",stats:"M5 20V11 M12 20V4 M19 20v-7",focus:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",sess:"M12 3a9 9 0 1 0 9 9 M21 3v6h-6 M10 8.5l5 3.5-5 3.5z",stime:"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M12 7v5l3 2",tips:"M4 20l4-1 11-11-3-3L5 16z M14 6l3 3"};
+ICONS.btime="M6 3h12 M6 21h12 M7 3v2.5c0 2.5 5 4.5 5 6.5s-5 4-5 6.5V21 M17 3v2.5c0 2.5-5 4.5-5 6.5s5 4 5 6.5V21";ICONS.uilang="M3 5h10 M8 3v2 M5.5 5c.4 3.4 2.6 6.4 6 8 M10.5 5c-.6 3.6-3 6.6-6.5 8 M13 21l4-9 4 9 M14.4 18h5.2";ICONS.doubt="M10.5 3a7.5 7.5 0 1 0 0 15a7.5 7.5 0 1 0 0-15 M16 16l5 5 M8.4 8.6a2.1 2.1 0 1 1 3 1.9c-.6.3-.9.8-.9 1.4 M10.5 14.3v.1";ICONS.friends="M9 11a3.5 3.5 0 1 0 0-7a3.5 3.5 0 1 0 0 7 M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5 M16 4.3a3.3 3.3 0 0 1 0 6.4 M17.6 14.6c2.2.6 3.5 2.4 3.9 5.4";ICONS.tsz="M3 18l4.5-12h1L13 18 M4.6 14h6.8 M14.5 18l3-8h1l3 8 M15.6 15.5h4.8";
 ICONS.jlab="M5 3h14v18H5z M9 3v18 M12 8h4 M12 12h4 M12 16h2";
 ICONS.level="M4 20V14h4v6 M10 20V9h4v11 M16 20V4h4v16 M3 20h18";
 const icon=id=>ICONS[id]?`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[id]}"/></svg>`:`<span class="dot"></span>`;
@@ -308,7 +309,7 @@ function renderRevise(){const box=document.getElementById("revise");if(!box)retu
   <div><h2 class="hubh">Revision tools</h2><div class="hgrid">${items.map(([id,l],i)=>hubTile(id,l,i)).join("")}</div></div></div>`}
 function renderMe(){const box=document.getElementById("me");if(!box)return;const items=grpItems("me"),c=ACCT_OK()&&BPHAuth.current(),[tot,acc]=attTot(),st=streak();
   const mins=Object.values(slog).reduce((a,d)=>a+Object.values(d).reduce((x,y)=>x+y,0),0);let bl=[];try{bl=badgeList()}catch(e){}const got=bl.filter(b=>b[2]).length;
-  const G={prog:["report","stats","corner"],well:["focus","fun","relax"],set:["account","classes"],help:["examinfo","about","tips","skills","links"]},pick=ids=>items.filter(([id])=>ids.includes(id)),rest=items.filter(([id])=>!Object.values(G).flat().includes(id));
+  const G={prog:["report","stats","friends","corner"],well:["focus","fun","relax"],set:["account","classes"],help:["examinfo","about","tips","skills","links"]},pick=ids=>items.filter(([id])=>ids.includes(id)),rest=items.filter(([id])=>!Object.values(G).flat().includes(id));
   const sname=STREAM&&STREAMS[STREAM.id]?STREAMS[STREAM.id].name+" · "+({board:"Board",jee:"JEE",neet:"NEET",nda:"NDA",ca:"CA",cuet:"CUET",clat:"CLAT"}[STREAM.mode]||"Board"):CLSNAME()+" · Board";
   const sname2=TRACK?TRACKINFO[TRACK].sec+" · "+TRACKINFO[TRACK].full:CLSNAME()+(STREAM&&STREAMS[STREAM.id]&&CLS!=="9"&&CLS!=="10"?" · "+sname:"");
   const sec=(t,list,extra)=>list.length||extra?`<div><h2 class="hubh">${t}</h2><div class="hgrid">${list.map(([id,l],i)=>hubTile(id,l,i)).join("")}${extra||""}</div></div>`:"";
@@ -316,7 +317,7 @@ function renderMe(){const box=document.getElementById("me");if(!box)return;const
   <div class="card mecard"><div class="me-top"><span class="me-av" aria-hidden="true">${c?escH(c.name.charAt(0).toUpperCase()):icon("me")}</span><div class="me-id"><b>${c?escH(c.name):"Guest"}</b><small>${c?`<span data-nomath>@${escH(c.username)}</span> · `:""}${sname2}</small></div><button class="me-streak" data-go="corner">${flameHTML(st,1)}<b data-count="${st}">${st}</b><small>day streak</small></button></div>
   <div class="hstats four">${hstat("Questions answered",tot,"","","",0)}${hstat("Accuracy",acc,"%","","var(--good)",1)}${mins<60?hstat("Minutes studied",mins,"","focus","var(--warn)",2):hstat("Hours studied",Math.round(mins/60),"","focus","var(--warn)",2)}${hstat("Badges won",got,` of ${bl.length}`,"corner","var(--hl)",3)}</div></div>
   ${sec("My progress",pick(G.prog).concat(rest))}${sec("Wellbeing",pick(G.well))}
-  ${sec("Settings",pick(G.set),instTile()+`${CLS==="9"?"":`<button class="htile" data-go="${TRACK?"classes":STREAM&&CLS!=="10"?"modes":"streams"}" style="--i:1"><span class="hti">${icon("modes")}</span><span class="htx"><b>${TRACK?"Change class or section":CLS==="10"?"Change Hindi course":"Change stream or exam"}</b><small>${TRACK?TRACKINFO[TRACK].sec+" · "+TRACKINFO[TRACK].full:sname}</small></span><span class="hgo" aria-hidden="true">›</span></button>`}<button class="htile" data-theme-toggle="1" style="--i:2"><span class="hti">${icon("hy")}</span><span class="htx"><b>Look and colours</b><small data-skinlbl="1">${SKINLABEL()}</small></span><span class="hgo" aria-hidden="true">›</span></button>`)}
+  ${sec("Settings",pick(G.set),instTile()+`${CLS==="9"?"":`<button class="htile" data-go="${TRACK?"classes":STREAM&&CLS!=="10"?"modes":"streams"}" style="--i:1"><span class="hti">${icon("modes")}</span><span class="htx"><b>${TRACK?"Change class or section":CLS==="10"?"Change Hindi course":"Change stream or exam"}</b><small>${TRACK?TRACKINFO[TRACK].sec+" · "+TRACKINFO[TRACK].full:sname}</small></span><span class="hgo" aria-hidden="true">›</span></button>`}<button class="htile" data-theme-toggle="1" style="--i:2"><span class="hti">${icon("hy")}</span><span class="htx"><b>Look and colours</b><small data-skinlbl="1">${SKINLABEL()}</small></span><span class="hgo" aria-hidden="true">›</span></button>`+tszTile(3)+uiTile(4))}
   ${sec("Help",pick(G.help))}
   <div class="allpages"><h2 class="hubh">All pages</h2>${NAV.filter(([g,items,k])=>k&&k!=="me").map(([g,items,k])=>`<h3>${g}</h3><div class="hgrid">${items.map(([id,l],i)=>hubTile(id,l,i)).join("")}</div>`).join("")}</div></div>`}
 /* ---------- LOGO: an open book turned to pages Y and B (Yash & Bhavishya) ---------- */
@@ -367,7 +368,7 @@ document.getElementById("topnav").innerHTML=mobileHTML();
 {const tb=document.getElementById("tabbar");if(tb)tb.innerHTML=tabbarHTML();}
 function closeMenu(){const m=document.getElementById("mmenu");if(m){m.hidden=true;const b=document.querySelector("[data-menu]");if(b)b.setAttribute("aria-expanded","false")}}
 let NAVREADY=false;
-function go(id){if(typeof INITQ!=="undefined"&&INITQ&&INITQ.length&&!(INITBOOT&&(id==="home"||id==="xhome"||id==="gate"||id==="streams"||id==="modes"||id==="learn"||id==="practice"||id==="revise"||id==="me"||id[0]==="x")))initFlush();
+function go(id){try{id=p2Alias(id)}catch(e){}if(typeof INITQ!=="undefined"&&INITQ&&INITQ.length&&!(INITBOOT&&(id==="home"||id==="xhome"||id==="gate"||id==="streams"||id==="modes"||id==="learn"||id==="practice"||id==="revise"||id==="me"||id[0]==="x")))initFlush();
   {const el=document.getElementById(id);if(!el||!el.classList.contains("sec")) id="home";}
   if(id==="plan"&&CLS!=="12")id="myplan";
   if(id!=="gate"&&GATED())id="gate";
@@ -377,7 +378,7 @@ function go(id){if(typeof INITQ!=="undefined"&&INITQ&&INITQ.length&&!(INITBOOT&&
   try{const show=!["home","xhome","streams","gate","learn","practice","revise"].includes(id);document.querySelectorAll(".backbtn").forEach(b=>{b.hidden=!show})}catch(e){}
   document.querySelectorAll("[data-go]").forEach(b=>b.classList.toggle("on",b.dataset.go===id));
   if(id==="learn") renderLearn(); if(id==="practice") renderPracticeHub(); if(id==="revise") renderRevise(); if(id==="me") renderMe();
-  if(id==="stats") renderStats(); if(id==="mistakes") renderMistakes(); if(id==="gate") renderGate(); if(id==="streams") streamHello(); if(id==="home") renderHome(); if(id==="account") renderAccount(); if(id==="due") renderDue(); if(id==="hy") renderHY(); if(id==="pract") renderPract(); if(id==="builder") renderBuilder(); if(id==="papers") renderPapers(); if(id==="formulas") renderFormulas(); if(id==="corner") renderCorner(); if(id==="planner") renderPlanner(); if(id==="streams") renderStreams(); if(id==="classes") renderClasses(); if(id[0]==="x"&&id.length>2) renderX(id); if(id==="modes") renderModes(); if(id==="flash") renderFlash(); if(id==="saved") renderSaved(); if(id==="results") renderResults(); if(id==="weak") renderWeak(); if(id==="weak"||id==="stats") renderInsights(id); if(id==="mistakes") renderInsights("rev"); if(id==="gk") renderGK(); if(id==="links") renderLinks(); if(id==="repq") renderRepq(); if(id==="fun") renderFun(); if(id==="jlab") renderJlab(); if(id==="level") renderLevel(); if(id==="relax") renderRelax(); if(id==="skills") renderSkills(); if(id==="myplan") renderMyPlan(); if(id==="report") renderReport(); if(id==="diagrams") renderDiagrams(); if(id==="mock") renderMock(); if(id==="notes") renderNotes(); if(id==="ncert") renderNcert(); if(id==="examinfo") renderExamInfo(); if(id==="about") renderAbout(); if(id==="pretest") renderPretest(); if(id==="chapter") renderChapter(); if(id==="tguide"||id==="tplan"||id==="tsyl"||id==="tssb") renderTrack(id); if(SUBJ[id])try{cprogShow(id)}catch(e){} if(id==="sess") renderSess(); if(id==="stime") renderStime();
+  if(id==="stats") renderStats(); if(id==="mistakes") renderMistakes(); if(id==="gate") renderGate(); if(id==="streams") streamHello(); if(id==="home") renderHome(); if(id==="account") renderAccount(); if(id==="due") renderDue(); if(id==="hy") renderHY(); if(id==="pract") renderPract(); if(id==="builder") renderBuilder(); if(id==="papers") renderPapers(); if(id==="formulas") renderFormulas(); if(id==="corner") renderCorner(); if(id==="planner") renderPlanner(); if(id==="streams") renderStreams(); if(id==="classes") renderClasses(); if(id[0]==="x"&&id.length>2) renderX(id); if(id==="modes") renderModes(); if(id==="flash") renderFlash(); if(id==="saved") renderSaved(); if(id==="results") renderResults(); if(id==="weak") renderWeak(); if(id==="weak"||id==="stats") renderInsights(id); if(id==="mistakes") renderInsights("rev"); if(id==="gk") renderGK(); if(id==="links") renderLinks(); if(id==="repq") renderRepq(); if(id==="fun") renderFun(); if(id==="jlab") renderJlab(); if(id==="level") renderLevel(); if(id==="relax") renderRelax(); if(id==="skills") renderSkills(); if(id==="myplan") renderMyPlan(); if(id==="report") renderReport(); if(id==="diagrams") renderDiagrams(); if(id==="mock") renderMock(); if(id==="notes") renderNotes(); if(id==="ncert") renderNcert(); if(id==="examinfo") renderExamInfo(); if(id==="about") renderAbout(); if(id==="pretest") renderPretest(); if(id==="chapter") renderChapter(); if(id==="tguide"||id==="tplan"||id==="tsyl"||id==="tssb") renderTrack(id); if(SUBJ[id])try{cprogShow(id)}catch(e){} if(id==="sess") renderSess(); if(id==="stime") renderStime(); if(id==="doubt") renderDoubt(); if(id!=="doubt")try{dfvCancel()}catch(e){} if(id==="btime") renderBtime(); if(id==="friends") renderFriends(); try{frJump(id)}catch(e){}
   if((id==="home"||id==="xhome")&&window.__WELCOME){const w=window.__WELCOME;window.__WELCOME=null;try{sessionStorage.removeItem("bph_welcome")}catch(e){}setTimeout(()=>{try{showWelcome(w)}catch(e){}},400)}
   if(NAVREADY)try{updateNavMeta()}catch(e){}
   try{secMark(id)}catch(e){}try{countUp(document.getElementById(id))}catch(e){}
@@ -398,7 +399,7 @@ function renderHome(){{const hl=document.getElementById("helloLine");if(hl)hl.in
   const up=KEYS.filter(s=>daysTo(s)!==null&&daysTo(s)>=0).sort((a,b)=>daysTo(a)-daysTo(b));
   const n=up.length?daysTo(up[0]):null;
   {const hn=document.getElementById("heroN");hn.textContent=n===null?"—":n;if(n!==null){hn.dataset.count=n;countUp(hn.parentNode)}}document.getElementById("heroN").hidden=n===null;
-  document.getElementById("heroL").innerHTML=n===null?`Set your exam dates to start the countdown. <button class="linkbtn hs-set" data-go="examinfo">Set dates</button>`:`days to your first paper, <b>${SUBJ[up[0]].name}</b> on ${new Date(dates[up[0]]+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"})}`;
+  document.getElementById("heroL").innerHTML=n===null?`Set your exam dates to start the countdown. <button class="linkbtn hs-set" data-go="examinfo">Set dates</button>`:`days to your first paper, <b>${SUBJ[up[0]].name}</b> on ${new Date(dates[up[0]]+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"})}${BOARDCLS()?` <button class="linkbtn hs-set" data-go="btime">Day-wise timetable</button>`:""}`;
   document.getElementById("chips").innerHTML=KEYS.map(s=>{const d=daysTo(s);return `<span class="hs-chip" style="--c:${C(s)}"><i></i>${SUBJ[s].name} <b>${d===null?"—":d>=0?d+"d":"done"}</b></span>`}).join("")+`<button class="hs-chip hs-edit" data-go="examinfo">Edit dates</button>`;
   document.getElementById("subgrid").innerHTML=KEYS.map(s=>{const p=pct(s);return `<button class="prow2" style="--c:${C(s)}" data-go="${s}"><span class="pn">${subIcon(s)}<span>${SUBJ[s].name}</span></span><span class="pb"><i style="width:${p}%"></i></span><span class="pp">${p}%</span></button>`}).join("");
   try{renderQuick()}catch(e){}
@@ -415,7 +416,7 @@ function pageInfo(id){const sec=document.getElementById(id);if(!sec)return;const
 function renderExamInfo(){const box=document.getElementById("examinfo");if(!box)return;let h;
   if(MODE==="board"){
     h=`<div class="stack"><div class="pagehead"><div class="eyebrow">Exam info</div><h1>CBSE ${CLSNAME()} ${CLS==="10"||CLS==="12"?"board exams":"exams"}</h1><p>Your exam dates, marks and paper pattern in one place. ${CLS==="9"||CLS==="11"?"Class "+CLS+" exams are held by your school, so add the dates your school gives you.":"Take the dates from the official CBSE date sheet on cbse.gov.in."}</p></div>
-    <div class="card"><h2>Your exam dates</h2><p class="note">The countdown on Home uses these dates.</p><div class="eidates">${KEYS.map(s=>{const d=daysTo(s);return `<label class="eid" style="--c:${C(s)}" for="date-${s}"><span class="en">${SUBJ[s].name}</span><span class="ed">${d===null?"Date not set":d>=0?d+" days left":"Paper done"}</span><input type="date" id="date-${s}" data-date="${s}" value="${escH(dates[s]||"")}"></label>`}).join("")}</div></div>
+    <div class="card"><h2>Your exam dates</h2><p class="note">The countdown on Home uses these dates.${BOARDCLS()?" The dates already filled in are from the CBSE date sheet for the 2027 Board Examinations (released 6 Nov 2026).":""}</p>${BOARDCLS()?`<div class="row" style="margin:0 0 12px"><button class="btn small" data-go="btime">📅 Board exam timetable: countdown + day-wise plan</button></div>`:""}<div class="eidates">${KEYS.map(s=>{const d=daysTo(s);return `<label class="eid" style="--c:${C(s)}" for="date-${s}"><span class="en">${SUBJ[s].name}</span><span class="ed">${d===null?"Date not set":d>=0?d+" days left":"Paper done"}</span><input type="date" id="date-${s}" data-date="${s}" value="${escH(dates[s]||"")}"></label>`}).join("")}</div></div>
     <div class="card"><h2>Marks and paper pattern</h2><div class="eipat">${KEYS.map(s=>{const bm=BOARD_META[s],pb=P_BOARD[s];return `<div class="eip" style="--c:${C(s)}"><b>${SUBJ[s].name}</b><span>${SUBJ[s].total||""}${bm?` · theory paper ${bm[0]} marks, ${fmtMin(bm[1])}`:""}</span>${pb?`<small>Sections (questions × marks): ${pb.map((x,i)=>`${x[0]||String.fromCharCode(65+i)} ${x[3]}×${x[4]}`).join(" · ")}</small>`:""}</div>`}).join("")}</div><p class="note" style="margin-bottom:0">${CLS==="12"?"Same sections and marks as the CBSE sample papers.":"Practice papers follow the CBSE pattern for "+CLSNAME()+" as closely as the question bank allows."} Every test here shows its pattern before you start.</p></div>
     <div class="card"><h2>More help</h2><div class="row"><button class="btn ghost small" data-go="tips">Exam-day tips</button><button class="btn ghost small" data-go="pract">Practicals &amp; projects</button><button class="btn ghost small" data-go="links">Board official links</button></div></div></div>`;
   } else {const ex=CUREX(),E=EXAMS[ex];
@@ -431,7 +432,7 @@ function renderAbout(){const box=document.getElementById("about");if(!box)return
   const groups=NAV.filter(([g])=>g!=="Account"&&g!=="Start here").map(([g,items])=>[g,items.filter(([id])=>id!=="about")]);
   box.innerHTML=`<div class="stack"><div class="pagehead"><div class="eyebrow">Help</div><h1>About this app</h1><p>Class 9–12 Study Hub keeps school, board and entrance-exam preparation for Classes 9, 10, 11 and 12 in one place: notes, practice, tests, revision and progress. You are in <b>${TRACK?TRACKINFO[TRACK].sec+" (Class 11 + 12)":CLSNAME()}</b>.</p></div>
   <div class="card"><h2>Use it every day in 3 steps</h2><ol class="steps"><li><b>Open Home.</b> See the days left, your daily study goal and today's missions.</li><li><b>Start a Study session.</b> Learn, practise, take a quick quiz and fix your mistakes in rounds with breaks. Or finish the Today list: revise what is due, study one chapter, practise questions.</li><li><b>Take a timed test every week.</b> Wrong answers go to your Revision list and come back on a schedule in Due today.</li></ol></div>
-  <div class="card"><h2>Where to find things</h2><p class="note">The app has 5 sections: <b>Home</b>, <b>Padhai</b>, <b>Tests</b>, <b>Revise</b> and <b>AI</b>. On a phone they are the buttons at the bottom of the screen; on a computer they are on the left. Tap <b>🔍</b> at the top to search everything, and your <b>profile</b> picture for settings and the list of every page.</p>${groups.map(([g,items])=>`<h3 class="ab-g">${g}</h3><div class="ab-list">${items.map(([id,l])=>`<button class="ab-i" data-go="${id}">${icon(id)}<span><b>${l}</b><small>${NAVDESC[id]||(SUBJ[id]?"Chapters, notes and tests":"")}</small></span></button>`).join("")}</div>`).join("")}</div>
+  <div class="card"><h2>Where to find things</h2><p class="note">The app has 4 sections: <b>Home</b>, <b>Padhai</b>, <b>Tests</b> and <b>Revise</b>. On a phone they are the buttons at the bottom of the screen; on a computer they are on the left. Tap <b>🔍</b> at the top to search everything, and your <b>profile</b> picture for settings and the list of every page.</p>${groups.map(([g,items])=>`<h3 class="ab-g">${g}</h3><div class="ab-list">${items.map(([id,l])=>`<button class="ab-i" data-go="${id}">${icon(id)}<span><b>${l}</b><small>${NAVDESC[id]||(SUBJ[id]?"Chapters, notes and tests":"")}</small></span></button>`).join("")}</div>`).join("")}</div>
   <div class="card"><h2>Your data</h2><ul><li>Your progress is saved in this browser on this device. Nothing is uploaded. A video you choose to play in a chapter comes from YouTube.</li><li>With an account, each person on a shared device keeps separate progress. <button class="linkbtn" data-go="account">My account</button></li><li>To move progress to another phone or laptop, use the backup code in <button class="linkbtn" data-go="stats">My stats</button>.</li><li>Page descriptions show the first time you open a page. After that, tap <b>ⓘ About this page</b> to see them again.</li>${/^https?:$/.test(location.protocol)?`<li>Read the full <a href="privacy.html">privacy policy</a>.</li>`:""}</ul></div>
   <div class="card ab-made"><div class="ab-logo">${logoSVG("ab",72)}</div><div><h2>Who made this</h2><p>Class 9–12 Study Hub was made by <b>Yash</b> and <b>Bhavishya</b>. The <b>Y</b> and <b>B</b> on the open book in the logo stand for their names.</p></div></div>
   <div class="card"><h2>Change class, stream or exam</h2><div class="row"><button class="btn ghost small" data-go="classes">Change class</button>${CLS==="9"?"":`<button class="btn ghost small" data-go="streams">${CLS==="10"?"Hindi course":"Change stream"}</button>`}${CLS==="9"||CLS==="10"?"":`<button class="btn ghost small" data-go="modes">Board or entrance exam</button>`}</div></div></div>`}
@@ -534,7 +535,8 @@ function chTab(tab,o){const {s,g,name,tl,c,it,nc,rep,pq,F,bank,bq,facts}=o;const
   if(tab==="topics"){const dn=tl.filter((_,i)=>topicD[`${s}|${g}|${i}`]).length;
     return `<div class="card"><h2>Topics <small class="note">${dn} of ${tl.length} done</small></h2><p class="note">Tick a topic when you can explain it without looking. Open <b>Details</b> to see its key points and formulas.</p><div class="bar" style="margin-bottom:6px"><i style="width:${tl.length?Math.round(dn*100/tl.length):0}%"></i></div>${tl.map((t,i)=>{const k=`${s}|${g}|${i}`;return `<div class="topic"><label class="iq ${topicD[k]?"done":""}" for="chtp-${i}"><input type="checkbox" id="chtp-${i}" data-tk="${k}" ${topicD[k]?"checked":""}><span>${t}</span></label><details class="tdet"><summary>Details</summary>${topicDetail(s,g,t,c,F,bank,i)}</details></div>`}).join("")}</div>`}
   if(tab==="notes"){if(!c)return `<div class="empty">No notes for this chapter yet.</div>`;const secs=parseNotes(c.e.notes,NCST.book);
-    return `<div class="card">${bookToggle("data-nbook",s)}${bookNote(s)}</div><article class="ncard" id="cn-${c.key}" style="--c:${C(s)}"><header><h2>${name}: short notes</h2></header><div class="ncols">${secs.map(x=>`<section class="nsec ${x.old?"isold":""}"><h3>${x.h}${x.old?` <span class="tag oldtag">Old book</span>`:""}</h3><ul>${x.pts.map(p=>`<li>${p}</li>`).join("")}</ul></section>`).join("")}</div><div class="row" style="margin-top:10px">${ttsOK()?`<button type="button" class="btn ghost small" data-tts="1">🔊 Notes suno</button>`:""}<button class="btn ghost small" data-mm="1" aria-expanded="false">Mind map</button></div><div class="mmwrap"></div>${hingHTML(c,"c")}</article>`}
+    if(NCST.view==="simple"&&!c.old&&snText(s,g))return `<div class="card">${bookToggle("data-nbook",s)}${bookNote(s)}${snToggle(s)}</div>`+snCard(c,s,"cn","c");
+    return `<div class="card">${bookToggle("data-nbook",s)}${bookNote(s)}${snToggle(s)}</div><article class="ncard" id="cn-${c.key}" style="--c:${C(s)}"><header><h2>${name}: short notes</h2></header><div class="ncols">${secs.map(x=>`<section class="nsec ${x.old?"isold":""}"><h3>${x.h}${x.old?` <span class="tag oldtag">Old book</span>`:""}</h3><ul>${x.pts.map(p=>`<li>${p}</li>`).join("")}</ul></section>`).join("")}</div><div class="row" style="margin-top:10px">${ttsOK()?`<button type="button" class="btn ghost small" data-tts="1">🔊 Notes suno</button>`:""}<button class="btn ghost small" data-mm="1" aria-expanded="false">Mind map</button>${ttsOK()?`<button type="button" class="btn ghost small" data-ttsset="1">⚙ Voice</button>`:""}${tszQuick()}</div><div class="mmwrap"></div>${hingHTML(c,"c")}</article>`}
   if(tab==="ncert"){const dn=nc.filter(x=>ncDone[x.k]).length;
     return `<div class="card"><div class="row" style="justify-content:space-between"><b>${dn} of ${nc.length} understood</b><span class="note" style="margin:0">${it.ex.length?`${it.ex.length} ${CLS==="9"?"important questions":"textbook exercise questions"}`:""}${it.ex.length&&it.iq.length?" + ":""}${it.iq.length?`${it.iq.length} ${CLS==="9"?"more practice questions":"important NCERT questions"}`:""}</span></div><div class="bar" style="margin-top:8px"><i style="width:${nc.length?Math.round(dn*100/nc.length):0}%"></i></div></div>
     <div class="card nclist">${it.ex.length?`<div class="ih">${ncExName()} (${it.ex.length})</div>${it.ex.map((x,n)=>ncQ(x,n+1)).join("")}`:""}${it.iq.length?`<div class="ih">${it.ex.length?"More important questions":"Important NCERT questions"} (${it.iq.length})</div>${it.iq.map((x,n)=>ncQ(x,n+1)).join("")}`:""}</div>`}
@@ -544,11 +546,11 @@ function chTab(tab,o){const {s,g,name,tl,c,it,nc,rep,pq,F,bank,bq,facts}=o;const
     ${bq.length?`<div class="ih" style="margin-top:6px">More board-pattern questions</div>${bq.map(x=>`<div class="q"><div class="qhead"><span class="tag m">${TYPE_L[x.t]}</span>${x.m?`<span class="tag">${x.m} marks</span>`:""}</div><div class="qt">${x.q}</div><details class="ansd"><summary>Show solution</summary><div class="ans">${x.sol}</div></details></div>`).join("")}`:""}</div>`}
   if(tab==="formulas"){return `<div class="card"><h2>${fsLabel(s,g)}: ${name}</h2>${(FORMULAS[s][g][1]||[]).some(r=>exFor(s,g,r[0]))?`<p class="note">Tap <b>Example</b> to see a worked example.</p>`:""}${formulaRows(s,g)}<div class="row" style="margin-top:10px"><button class="btn ghost small" data-fsgo="${s}|${g}">Open in formula sheets</button></div></div>`}
   if(tab==="practice"){const lim=15*((CHS.more||0)+1),mc=bank.filter(x=>x.t==="mcq"||x.t==="ar").length,wr=bank.length-mc;
-    const tcount=tl.map((_,i)=>topicBank(s,g,bank,i).length),tsel=CHS.tp!=null&&tcount[CHS.tp]?CHS.tp:null,list=tsel==null?bank:topicBank(s,g,bank,tsel);
+    const tcount=tl.map((_,i)=>topicBank(s,g,bank,i).length),tsel=CHS.tp!=null&&tcount[CHS.tp]?CHS.tp:null,list0=tsel==null?bank:topicBank(s,g,bank,tsel),qtc=QT_CHIPS.map(([k,l])=>[k,l,k==="all"?list0.length:list0.filter(x=>tMatch(x,k)).length]).filter(x=>x[2]),qt=qtc.some(x=>x[0]===CHS.qt)?CHS.qt:"all",list=list0.filter(x=>tMatch(x,qt));
     const tchips=tcount.some(n=>n)?`<div class="tpchips" role="group" aria-label="Practise by topic"><button class="tpc ${tsel==null?"on":""}" data-chtp="-1" aria-pressed="${tsel==null}">All topics <b>${bank.length}</b></button>${tl.map((t,i)=>tcount[i]?`<button class="tpc ${tsel===i?"on":""}" data-chtp="${i}" aria-pressed="${tsel===i}">${t} <b>${tcount[i]}</b></button>`:"").join("")}</div>`:"";
     return `<div class="card lvcc" style="--c:${C(s)}"><h2>Level practice</h2><p class="note">10 Easy, Medium or Hard questions on ${tsel==null?"this chapter":`“${tl[tsel]}”`}: MCQs, fill in the blanks, one-word, numerical, short and long answers. Every wrong answer adds one more question.</p><div class="lvbtns">${[1,2,3].map(Lv=>lvBtn(s,g,tsel,Lv,"lvstart")).join("")}</div></div>
     <div class="card"><h2>Chapter test</h2><p class="note">A timed test on this chapter only. You will see the pattern before it starts.</p><div class="row">${mc>=5?`<button class="btn small" data-chtest="mcq" data-chn="${Math.min(10,mc)}">${Math.min(10,mc)} MCQs · 10 min</button>`:""}${mc>=8&&wr>=5?`<button class="btn small" data-chtest="mixed">25-mark test · 45 min</button>`:""}${mc<5&&!(mc>=8&&wr>=5)?`<span class="note" style="margin:0">Not enough questions for a test on this chapter alone. <button class="linkbtn" data-go="builder">Build a test with more chapters</button></span>`:""}</div></div>
-    <div class="card"><h2>Practice questions <small class="note">${tsel==null?bank.length:`${list.length} on “${tl[tsel]}”`}</small></h2>${tchips}<div class="qlist">${list.slice(0,lim).map(x=>qCard(x,"bank")).join("")}</div>${list.length>lim?`<div class="row" style="justify-content:center;margin-top:10px"><button class="btn ghost" data-chmore="1">Show 15 more (${list.length-lim} left)</button></div>`:""}</div>`}
+    <div class="card"><h2>Practice questions <small class="note">${list.length}${tsel==null?"":` on “${tl[tsel]}”`}${qt!=="all"?` · ${(QT_CHIPS.find(x=>x[0]===qt)||[])[1]||""}`:""}</small></h2>${tchips}${qtChips(qtc,qt)}<div class="qlist">${list.slice(0,lim).map(x=>qCard(x,"bank")).join("")}</div>${list.length>lim?`<div class="row" style="justify-content:center;margin-top:10px"><button class="btn ghost" data-chmore="1">Show 15 more (${list.length-lim} left)</button></div>`:""}</div>`}
   /* overview */
   const tdn=tl.filter((_,i)=>topicD[`${s}|${g}|${i}`]).length,ndn=nc.filter(x=>ncDone[x.k]).length;
   const glance=[[tl.length?`${tdn} of ${tl.length}`:"","Topics done","topics"],[nc.length?`${ndn} of ${nc.length}`:"","NCERT understood","ncert"],[rep.length+pq.length+bq.length||"","Board questions","pyq"],F.length?[F.length,"Formulas","formulas"]:[facts.length||"","Key facts","facts"],[bank.length||"","Practice questions","practice"]].filter(x=>x[0]!=="");
@@ -575,6 +577,7 @@ function renderChapter(keep){const box=document.getElementById("chapter");if(!bo
   ${u?`<div class="chticks"><span>Done:</span>${S.cols.map((cl,k)=>{const id=ck(s,u.ui,u.ci,k);return `<label class="tickc ${done[id]?"on":""}" for="chcb-${k}"><input type="checkbox" id="chcb-${k}" data-k="${id}" ${done[id]?"checked":""}>${cl}</label>`}).join("")}</div>`:""}</div>
   <div class="chtabs csteps" role="tablist" aria-label="Chapter course steps">${tabs.map(([t,l,n])=>{const i=P.st.indexOf(t),dn=i>=0&&P.dn[i];return `<button role="tab" class="pill chtab ${t===tab?"on":""} ${dn?"cdone":""}" data-chtab="${t}" aria-selected="${t===tab}">${i>=0?`<span class="csn" aria-hidden="true">${dn?"✓":i+1}</span>`:""}${l}${n>0?` <small>${n}</small>`:""}${dn?`<span class="vh"> (done)</span>`:""}</button>`}).join("")}</div>
   <div class="chbody">${tab==="video"?chVideoHTML(s,g,name):tab==="test"?chTestHTML(s,g,name,m):(tab==="overview"?chPathHTML(s,g,P):"")+chTab(tab,{s,g,name,tl,c,it,nc,rep,pq,F,bank,bq,facts})}${chStepFoot(s,g,tab,P)}</div>
+  <div class="chrep"><button type="button" class="linkbtn rptbtn" data-rpt="1">⚑ Found a mistake in this chapter? Report it</button></div>
   <div class="row chnav">${g>0?`<button class="btn ghost small" data-chgo="${s}|${g-1}|${tab}">‹ ${CHAP[s][g-1]}</button>`:"<span></span>"}<button class="btn ghost small" data-go="${s}">All ${S.name} chapters</button>${g<nch-1?`<button class="btn ghost small" data-chgo="${s}|${g+1}|${tab}">${CHAP[s][g+1]} ›</button>`:"<span></span>"}</div></div>`;
   const y=scrollY;box.innerHTML=h;if(keep)scrollTo(0,y);try{const on=box.querySelector(".csteps .chtab.on"),bar=box.querySelector(".csteps");if(on&&bar)bar.scrollLeft=Math.max(0,on.offsetLeft-bar.offsetLeft-12)}catch(e){}try{engSync(s,g,P)}catch(e){}}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
@@ -587,7 +590,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
 /* after any other handler has updated its data, draw the chapter page again */
 ["click","change"].forEach(t=>document.addEventListener(t,e=>{const sec=document.getElementById("chapter");if(!sec||!sec.classList.contains("on")||!sec.contains(e.target))return;
   const el=t==="change"?e.target:e.target.closest("button");if(!el||(t==="change"&&!el.dataset.k&&!el.dataset.tk))return;
-  if(t==="click"){const d=el.dataset;if(d.chgo||d.chtab||d.chtp!=null||d.chmore||d.chtest||d.go||d.mm||d.hing||d.fsgo||d.nsgo||d.ncgo||d.pinfo||d.tts||d.vidpaste||d.vidchg||d.vidcancel||d.viddel||el.closest("[data-vidform]"))return}
+  if(t==="click"){const d=el.dataset;if(d.chgo||d.chtab||d.chtp!=null||d.chmore||d.chtest||d.go||d.mm||d.hing||d.fsgo||d.nsgo||d.ncgo||d.pinfo||d.tts||d.say||d.ttsset||d.tszb||d.rpt||d.rptq||d.vidpaste||d.vidchg||d.vidcancel||d.viddel||el.closest("[data-vidform]"))return}
   setTimeout(()=>{if(sec.classList.contains("on"))try{renderChapter(true)}catch(err){console.error(err)}},0)}));
 /* ---------- SUBJECT PAGES ---------- */
 let SOPEN={},FXOPEN={},topicD=store.get("bph_topics",{});
@@ -698,7 +701,7 @@ const BANK=[],BYID={};
 const OLDQ=new Set(["chem-48","chem-49","math-12"]); /* deleted from the rationalised NCERT syllabus */
 /* questions whose text repeats an earlier one in the same subject: kept resolvable by id, left out of lists and tests */
 let DUPQ=null;function isDupQ(id){if(!DUPQ){DUPQ=new Set();Object.keys(BANKRAW).forEach(k=>{const seen=new Set();(BANKRAW[k]||[]).forEach((r,i)=>{const t=String(r&&r[3]||"").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim().toLowerCase();if(!t)return;if(seen.has(t))DUPQ.add(k+"-"+i);else seen.add(t)})})}return DUPQ.has(id)}
-KEYS.forEach(s=>BANKRAW[s].forEach((r,i)=>{if(OLDQ.has(s+"-"+i))return;const t=r[1].startsWith("sa")?"sa":r[1],m=t==="mcq"||t==="ar"?1:t==="case"?4:t==="la"?5:r[1]==="sa2"?2:r[1]==="sa3"?3:(r[2]>=2?3:2);const it={id:s+"-"+i,s,ch:r[0],chn:CHAP[s][r[0]],t,m,d:r[2],q:r[3],o:t==="ar"?arOpts(s):(r[4]||null),a:r[5],sol:r[6],tp:r[7]};if(!isDupQ(it.id))BANK.push(it);BYID[it.id]=it;}));
+KEYS.forEach(s=>BANKRAW[s].forEach((r,i)=>{if(OLDQ.has(s+"-"+i))return;const t=r[1].startsWith("sa")?"sa":r[1],m=t==="mcq"||t==="ar"?1:t==="case"?4:t==="la"?5:r[1]==="sa2"?2:r[1]==="sa3"?3:(r[2]>=2?3:2);const it={id:s+"-"+i,s,ch:r[0],chn:CHAP[s][r[0]],t,m:(r[8]&&+r[8].m)||m,d:r[2],q:r[3],o:t==="ar"?arOpts(s):(r[4]||null),a:r[5],sol:r[6],tp:r[7],fig:r[8]&&r[8].fig||null,qk:r[8]&&r[8].k||null};if(!isDupQ(it.id))BANK.push(it);BYID[it.id]=it;}));
 
 /* ---------- shared helpers ---------- */
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -726,13 +729,13 @@ function renderBank(){
   pills("bankPills","bank"); const s=cur.bank; bankLimit=40; bf={ch:"all",t:"all",d:"all",q:"",only:"all"};
   document.getElementById("bankFilters").innerHTML=`
   <label for="bfCh">Chapter<select id="bfCh" data-bf="ch"><option value="all">All chapters</option>${CHAP[s].map((c,i)=>{const n=BANK.filter(x=>x.s===s&&x.ch===i).length+seededFor(s,i).length;return n?`<option value="${i}">${c} (${n})</option>`:""}).join("")}</select></label>
-  <label for="bfT">Type<select id="bfT" data-bf="t"><option value="all">All types</option>${Object.keys(TYPE_L).map(t=>`<option value="${t}">${TYPE_L[t]}</option>`).join("")}</select></label>
+  <label for="bfT">Type<select id="bfT" data-bf="t"><option value="all">All types</option>${bankTypeOpts(s)}</select></label>
   <label for="bfD">Difficulty<select id="bfD" data-bf="d"><option value="all">Any</option><option value="1">Easy</option><option value="2">Medium</option><option value="3">Hard</option></select></label>
   <label for="bfOnly">Show<select id="bfOnly" data-bf="only"><option value="all">All questions</option><option value="todo">Not done yet</option><option value="bm">Bookmarked</option><option value="rev">Revise again</option><option value="got">Got it</option></select></label>
   <label for="bfQ" class="grow">Search<input type="search" id="bfQ" data-bf="q" placeholder="e.g. Nernst, lens, Bayes, Indigo"></label>`;
   renderBankList();renderGP();
 }
-function bankFiltered(){const s=cur.bank,q=bf.q.trim().toLowerCase();return bankPool(s).filter(x=>(bf.ch==="all"||x.ch===+bf.ch)&&(bf.t==="all"||x.t===bf.t)&&(bf.d==="all"||x.d===+bf.d)&&(!q||(x.q+" "+x.sol+" "+x.chn).toLowerCase().includes(q))&&(bf.only==="all"||(bf.only==="bm"&&bs(x.id).bm)||(bf.only==="rev"&&bs(x.id).st==="rev")||(bf.only==="got"&&bs(x.id).st==="got")||(bf.only==="todo"&&!bs(x.id).st)))}
+function bankFiltered(){const s=cur.bank,q=bf.q.trim().toLowerCase();return bankPool(s).filter(x=>(bf.ch==="all"||x.ch===+bf.ch)&&tMatch(x,bf.t)&&(bf.d==="all"||x.d===+bf.d)&&(!q||(x.q+" "+x.sol+" "+x.chn).toLowerCase().includes(q))&&(bf.only==="all"||(bf.only==="bm"&&bs(x.id).bm)||(bf.only==="rev"&&bs(x.id).st==="rev")||(bf.only==="got"&&bs(x.id).st==="got")||(bf.only==="todo"&&!bs(x.id).st)))}
 function renderBankList(){
   const s=cur.bank,list=bankFiltered(),all=bankPool(s),got=all.filter(x=>bs(x.id).st==="got").length;
   document.getElementById("bankSummary").innerHTML=`<div style="--c:${C(s)}" class="row"><div class="bar" style="flex:1;min-width:120px"><i style="width:${Math.round(got*100/all.length)}%"></i></div><b class="num">${got}/${all.length} marked "Got it"</b></div><p class="note" style="margin:8px 0 0">${list.length} question${list.length===1?"":"s"} match.${all.some(x=>x.gen)?" Includes generated questions (marked Generated): same questions every visit, with full solutions.":""}${all.some(x=>x.nc)?" Questions from the NCERT textbook are marked NCERT.":""}</p>`;
@@ -740,15 +743,16 @@ function renderBankList(){
 }
 function qCard(x,ctx){
   const st=bs(x.id),ans=bankAns[x.id],isMC=!!x.o,open=bankOpen[x.id]||ans!==undefined;
-  let h=`<div class="q" style="--c:${C(x.s)}"><div class="qhead"><span class="tag m">${TYPE_L[x.t]}</span>${ctx==="rev"?`<span class="tag">${SUBJ[x.s].name}</span>`:""}<span class="tag">${x.chn}</span><span class="tag d${x.d}">${DIFF_L[x.d]}</span>${x.t!=="mcq"&&x.t!=="ar"?`<span class="tag">${x.m} marks</span>`:""}${st.st==="got"?`<span class="tag ok">Got it</span>`:st.st==="rev"?`<span class="tag warn">Revise again</span>`:""}${ctx==="rev"&&mist[x.id]?`<span class="tag warn">Answered wrong</span>`:""}${x.gen?`<span class="tag">Generated</span>`:""}${x.nc?`<span class="tag">NCERT</span>`:""}${x.gen&&!x.seeded?"":`<button class="star ${st.bm?"on":""}" data-bstar="${x.id}" aria-label="${st.bm?"Remove bookmark":"Bookmark this question"}" title="Bookmark">${st.bm?"★":"☆"}</button>`}</div><div class="qt">${x.q}</div>`;
+  let h=`<div class="q" style="--c:${C(x.s)}"><div class="qhead"><span class="tag m">${TYPE_L[x.t]}</span>${x.fig?`<span class="tag figt">Diagram-based</span>`:""}${x.qk&&QKL[x.qk]?`<span class="tag">${QKL[x.qk]}</span>`:""}${ctx==="rev"?`<span class="tag">${SUBJ[x.s].name}</span>`:""}<span class="tag">${x.chn}</span><span class="tag d${x.d}">${DIFF_L[x.d]}</span>${x.t!=="mcq"&&x.t!=="ar"?`<span class="tag">${x.m} marks</span>`:""}${st.st==="got"?`<span class="tag ok">Got it</span>`:st.st==="rev"?`<span class="tag warn">Revise again</span>`:""}${ctx==="rev"&&mist[x.id]?`<span class="tag warn">Answered wrong</span>`:""}${x.gen?`<span class="tag">Generated</span>`:""}${x.nc?`<span class="tag">NCERT</span>`:""}${x.gen&&!x.seeded?"":`<button class="star ${st.bm?"on":""}" data-bstar="${x.id}" aria-label="${st.bm?"Remove bookmark":"Bookmark this question"}" title="Bookmark">${st.bm?"★":"☆"}</button>`}</div><div class="qt">${x.q}</div>`;
   if(isMC) h+=x.o.map((o,j)=>{let c="opt";if(ans!==undefined){if(j===x.a)c+=" right";else if(j===ans)c+=" wrong"}return `<button class="${c}" data-bq="${x.id}" data-bo="${j}" ${ans!==undefined?"disabled":""}>${L(j)}. ${o}</button>`}).join("");
-  if(open) h+=`<div class="ans">${isMC?(ans===undefined?`<b>Answer: ${L(x.a)}.</b> `:ans===x.a?`<b class="ok">Correct.</b> `:`<b class="no">The answer is ${L(x.a)}.</b> `):"<b>Solution:</b> "}${x.sol}</div>`;
+  if(open) h+=`<div class="ans">${ttsOK()?`<button type="button" class="saybtn" data-say="q" aria-label="Read the question and answer aloud">🔊</button>`:""}${isMC?(ans===undefined?`<b>Answer: ${L(x.a)}.</b> `:ans===x.a?`<b class="ok">Correct.</b> `:`<b class="no">The answer is ${L(x.a)}.</b> `):"<b>Solution:</b> "}${x.sol}${isMC?"":ansFrame(x)}</div>`;
   if(ctx==="rev"||ctx==="saved"||(isMC&&ans!==undefined&&ans!==x.a))h+=mtagHTML(x);
   h+=`<div class="row" style="margin-top:10px">`;
   if(!(isMC&&ans!==undefined)) h+=`<button class="btn small" data-bsol="${x.id}">${open?"Hide solution":(isMC?"Show answer":"Show solution")}</button>`;
   if(ctx==="rev") h+=`<button class="btn ghost small" data-bmaster="${x.id}">Mastered: remove from list</button>`;
   else if(x.gen&&!x.seeded) h+="";
   else h+=`<button class="btn ghost small ${st.st==="got"?"active":""}" data-bgot="${x.id}">Got it</button><button class="btn ghost small ${st.st==="rev"?"active":""}" data-brev="${x.id}">Revise again</button>`;
+  if(open)h+=`<button type="button" class="btn ghost small rptqb" data-rptq="${x.id}" aria-label="Report a mistake in this question">⚑ Report</button>`;
   return h+`</div></div>`;
 }
 function refreshQ(){renderBankList();renderMistakes();updateRevBadge()}
@@ -873,7 +877,7 @@ function renderExam(){
     h+=`<div class="card"><div class="eyebrow">Your score</div><div class="score">${sc.got} / ${EX.total} <span class="note" style="font:600 15px var(--body)">${pct}%${sc.pend?` so far · mark ${sc.pend} written answer${sc.pend>1?"s":""} below to finish`:""}</span></div>
     <div class="tablewrap" tabindex="0" role="region" aria-label="Table: scroll sideways to see all of it" style="margin:10px 0"><table><thead><tr><th>Section</th><th class="c">Marks</th><th class="c">Out of</th></tr></thead><tbody>${sc.by.map(([sec,g])=>`<tr><td>Section ${sec.name}: ${sec.desc}</td><td class="c" style="font-weight:700">${g}</td><td class="c">${sec.each*sec.items.length}</td></tr>`).join("")}</tbody></table></div>
     <p class="note">Wrong MCQs, and written answers you give yourself less than half marks for, go to your Revision list.</p>
-    <div class="row"><button class="btn small" data-xagain="1">${EX.spec.paper?"Retake this paper":"New paper, same settings"}</button><button class="btn ghost small" data-go="${EX.from}">Back</button><button class="btn ghost small" data-go="mistakes">Revision list</button><button class="btn ghost small" data-go="results">All my results</button></div></div>`;h+=tbCard(exBreak());
+    <div class="row"><button class="btn small" data-xagain="1">${EX.spec.paper?"Retake this paper":"New paper, same settings"}</button><button class="btn ghost small" data-go="${EX.from}">Back</button><button class="btn ghost small" data-go="mistakes">Revision list</button><button class="btn ghost small" data-go="results">All my results</button><button class="btn ghost small" data-rcex="1">📤 Share result card</button></div></div>`;h+=tbCard(exBreak());
   }
   let qn=0;
   EX.sections.forEach((sec,si)=>{
@@ -1256,14 +1260,14 @@ document.addEventListener("change",e=>{
   if(d.paper){if(e.target.checked)paperDone[d.paper]=true;else delete paperDone[d.paper];store.set("bph_papers",paperDone);}
 });
 document.addEventListener("input",e=>{if(e.target.dataset.tw!==undefined&&T)T.txt[e.target.dataset.tw]=e.target.value;if(e.target.dataset.xt!==undefined&&EX)EX.txt[e.target.dataset.xt]=e.target.value;});
-window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(!document.querySelector(".sec.on")||document.querySelector(".sec.on").id!==h)go(h);setTimeout(()=>{try{scrollTo(0,0)}catch(e){}},0)});
+window.addEventListener("hashchange",()=>{if(frHashCatch())return;const h=location.hash.slice(1);if(!document.querySelector(".sec.on")||document.querySelector(".sec.on").id!==h)go(h);setTimeout(()=>{try{scrollTo(0,0)}catch(e){}},0)});
 window.addEventListener("load",()=>setTimeout(()=>{try{scrollTo(0,0)}catch(e){}},0));
 
 /* ---------- SHORT NOTES + NCERT CORNER ---------- */
 const NCX={};KEYS.forEach(s=>{NCX[s]={byCh:{},old:[]};((window.NCD||{})[s]||[]).forEach(e=>{if(e.ch===null)NCX[s].old.push(e);else NCX[s].byCh[e.ch]=e})});
 const NCST=Object.assign({book:"new",s:"phy",ns:"phy",nq:"",open:{},ans:{}},store.get("bph_ncst",{}));NCST.open={};NCST.ans={};if(CLS!=="12")NCST.book="new";if(!KEYS.includes(NCST.s))NCST.s=KEYS[0];if(!KEYS.includes(NCST.ns))NCST.ns=KEYS[0];
 const ncDone=store.get("bph_ncdone",{});
-function saveNC(){store.set("bph_ncst",{book:NCST.book,s:NCST.s,ns:NCST.ns})}
+function saveNC(){store.set("bph_ncst",{book:NCST.book,s:NCST.s,ns:NCST.ns,view:NCST.view})}
 function ncEsc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function parseNotes(txt,book){const out=[];let cur=null;txt.split("\n").forEach(l=>{l=l.trim();if(!l)return;if(l.startsWith("## ")){cur={h:l.slice(3),pts:[],old:/^old book only/i.test(l.slice(3))};out.push(cur)}else if(l.startsWith("- ")&&cur)cur.pts.push(l.slice(2))});return book==="new"?out.filter(x=>!x.old):out}
 function ncChapters(s,book){const list=CHAP[s].map((n,i)=>({key:`${s}~${i}`,name:n,e:NCX[s].byCh[i],old:false}));if(book==="old")NCX[s].old.forEach((e,j)=>list.push({key:`${s}~o${j}`,name:e.oldName,e,old:true}));return list.filter(c=>c.e)}
@@ -1283,10 +1287,10 @@ function srchMsg(where,q,other){const w=`“${ncEsc(q)}”`;return other?`<div c
 function renderNotes(){
   const box=document.getElementById("notesBox");if(!box)return;const s=NCST.ns,q=NCST.nq.trim().toLowerCase();
   document.getElementById("notesPills").innerHTML=KEYS.map(k=>`<button class="pill ${k===s?"on":""}" style="--c:${C(k)}" data-nsubj="${k}">${SUBJ[k].name}</button>`).join("");
-  document.getElementById("notesBook").innerHTML=bookToggle("data-nbook",s)+bookNote(s);
+  document.getElementById("notesBook").innerHTML=bookToggle("data-nbook",s)+bookNote(s)+snToggle(s)+`<div class="row tszrow" style="margin-top:10px;justify-content:flex-end"><small class="note" style="margin:0">Text size</small>${tszQuick()}</div>`;
   srchHint("ntQ",KEYS,ntHits,"Search notes");
   const chs=ncChapters(s,NCST.book);
-  let shown=0;const cards=chs.map(c=>{let secs=parseNotes(c.e.notes,NCST.book);if(q)secs=secs.map(x=>({h:x.h,old:x.old,pts:x.pts.filter(p=>(p+" "+x.h+" "+c.name).toLowerCase().includes(q))})).filter(x=>x.pts.length);if(!secs.length)return "";shown++;
+  let shown=0;const cards=chs.map(c=>{const sni=+c.key.split("~")[1],snt=NCST.view==="simple"&&!c.old?snText(s,sni):"";if(snt){if(q&&!(c.name+" "+snt).toLowerCase().includes(q))return "";shown++;return snCard(c,s,"nt","n")}let secs=parseNotes(c.e.notes,NCST.book);if(q)secs=secs.map(x=>({h:x.h,old:x.old,pts:x.pts.filter(p=>(p+" "+x.h+" "+c.name).toLowerCase().includes(q))})).filter(x=>x.pts.length);if(!secs.length)return "";shown++;
     return `<article class="ncard" id="nt-${c.key}" style="--c:${C(s)}"><header><h2>${c.name}</h2>${c.old?`<span class="tag oldtag">Old book only</span>`:""}</header><div class="ncols">${secs.map(x=>`<section class="nsec ${x.old?"isold":""}"><h3>${x.h}${x.old?` <span class="tag oldtag">Old book</span>`:""}</h3><ul>${x.pts.map(p=>`<li>${p}</li>`).join("")}</ul></section>`).join("")}</div><div class="row" style="margin-top:10px">${ttsOK()?`<button type="button" class="btn ghost small" data-tts="1">🔊 Notes suno</button>`:""}<button class="btn ghost small" data-mm="1" aria-expanded="false">Mind map</button>${c.old?"":`<button class="btn ghost small" data-chgo="${c.key.replace("~","|")}|overview">Open chapter page</button>`}</div><div class="mmwrap"></div>${hingHTML(c)}${c.e.qs.length?`<div class="row" style="margin-top:10px"><button class="btn ghost small" data-ncgo="${c.key}">NCERT questions on this chapter</button></div>`:""}</article>`}).join("");
   document.getElementById("notesJump").innerHTML=`<label for="ntJump" class="note" style="margin:0">Jump to chapter <select id="ntJump" data-ntjump="1"><option value="">Choose…</option>${chs.map(c=>`<option value="${c.key}">${c.name}${c.old?" (old book)":""}</option>`).join("")}</select></label>`;
   const other=q?srchElse(KEYS,s,k=>ntHits(k,q),k=>`data-nsubjq="${k}"`):"";
@@ -1338,7 +1342,7 @@ const CLASSINFO={
   "12":{t:"Class 12",tag:"Boards + entrance",d:"Boards 2027 plus JEE, NEET, NDA, CA, CUET and CLAT: notes, NCERT, PYQs, mocks and revision.",ic:"🎓",subs:"Medical · Non-Medical · Commerce · Arts · NDA"}};
 function renderClasses(){const box=document.getElementById("classBox");if(!box)return;
   const hl=document.getElementById("classHello");if(hl){const w=window.__WELCOME;hl.innerHTML=w?`<div class="hello">${w.kind==="new"?"Welcome":"Welcome back"}${w.name?`, <b>${escH(w.name)}</b>`:""}! Choose your class to continue.${CLASS?" Your current class is marked <b>Current</b>.":""}</div>`:""}
-  box.innerHTML=`<div class="clsgrid">${CLASSES.map(c=>{const I=CLASSINFO[c],on=CLASS===c;return `<div class="clscard c${c} ${on?"on":""}"><div class="clstop"><span class="clsic" aria-hidden="true">${I.ic}</span><span class="clsnum">${c}</span></div><h2>${I.t}</h2><div class="clstag">${I.tag}</div><p class="note">${I.d}</p><div class="clssubs">${I.subs}</div><div class="row" style="margin-top:auto"><button class="btn" data-cls="${c}">${on?"Continue in "+I.t:"Choose "+I.t}</button>${on?`<span class="tag">Current</span>`:""}</div></div>`}).join("")}</div>${trackPickHTML()}<p class="note">Your progress is saved for every subject, so you can switch any time. The JEE and NDA sections use the same Class 11 and Class 12 chapters, so work done in one counts in the other.</p>`}
+  box.innerHTML=uiLangRow()+`<div class="clsgrid">${CLASSES.map(c=>{const I=CLASSINFO[c],on=CLASS===c;return `<div class="clscard c${c} ${on?"on":""}"><div class="clstop"><span class="clsic" aria-hidden="true">${I.ic}</span><span class="clsnum">${c}</span></div><h2>${I.t}</h2><div class="clstag">${I.tag}</div><p class="note">${I.d}</p><div class="clssubs">${I.subs}</div><div class="row" style="margin-top:auto"><button class="btn" data-cls="${c}">${on?"Continue in "+I.t:"Choose "+I.t}</button>${on?`<span class="tag">Current</span>`:""}</div></div>`}).join("")}</div>${trackPickHTML()}<p class="note">Your progress is saved for every subject, so you can switch any time. The JEE and NDA sections use the same Class 11 and Class 12 chapters, so work done in one counts in the other.</p>`}
 function chooseClass(c){if(!CLASSES.includes(c)&&!TRACKS.includes(c))return;store.set("bph_class",c);let nx="streams";if(TRACKS.includes(c))nx="xhome";else if(c==="9")nx="home";else if(c==="10")nx=store.get("bph_stream10",null)?"home":"streams";window.__softReload(nx)}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b.dataset.cls)chooseClass(b.dataset.cls)});
 function renderStreams(){const box=document.getElementById("streamBox");if(!box)return;if(TRACK){box.innerHTML=trackSwitchHTML();return}const allK=CLASSKEYS();
@@ -1581,8 +1585,8 @@ function renderFlash(){const box=document.getElementById("flashBox");if(!box)ret
 let qnotes=store.get("bph_qnotes",{}),doubts=store.get("bph_doubts",[]),SVS="all";
 function renderSaved(){const box=document.getElementById("savedBox");if(!box)return;const ids=Object.keys(bst).filter(id=>bst[id]&&bst[id].bm),items=ids.map(id=>{try{return getItem(id)}catch(e){return null}}).filter(Boolean),subs=[...new Set(items.map(x=>x.s))].filter(k=>SUBJ[k]);
   const list=items.filter(x=>SVS==="all"||x.s===SVS);
-  box.innerHTML=`<div class="card"><h2>My doubts</h2><p class="note" style="margin-top:0">Write down anything you didn't understand. Ask a teacher or friend, then tick it when it's clear.</p><div class="row"><input id="dbtIn" type="text" placeholder="e.g. Why is the C–X bond in haloarenes stronger?" style="flex:1;min-width:200px" aria-label="New doubt"><button class="btn small" data-dbtadd="1">Add doubt</button></div>
-   ${doubts.length?`<ul class="dbtlist">${doubts.map((x,i)=>`<li class="${x.ok?"done":""}"><label for="dbt-${i}"><input type="checkbox" id="dbt-${i}" data-dbtok="${i}" ${x.ok?"checked":""}> <span>${x.t.replace(/</g,"&lt;")}</span></label><small class="note">${new Date(x.at).toLocaleDateString("en-IN",{day:"numeric",month:"short"})}</small><button class="mini" data-dbtdel="${i}" aria-label="Delete doubt">Delete</button></li>`).join("")}</ul>`:""}</div>
+  box.innerHTML=`<div class="card"><h2>My doubts</h2><p class="note" style="margin-top:0">Write down anything you didn't understand. Tap <b>Find answer</b> to search the app's notes, or ask a teacher or friend. Tick it when it's clear.</p><div class="row"><input id="dbtIn" type="text" placeholder="e.g. Why is the C–X bond in haloarenes stronger?" style="flex:1;min-width:200px" aria-label="New doubt"><button class="btn small" data-dbtadd="1">Add doubt</button></div>
+   ${doubts.length?`<ul class="dbtlist">${doubts.map((x,i)=>`<li class="${x.ok?"done":""}"><label for="dbt-${i}"><input type="checkbox" id="dbt-${i}" data-dbtok="${i}" ${x.ok?"checked":""}> <span>${x.t.replace(/</g,"&lt;")}</span></label><small class="note">${new Date(x.at).toLocaleDateString("en-IN",{day:"numeric",month:"short"})}</small><button class="mini" data-dfq="${escH(x.t)}">Find answer</button><button class="mini" data-dbtdel="${i}" aria-label="Delete doubt">Delete</button></li>`).join("")}</ul>`:""}</div>
   <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Saved questions (${items.length})</h2><button class="btn ghost small" data-print="1">Print / save as PDF</button></div><p class="note">Tap ☆ on any question in the Question bank or in a test result to save it here. Add your own note to each one.</p>
    ${subs.length>1?`<div class="pills">${[["all","All"],...subs.map(k=>[k,SUBJ[k].name])].map(([k,n])=>`<button class="pill ${SVS===k?"on":""}" style="--c:${k==="all"?"var(--ink)":C(k)}" data-svs="${k}">${n}</button>`).join("")}</div>`:""}
    <div class="qlist">${list.length?list.map(x=>qCard(x,"saved")+`<label class="qnote" for="qn-${x.id.replace(/\W/g,"")}">My note<textarea id="qn-${x.id.replace(/\W/g,"")}" data-qnote="${x.id}" rows="2" placeholder="Write a hint, the mistake you made, or a doubt">${(qnotes[x.id]||"").replace(/</g,"&lt;")}</textarea></label>`).join(""):`<div class="empty">No saved questions yet.</div>`}</div></div>`}
@@ -1623,14 +1627,14 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
   if(d.gkmix){const ex=d.gkmix,pp=EXAMS[ex].papers[0];startMock(ex,{id:"gkmix",name:"Mixed GK test",mins:15,pos:pp.pos,neg:pp.neg,parts:[["sgk","General Knowledge",20]]})}
   if(d.caread){caD[dateKey(new Date())]=1;store.set("bph_ca",caD);markActive();renderGK()}
   if(d.print){doPrint()}
-  if(d.hing){const on=HOPEN[d.hing]=!HOPEN[d.hing];document.querySelectorAll(".hing [data-hing]").forEach(x=>{if(x.dataset.hing!==d.hing)return;const p=x.parentElement.querySelector(".hingtxt");if(p)p.hidden=!on;x.textContent=on?"Hide Hinglish":"Hinglish mein samjho";x.setAttribute("aria-expanded",on)})}
+  if(d.hing){const on=HOPEN[d.hing]=!HOPEN[d.hing];document.querySelectorAll(".hing [data-hing]").forEach(x=>{if(x.dataset.hing!==d.hing)return;const p=x.parentElement.querySelector(".hingtxt"),sb=x.parentElement.querySelector("[data-say]");if(p)p.hidden=!on;if(sb)sb.hidden=!on;x.textContent=on?"Hide Hinglish":"Hinglish mein samjho";x.setAttribute("aria-expanded",on)})}
 });
 document.addEventListener("change",e=>{const d=e.target.dataset;
   if(d.dbtok!==undefined){doubts[+d.dbtok].ok=e.target.checked;store.set("bph_doubts",doubts);renderSaved()}
   if(d.qnote){qnotes[d.qnote]=e.target.value;store.set("bph_qnotes",qnotes)}
   if(d.exdate){if(e.target.value)exDates[d.exdate]=e.target.value;else delete exDates[d.exdate];store.set("bph_exdates",exDates);renderX("xhome");try{renderExamInfo();pageInfo("examinfo")}catch(_){}}});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="dbtIn"){const b=document.querySelector("[data-dbtadd]");if(b)b.click()}});
-function hingHTML(c,where){const [s,i]=c.key.split("~"),t=!c.old&&window.HING&&HING[s]&&HING[s][+i];if(!t)return "";const id="hg-"+(where||"n")+"-"+c.key.replace(/\W/g,"_");return `<div class="hing"><button class="btn ghost small" data-hing="${c.key}" aria-expanded="${!!HOPEN[c.key]}" aria-controls="${id}">${HOPEN[c.key]?"Hide Hinglish":"Hinglish mein samjho"}</button><p class="hingtxt" id="${id}" ${HOPEN[c.key]?"":"hidden"}>${t}</p></div>`}
+function hingHTML(c,where){const [s,i]=c.key.split("~"),t=!c.old&&window.HING&&HING[s]&&HING[s][+i];if(!t)return "";const id="hg-"+(where||"n")+"-"+c.key.replace(/\W/g,"_");return `<div class="hing"><button class="btn ghost small" data-hing="${c.key}" aria-expanded="${!!HOPEN[c.key]}" aria-controls="${id}">${HOPEN[c.key]?"Hide Hinglish":"Hinglish mein samjho"}</button>${ttsOK()?`<button type="button" class="btn ghost small hingsay" data-say="hing" ${HOPEN[c.key]?"":"hidden"}>🔊 Suno</button>`:""}<p class="hingtxt" id="${id}" ${HOPEN[c.key]?"":"hidden"}>${t}</p></div>`}
 
 /* ---------- official links ---------- */
 const OFFL=[
@@ -1670,7 +1674,7 @@ let BKPEND=null;
 /* Moving progress between devices, without any server.
    Combine: keeps everything from both devices (ticks, scores, study days, logs); device settings and this phone's paper files stay as they are.
    Codes: "SH2." + compressed data (much shorter to paste in WhatsApp); old plain codes still restore. */
-const BK_LOCAL=new Set(["bph_class","bph_stream","bph_stream9","bph_stream10","bph_stream11","bph_plhours","bph_hyset","bph_ncst","bph_lastch","bph_fstar_v2","bph_libidx","bph_bkat","bph_bksnooze","bph_aiok","bph_aiday","bph_ailang","bph_aitab","bph_srecent","bph_sess_cur","bph_snd","bph_ttsrate"]);
+const BK_LOCAL=new Set(["bph_class","bph_stream","bph_stream9","bph_stream10","bph_stream11","bph_plhours","bph_hyset","bph_ncst","bph_lastch","bph_fstar_v2","bph_libidx","bph_bkat","bph_bksnooze","bph_aiok","bph_aiday","bph_ailang","bph_aitab","bph_srecent","bph_sess_cur","bph_snd","bph_ttsrate","bph_ttsvoice","bph_ttspitch","bph_ttsclear","bph_ttscap","bph_ttshing","bph_ttstip"]);
 function bkId(x){return x&&typeof x==="object"&&!Array.isArray(x)&&typeof x.at==="number"?"at:"+x.at+"|"+String(x.t||x.k||x.title||x.pid||""):JSON.stringify(x)}
 function bkMergeVal(a,b){if(a===undefined||a===null)return b;if(b===undefined||b===null)return a;
   if(Array.isArray(a)&&Array.isArray(b)){
@@ -1766,6 +1770,7 @@ const DIAG={bio:[["Flower (L.S.)",["Stigma","Style","Ovary","Ovule","Anther","Fi
  bio11:[["Human heart (sectional view)",["Right and left atria","Right and left ventricles","Tricuspid and bicuspid valves","Semilunar valves","Aorta","Pulmonary artery and veins","Vena cavae","SA node, AV node"]],["Nephron",["Glomerulus","Bowman's capsule","PCT","Loop of Henle (descending, ascending)","DCT","Collecting duct","Vasa recta"]],["Neuron",["Dendrites","Cell body (cyton) with Nissl's granules","Axon","Myelin sheath","Nodes of Ranvier","Axon terminals, synaptic knobs"]],["Sarcomere",["Z line","A band","I band","H zone","M line","Actin and myosin filaments"]],["Human brain (sagittal)",["Cerebrum","Corpus callosum","Thalamus","Hypothalamus","Cerebellum","Pons","Medulla oblongata"]],["Chloroplast",["Outer and inner membrane","Grana (thylakoids)","Stroma lamellae","Stroma"]],["Mitochondrion",["Outer membrane","Inner membrane with cristae","Matrix","F₀–F₁ particles"]],["Plant cell",["Cell wall","Plasma membrane","Nucleus","Vacuole","Chloroplast","Mitochondria"]]],
  phy:[["Electric field lines",["Start on +, end on −","Never cross","Closer lines = stronger field","Dipole pattern"]],["Equipotential surfaces",["Perpendicular to field lines","Spheres around a point charge","Planes in a uniform field"]],["Capacitor with dielectric",["Plates","Dielectric slab","Induced surface charges","Reduced field E₀/K"]],["Wheatstone bridge",["Arms P, Q, R, S","Galvanometer between B and D","Cell across A and C","Balance condition P/Q = R/S"]],["Field of a solenoid",["Uniform field inside","Field lines parallel to axis","N and S ends","Current direction"]],["Moving coil galvanometer",["Coil","Concave pole pieces (radial field)","Soft iron core","Spring","Pointer and scale"]],["AC generator",["Armature coil","Field magnets","Slip rings","Carbon brushes","Axle"]],["Step-up transformer",["Primary coil (fewer turns)","Secondary coil (more turns)","Laminated soft iron core"]],["Ray diagram: convex lens",["Principal axis","F and 2F on both sides","Ray parallel → passes through F","Ray through optical centre undeviated","Image position and nature"]],["Compound microscope",["Objective lens","Eyepiece","Intermediate real image","Final virtual image at near point"]],["Astronomical telescope",["Objective (large focal length)","Eyepiece (small focal length)","Final image at infinity"]],["Young's double-slit set-up",["Source","Slits S₁, S₂ (separation d)","Screen at distance D","Bright and dark fringes"]],["Photoelectric set-up",["Evacuated glass tube","Emitter","Collector","Light source","Battery, rheostat, ammeter"]],["Hydrogen energy levels",["n = 1, 2, 3 … ∞","Lyman series (UV)","Balmer series (visible)","Paschen series (IR)"]],["p–n junction bias",["p and n regions","Depletion layer","Forward and reverse battery connection","Current direction"]],["Full-wave rectifier",["Centre-tap transformer","Two diodes","Load resistor","Input and output waveforms"]]],
  chem:[["Daniell cell",["Zn anode in ZnSO₄","Cu cathode in CuSO₄","Salt bridge","Electron flow anode → cathode"]],["Standard hydrogen electrode",["Pt foil coated with platinum black","H₂ gas at 1 bar","1 M H⁺ solution","E° = 0 V"]],["Energy profile diagram",["Reactants","Activated complex","Products","Activation energy Ea","Lower path with catalyst"]],["Crystal field splitting (octahedral)",["t₂g set (lower)","e_g set (upper)","Δ₀","High-spin vs low-spin filling"]],["Isomers of [Pt(NH₃)₂Cl₂]",["cis isomer","trans isomer","Square planar geometry"]],["Vapour pressure vs temperature (solution)",["Solvent curve","Solution curve below it","Boiling points T°b and Tb","ΔTb"]]]};
+(function(){const X=window.DIAGX||{};for(const k in X){if(!DIAG[k])DIAG[k]=[];X[k].forEach(e=>DIAG[k].push(e))}})();
 let dgD=store.get("bph_diag",{}),DGS=null,DGOPEN={};
 let DGMODE="view";
 function renderDiagrams(){const box=document.getElementById("diagBox");if(!box)return;const subs=modeSubjects().filter(k=>DIAG[k]);if(!subs.length){box.innerHTML=`<div class="empty">No diagram list for your subjects yet.</div>`;return}if(!subs.includes(DGS))DGS=subs[0];const L2=DIAG[DGS],ok=L2.filter((_,i)=>dgD[DGS+"|"+i]).length,SV=window.DIAGSVG||{},IN=window.DIAGINFO||{};
@@ -2717,7 +2722,7 @@ function renderResults(){const box=document.getElementById("resBox");if(!box)ret
   ${S.length?`<div class="card"><h2>Subject-wise accuracy</h2><p class="note" style="margin-top:0">All questions you answered in practice and tests. Weakest first.</p>${S.map(x=>`<div class="rsub" style="--c:${C(x.s)}"><span class="rsn">${subIcon(x.s)}<b>${escH(SUBJ[x.s].name)}</b></span><span class="rbar"><i style="width:${x.p}%"></i></span><b class="rsp" data-nomath>${x.p}% <small>${x.r}/${x.t}</small></b></div>`).join("")}</div>`:""}
   ${W.length?`<div class="card"><h2>Chapters to fix first</h2><p class="note" style="margin-top:0">Lowest accuracy, at least 3 questions answered.</p><ul class="rweak">${W.map(x=>`<li><span><b>${escH(x.n)}</b><small>${escH(SUBJ[x.s].name)} · <span data-nomath>${x.r}/${x.t}</span> right · ${x.p}%</small></span>${x.g>=0?`<button type="button" class="btn small" data-chgo="${x.s}|${x.g}|practice">Practise</button>`:""}</li>`).join("")}</ul></div>`:""}
   ${T?`<div class="card"><h2>Time</h2><p style="margin:0">You spend about <b>${T.avg} seconds</b> on a question in tests (${T.q} questions timed). ${T.avg>90?"Try to move faster: skip a hard question and come back to it.":T.avg<25?"You are quick: read every option fully before you answer.":"That is a good pace for board papers."}</p></div>`:""}
-  <div class="card"><h2>All tests</h2><p class="note" style="margin-top:0">Newest first. Open a test to see its section and chapter report.</p><div class="rlist">${R.slice(0,60).map((r,i)=>{const b=resBreak(r),p=resPct(r);return `<details class="rrow"><summary><span class="rt"><b>${escH(r.title)}</b><small>${new Date(r.at).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}${r.pend?` · ${r.pend} marks to self-mark`:""}</small></span><span class="rsc ${p>=75?"hi":p<40?"lo":""}" data-nomath>${Math.round(r.got*100)/100}/${r.max}<small>${p}%</small></span></summary>${b?tbCard(b):`<p class="note">No detailed report was saved for this test.</p>`}</details>`}).join("")}</div></div>`}
+  <div class="card"><h2>All tests</h2><p class="note" style="margin-top:0">Newest first. Open a test to see its section and chapter report.</p><div class="rlist">${R.slice(0,60).map((r,i)=>{const b=resBreak(r),p=resPct(r);return `<details class="rrow"><summary><span class="rt"><b>${escH(r.title)}</b><small>${new Date(r.at).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}${r.pend?` · ${r.pend} marks to self-mark`:""}</small></span><span class="rsc ${p>=75?"hi":p<40?"lo":""}" data-nomath>${Math.round(r.got*100)/100}/${r.max}<small>${p}%</small></span></summary>${b?tbCard(b):`<p class="note">No detailed report was saved for this test.</p>`}<div class="row rcrow"><button type="button" class="btn ghost small" data-rcres="${i}">📤 Share result card</button></div></details>`}).join("")}</div></div>`}
 function resCardHTML(){const R=resAll(),B=MODE==="board";
   if(!R.length)return `<div class="card rcard"><div class="today-h"><h2>My results</h2></div><p class="note" style="margin:0 0 10px">No tests yet. Your scores and analysis will show here after your first test.</p><button type="button" class="btn small" data-go="${B?"quiz":"xdaily"}">${B?"Take a quick quiz":"Start daily practice"}</button></div>`;
   const l=R[0],avg=Math.round(R.reduce((a,r)=>a+resPct(r),0)/R.length);
@@ -2857,7 +2862,7 @@ function gsRender(){const box=document.getElementById("gsRes");if(!box||!GS.idx)
   const R=gsFind(q),order=GS.f==="all"?["chap","topic","formula","note","q","page"]:[GS.f],lim=GS.f==="all"?4:40;let h="",n=0;
   order.forEach(k=>{const list=R[k]||[];if(!list.length)return;n+=list.length;
     h+=`<div class="gsg"><h3>${GSHEAD[k]} <small>${list.length}</small></h3><ul class="gslist">${list.slice(0,lim).map(it=>{const i=GS.items.push(it)-1;return `<li>${gsRow(it,i,q)}</li>`}).join("")}</ul>${list.length>lim?`<button type="button" class="linkbtn gsmore" data-gsf="${k}">See all ${list.length} ${GSHEAD[k].toLowerCase()}</button>`:""}</div>`});
-  if(!n){h=`<div class="gsnone"><p>Nothing found for <b>"${escH(q)}"</b>.</p><p class="note">Check the spelling, or try a shorter word (like "ohm" or "mole").</p></div>`}
+  if(!n){h=`<div class="gsnone"><p>Nothing found for <b>"${escH(q)}"</b>.</p><p class="note">Check the spelling, or try a shorter word (like "ohm" or "mole").</p><button type="button" class="btn small" data-dfq="${escH(q)}">🔎 Ask Doubt Finder</button></div>`}
   box.innerHTML=h;document.getElementById("gsSay").textContent=n?`${n} results`:"No results"}
 function gsRow(it,i,q){const k=it.k,ic=k==="chap"||k==="topic"||k==="note"||k==="formula"||k==="q"?(it.s&&SUBJ[it.s]?`<span class="gsi-ic" style="--c:${C(it.s)}">${subIcon(it.s)}</span>`:`<span class="gsi-ic">${icon("notes")}</span>`):`<span class="gsi-ic">${SUBJ[it.go]?subIcon(it.go):icon(it.go)}</span>`;
   if(k==="q"){const o=GS.open[it.id];return `<button type="button" class="gsi" data-gsi="${i}" aria-expanded="${!!o}">${ic}<span class="gsi-t"><b>${gsMark(gsCut(it.t,q,140),q)}</b><small>${escH(it.d)}</small></span></button>${o?gsQHTML(it):""}`}
@@ -3067,7 +3072,7 @@ function timeToday(){try{return timeOn(todayKey())}catch(e){return 0}}
 const minOf=sec=>Math.floor((sec||0)/60);
 const niceDate=k=>{try{return new Date(k+"T12:00:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})}catch(e){return k}};
 /* pages that never count: start screens, menus and hubs, settings, games, results and reports */
-const TNO=new Set(["gate","classes","streams","modes","account","about","relax","fun","links","me","corner","report","stats","stime","examinfo","tguide","results","skills","tips","home","xhome","learn","practice","revise"]);
+const TNO=new Set(["btime","friends","gate","classes","streams","modes","account","about","relax","fun","links","me","corner","report","stats","stime","examinfo","tguide","results","skills","tips","home","xhome","learn","practice","revise"]);
 let TACT=Date.now(),TLAST=Date.now(),TSEC=0,TBEST={k:null,v:0};
 function tAct(){TACT=Date.now()}
 ["pointerdown","keydown","touchstart","wheel"].forEach(ev=>document.addEventListener(ev,tAct,{passive:true,capture:true}));
@@ -3183,7 +3188,7 @@ function stWeekHTML(){const D=stDays(7),by={};let tot=0;D.forEach(x=>{const r=TI
   const nm=k=>k==="_"?"Other study pages":SUBJ[k]?SUBJ[k].name:"Other subjects";
   return `<div class="card"><h2>This week's report</h2><p class="note">Last 7 days: ${D[0].d.toLocaleDateString("en-IN",{day:"numeric",month:"short"})} to today.</p>
   <div class="tiles strep"><div class="tile"><b>${hmShort(minOf(tot))}</b><span>study time</span></div><div class="tile"><b>${qn}</b><span>question${qn===1?"":"s"}${qn?` · ${Math.round(qc*100/qn)}% right`:""}</span></div><div class="tile"><b>${xp.toLocaleString("en-IN")}</b><span>XP earned</span></div><div class="tile"><b>${steps}</b><span>course step${steps===1?"":"s"} finished</span></div><div class="tile"><b>${rnd}</b><span>study round${rnd===1?"":"s"}</span></div><div class="tile"><b>${md[1]+md[2]+md[3]}</b><span>new medals${md[3]?" · 🥇 "+md[3]:""}${md[2]?" · 🥈 "+md[2]:""}${md[1]?" · 🥉 "+md[1]:""}</span></div></div>
-  <h3 class="sth3">Time by subject</h3>${rows.length?`<ul class="stsub">${rows.map(([k,v])=>`<li style="--c:${SUBJ[k]?C(k):"var(--muted)"}"><span>${escH(nm(k))}</span><span class="bar" aria-hidden="true"><i style="width:${Math.max(3,Math.round(v*100/mx))}%"></i></span><b>${fmtMin(minOf(v))}</b></li>`).join("")}</ul>`:`<p class="note">No study time yet this week. Start a study session from Home.</p>`}</div>`}
+  <h3 class="sth3">Time by subject</h3>${rows.length?`<ul class="stsub">${rows.map(([k,v])=>`<li style="--c:${SUBJ[k]?C(k):"var(--muted)"}"><span>${escH(nm(k))}</span><span class="bar" aria-hidden="true"><i style="width:${Math.max(3,Math.round(v*100/mx))}%"></i></span><b>${fmtMin(minOf(v))}</b></li>`).join("")}</ul>`:`<p class="note">No study time yet this week. Start a study session from Home.</p>`}${wkBtn()}</div>`}
 function renderStime(soft){const box=document.getElementById("stBox");if(!box)return;if(soft&&box.contains(document.activeElement)&&document.activeElement!==document.body)return;
   const g=GOALM(),sec=timeToday(),all=Object.keys(TIMEST).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)),
     best=all.reduce((a,k)=>timeOn(k)>a.v&&timeOn(k)>=60?{k,v:timeOn(k)}:a,{k:null,v:0}),total=all.reduce((a,k)=>a+timeOn(k),0),
@@ -3397,50 +3402,165 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
   else if(d.vidpaste){try{navigator.clipboard.readText().then(t=>{const i=document.getElementById("vidUrl");if(i&&t){i.value=t.trim();i.removeAttribute("aria-invalid");const m=document.getElementById("vidMsg");if(m)m.textContent=ytParse(t)?"Link pasted. Tap Play here.":"That doesn't look like a YouTube link."}},()=>{const m=document.getElementById("vidMsg");if(m)m.textContent="Couldn't read the clipboard. Long-press the box and choose Paste."})}catch(_){}}});
 
 /* ---------- NOTES SUNO: the phone's own voice reads the notes aloud, part by part, highlighting each line (no internet or account needed) ---------- */
-const TTSI={pause:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg>',play:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',next:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5v14l9-7zM15.5 5H18v14h-2.5z" fill="currentColor"/></svg>',stop:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>'};
-const TTS={on:0,paused:0,q:[],i:0,blocks:null,card:null,title:"",u:null,gen:0,lastBi:null},TTSR=[0.8,1,1.25,1.5];
+const TTSI={pause:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg>',play:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',next:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5v14l9-7zM15.5 5H18v14h-2.5z" fill="currentColor"/></svg>',prev:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19 5v14l-9-7zM8.5 5H6v14h2.5z" fill="currentColor"/></svg>',stop:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>',gear:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h3M12 17h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="15.5" cy="7" r="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="9.5" cy="17" r="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>'};
+/* Read aloud 2.0: picks the clearest voice on the device (Natural / Online / Google voices first, Indian English first),
+   reads sentence by sentence and marks the sentence (and the word, where the voice reports it) inside the notes,
+   back / pause / next, tap any line to jump there, speed, pitch, voice choice, clear mode, captions, keeps the screen on.
+   Volume is always full (1.0); the device volume is the upper limit and the app says so honestly. */
+const TTS={on:0,paused:0,q:[],i:0,blocks:null,card:null,title:"",u:null,gen:0,lastBi:null,t0:0,est:0,wl:null,bad:{},gap:null,hiWarn:0,tipUntil:0},TTSR=[0.8,1,1.25,1.5],TTSPI=[[0.9,"Lower"],[1,"Normal"],[1.15,"Higher"]];
 function ttsOK(){try{return "speechSynthesis" in window&&!!window.speechSynthesis&&typeof window.SpeechSynthesisUtterance==="function"}catch(e){return false}}
 function ttsRate(){const r=+store.get("bph_ttsrate",1);return TTSR.includes(r)?r:1}
-const TTSW=[[/→|⟶/g," gives "],[/⇒/g," so "],[/⇌/g," is in equilibrium with "],[/↑/g," up "],[/↓/g," down "],[/×/g," times "],[/÷/g," divided by "],[/±/g," plus or minus "],[/≈/g," approximately "],[/≠/g," is not equal to "],[/≤/g," is less than or equal to "],[/≥/g," is greater than or equal to "],[/∝/g," is proportional to "],[/√/g," root "],[/∞/g," infinity "],[/π/g," pi "],[/θ/g," theta "],[/λ/g," lambda "],[/μ/g," mu "],[/Δ/g," delta "],[/Ω/g," ohm "],[/α/g," alpha "],[/β/g," beta "],[/γ/g," gamma "],[/ε/g," epsilon "],[/ρ/g," rho "],[/σ/g," sigma "],[/ω/g," omega "],[/φ/g," phi "],[/°/g," degree "],[/−/g," minus "],[/=/g," equals "],[/\+/g," plus "],[/&/g," and "],[/\be\.g\./gi,"for example"],[/\bi\.e\./gi,"that is"],[/\betc\./gi,"etcetera"],[/\bvs\.?\s/gi,"versus "]];
+function ttsPitch(){const p=+store.get("bph_ttspitch",1);return TTSPI.some(x=>x[0]===p)?p:1}
+function ttsClear(){return !!store.get("bph_ttsclear",0)}
+function ttsCap(){return !!store.get("bph_ttscap",0)}
+function ttsEsc(t){return String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+const TTSW=[[/ε₀/g," epsilon nought "],[/μ₀/g," mu nought "],[/°C\b/g," degree Celsius "],[/\bd([a-zA-Zθ])\s*\/\s*d([a-zA-Z])\b/g," d $1 by d $2 "],[/⟹/g," so "],[/∴/g," therefore "],[/∵/g," because "],[/∫/g," integral of "],[/∑|Σ/g," sum of "],[/∂/g," partial "],[/∠/g," angle "],[/⊥/g," perpendicular to "],[/∥/g," parallel to "],[/∈/g," belongs to "],[/∉/g," does not belong to "],[/⊆|⊂/g," is a subset of "],[/∪/g," union "],[/∩/g," intersection "],[/∀/g," for all "],[/∃/g," there exists "],[/≡/g," is identical to "],[/Å/g," angstrom "],[/(\w)\s*·\s*(\w)/g,"$1 times $2"],[/%/g," percent "],
+ [/→|⟶/g," gives "],[/⇒/g," so "],[/⇌/g," is in equilibrium with "],[/↑/g," up "],[/↓/g," down "],[/×/g," times "],[/÷/g," divided by "],[/±/g," plus or minus "],[/≈/g," approximately "],[/≠/g," is not equal to "],[/≤/g," is less than or equal to "],[/≥/g," is greater than or equal to "],[/∝/g," is proportional to "],[/√/g," root "],[/∞/g," infinity "],[/π/g," pi "],[/θ/g," theta "],[/λ/g," lambda "],[/μ/g," mu "],[/Δ/g," delta "],[/Ω/g," ohm "],[/α/g," alpha "],[/β/g," beta "],[/γ/g," gamma "],[/ε/g," epsilon "],[/ρ/g," rho "],[/σ/g," sigma "],[/ω/g," omega "],[/φ/g," phi "],[/°/g," degree "],[/−/g," minus "],[/=/g," equals "],[/\+/g," plus "],[/&/g," and "],[/\be\.g\./gi,"for example"],[/\bi\.e\./gi,"that is"],[/\betc\./gi,"etcetera"],[/\bvs\.?\s/gi,"versus "]];
 const SUPD={"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁻":"minus "},SUBD={"₀":"0","₁":"1","₂":"2","₃":"3","₄":"4","₅":"5","₆":"6","₇":"7","₈":"8","₉":"9"};
 function ttsClean(t){t=String(t||"").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu," ").replace(/[⁰¹²³⁴-⁹⁻]+/g,m=>m==="²"?" squared ":m==="³"?" cubed ":" to the power "+[...m].map(c=>SUPD[c]||"").join("")+" ");TTSW.forEach(([a,b])=>{t=t.replace(a,b)});
   t=t.replace(/[₀-₉]+/g,m=>" "+[...m].map(c=>SUBD[c]).join("")+" ").replace(/(\d)\s*\/\s*(\d)/g,"$1 by $2").replace(/([A-Za-z])\s*\/\s*([A-Za-z])/g,"$1 per $2").replace(/\s*\/\s*/g," by ").replace(/\s+/g," ").trim();return t}
-function ttsVoice(lang){try{const V=speechSynthesis.getVoices()||[],P=lang==="hi"?["hi-in","hi"]:["en-in","en-gb","en-us","en"];for(const p of P){const v=V.find(x=>x&&x.lang&&x.lang.replace("_","-").toLowerCase().indexOf(p)===0);if(v)return v}}catch(e){}return null}
-function ttsChunks(t){const parts=t.match(/[^.!?।;:]+[.!?।;:]*\s*/g)||[t],out=[];let cur="";parts.forEach(p=>{if((cur+p).length>180&&cur){out.push(cur.trim());cur=p}else cur+=p});if(cur.trim())out.push(cur.trim());
-  return out.flatMap(c=>c.length>220?(c.match(/.{1,200}(\s|$)/g)||[c]).map(x=>x.trim()).filter(Boolean):[c])}
-function ttsBlocks(card){const out=[],vis=el=>!!el&&!el.closest("[hidden]")&&el.getClientRects().length>0,push=el=>{if(!vis(el))return;const t=ttsClean(el.innerText||el.textContent||"");if(t)out.push({el,text:t,lang:/[ऀ-ॿ]/.test(t)?"hi":"en"})};
-  push(card.querySelector("header h2"));card.querySelectorAll(".nsec").forEach(sec=>{push(sec.querySelector("h3"));sec.querySelectorAll("li").forEach(push)});push(card.querySelector(".hingtxt"));return out}
-function ttsStart(card){if(!ttsOK()||!card)return false;ttsStop();const B=ttsBlocks(card);if(!B.length){alertBox("There is nothing to read here.");return false}
-  Object.assign(TTS,{on:1,paused:0,card,blocks:B,q:[],i:0,lastBi:null,title:((card.querySelector("header h2")||{}).textContent||"Notes").replace(/: short notes$/,"")});
-  B.forEach((b,bi)=>ttsChunks(b.text).forEach(t=>TTS.q.push({bi,t,lang:b.lang})));
-  if(B.some(b=>b.lang==="hi")){const V=(()=>{try{return speechSynthesis.getVoices()||[]}catch(e){return []}})();if(V.length&&!ttsVoice("hi"))alertBox("No Hindi voice on this phone. Add Hindi in your phone's Text-to-speech settings for better Hindi reading.")}
-  ttsSpeak();return true}
-function ttsSpeak(){if(!TTS.on||TTS.paused)return;const it=TTS.q[TTS.i];if(!it){ttsDone();return}TTS.gen++;const g=TTS.gen;ttsMark(it.bi);let u;
-  try{u=new SpeechSynthesisUtterance(it.t)}catch(e){ttsStop();return}u.lang=it.lang==="hi"?"hi-IN":"en-IN";const v=ttsVoice(it.lang);if(v)try{u.voice=v}catch(e){}u.rate=ttsRate();
-  u.onend=()=>{if(g!==TTS.gen||!TTS.on||TTS.paused)return;TTS.i++;ttsSpeak()};
-  u.onerror=ev=>{if(g!==TTS.gen||!TTS.on||TTS.paused)return;if(ev&&(ev.error==="interrupted"||ev.error==="canceled"))return;if(ev&&ev.error==="not-allowed"){ttsStop();alertBox("Tap 🔊 Notes suno again to start reading.");return}TTS.i++;ttsSpeak()};
-  TTS.u=u;try{speechSynthesis.speak(u)}catch(e){ttsStop();return}ttsBar()}
+/* ---- voices: rank every voice the device has; the person's own choice (saved on this device) wins ---- */
+function ttsVoices(){try{return (speechSynthesis.getVoices()||[]).filter(v=>v&&v.lang)}catch(e){return []}}
+function ttsKey(v){return v?String(v.voiceURI||v.name||""):""}
+function ttsScore(v,lang){const L=String(v.lang||"").replace("_","-").toLowerCase(),n=String(v.name||"").toLowerCase();let s;
+  if(lang==="hi"){if(L.indexOf("hi")!==0)return -1;s=100}else{if(L.indexOf("en")!==0)return -1;s=L==="en-in"?60:L==="en-gb"?42:L==="en-us"?38:30}
+  if(/natural|neural/.test(n))s+=30;else if(/online|premium|enhanced|wavenet|studio/.test(n))s+=22;else if(/google/.test(n))s+=16;
+  if(/compact|espeak|robot|novelty|whisper|bad news|bells|boing|bubbles|cellos|zarvox|trinoids|albert|bahh|jester|organ|superstar|wobble|deranged|hysterical|pipe organ/.test(n))s-=45;
+  if(TTS.bad[ttsKey(v)])s-=200;return s}
+function ttsList(lang){return ttsVoices().filter(v=>ttsScore(v,lang)>=0||TTS.bad[ttsKey(v)]).filter(v=>{const L=String(v.lang).toLowerCase();return lang==="hi"?L.indexOf("hi")===0:L.indexOf("en")===0}).sort((a,b)=>ttsScore(b,lang)-ttsScore(a,lang))}
+function ttsVoice(lang){const V=ttsVoices();if(!V.length)return null;const want=(store.get("bph_ttsvoice",{})||{})[lang==="hi"?"hi":"en"];
+  if(want&&!TTS.bad[want]){const v=V.find(x=>ttsKey(x)===want);if(v)return v}
+  let best=null,bs=-1;V.forEach(v=>{const s=ttsScore(v,lang);if(s>bs){bs=s;best=v}});return bs>=0?best:null}
+/* ---- what to read: every line of the card, in page order; text inside pictures, buttons and closed answers is skipped ---- */
+const TTSSEL="header h2,.nsec h3,.nsec li,.sn>h3,.sn>p,.sn>ul>li,.sn>ol>li,.sn>.snf,.sn>.snbox,.sn>figure figcaption,.hingtxt,.qt,.opt,.ans";
+function ttsMapEl(el){const nodes=[];let raw="",pb=null;
+  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p)return NodeFilter.FILTER_REJECT;if(p.closest("svg,.qfig,button:not(.opt),.vh,.tag,.saybtn,.afr,[aria-hidden=\"true\"],script,style"))return NodeFilter.FILTER_REJECT;const dd=p.closest("details");if(dd&&!dd.open&&!p.closest("summary"))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT}});
+  let n;while((n=w.nextNode())){const blk=n.parentElement.closest("li,p,div,h2,h3,h4,summary,dt,dd,td,figcaption");
+    if(raw&&(blk!==pb||(n.previousSibling&&n.previousSibling.nodeName==="BR"))&&!/\s$/.test(raw))raw+=/[.!?:;।]$/.test(raw)?" ":". ";
+    pb=blk;nodes.push({n,a:raw.length});raw+=n.data}
+  return {nodes,raw}}
+function ttsBlocks(card){const out=[],vis=el=>!!el&&!el.closest("[hidden]")&&el.getClientRects().length>0;
+  card.querySelectorAll(TTSSEL).forEach(el=>{if(!vis(el)||out.some(b=>b.el.contains(el)))return;const map=ttsMapEl(el);if(!ttsClean(map.raw))return;
+    out.push({el,raw:map.raw,map,lang:el.classList.contains("hingtxt")?"hing":/[ऀ-ॿ]/.test(map.raw)?"hi":"en"})});return out}
+/* sentences with their place in the text, so the sentence being read can be marked; long ones are cut at a comma */
+function ttsSplit(raw){const cut=[],re=/([.!?।]+["'”’)\]]*\s+)|([;:]\s+)/g;let a=0,m;
+  while((m=re.exec(raw))){const e=m.index+m[0].length;if(m[1]&&m[1][0]==="."){const pre=raw.slice(Math.max(a,m.index-8),m.index);if(/(?:^|[\s(])(?:e\.g|i\.e|etc|vs|viz|approx|fig|no|dr|mr|mrs|ms|st|eq|ch|prof|sr|jr|ex|pg|vol)$/i.test(pre)||(/(?:^|[\s(])[A-Z]$/.test(pre)&&!/\d\s*[A-Z]$/.test(pre)))continue}cut.push([a,e]);a=e}
+  if(a<raw.length)cut.push([a,raw.length]);
+  const res=[];cut.forEach(([x,y])=>{const L=res[res.length-1];if(L&&(y-x<12||L[1]-L[0]<12)&&y-L[0]<170)L[1]=y;else res.push([x,y])});
+  return res.flatMap(([x,y])=>{const parts=[];while(y-x>170){let c=raw.lastIndexOf(", ",x+150);if(c<=x+40)c=raw.lastIndexOf(" ",x+160);c=c<=x?x+160:c+1;parts.push([x,c]);x=c}parts.push([x,y]);return parts}).filter(([x,y])=>raw.slice(x,y).trim())}
+function ttsChunks(t){return ttsSplit(String(t||"")).map(([a,z])=>t.slice(a,z).trim())}
+/* ---- marking the sentence and word inside the page (CSS Custom Highlight API; older browsers just mark the line) ---- */
+const TTSHL=(()=>{try{return !!(window.CSS&&CSS.highlights&&typeof window.Highlight==="function")}catch(e){return false}})();
+function ttsRange(b,a,z){const N=b&&b.map&&b.map.nodes;if(!N||!N.length)return null;const at=p=>{let k=0;for(let j=0;j<N.length;j++){if(N[j].a<=p)k=j;else break}const x=N[k];return [x.n,Math.max(0,Math.min(p-x.a,x.n.data.length))]};
+  try{const r=document.createRange(),s=at(a),e=at(z);r.setStart(s[0],s[1]);r.setEnd(e[0],e[1]);return r}catch(e){return null}}
+function ttsHiClear(){if(!TTSHL)return;try{CSS.highlights.delete("tts-say");CSS.highlights.delete("tts-word")}catch(e){}}
+function ttsHi(it){if(!TTSHL)return;try{const r=ttsRange(TTS.blocks[it.bi],it.a,it.z);CSS.highlights.delete("tts-word");if(r)CSS.highlights.set("tts-say",new Highlight(r));else CSS.highlights.delete("tts-say");it.cur=it.a}catch(e){}}
+function ttsWord(it,ci,cl){const sp=it.t.slice(ci,cl?ci+cl:undefined).match(/^[\p{L}\p{N}'’-]+/u);if(!sp)return;const w=sp[0].toLowerCase(),b=TTS.blocks&&TTS.blocks[it.bi];if(!b)return;
+  const from=it.cur==null?it.a:it.cur,k=b.raw.toLowerCase().indexOf(w,from);if(k<0||k>=it.z||k-from>60)return;it.cur=k+w.length;
+  if(TTSHL)try{const r=ttsRange(b,k,k+w.length);if(r)CSS.highlights.set("tts-word",new Highlight(r))}catch(e){}
+  const cap=document.querySelector("#ttsBar .ttscap");if(cap&&!cap.hidden&&TTS.tipUntil<Date.now()){const s=b.raw.slice(it.a,it.z),o=k-it.a;cap.innerHTML=ttsEsc(s.slice(0,o))+"<mark>"+ttsEsc(s.slice(o,o+w.length))+"</mark>"+ttsEsc(s.slice(o+w.length))}}
+/* ---- keep the screen on while reading (where the browser allows it) ---- */
+async function ttsWake(on){try{if(on){if(!TTS.wl&&navigator.wakeLock&&document.visibilityState==="visible"){const w=await navigator.wakeLock.request("screen");if(!TTS.on||TTS.paused){try{w.release()}catch(e){}return}TTS.wl=w;try{w.addEventListener("release",()=>{if(TTS.wl===w)TTS.wl=null})}catch(e){}}}else if(TTS.wl){const w=TTS.wl;TTS.wl=null;await w.release()}}catch(e){TTS.wl=null}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&TTS.on&&!TTS.paused)ttsWake(1)});
+function ttsStart(card,o){if(!ttsOK()||!card)return false;ttsStop();const B=ttsBlocks(card);if(!B.length){alertBox("There is nothing to read here.");return false}
+  const h=card.querySelector("header h2");
+  Object.assign(TTS,{on:1,paused:0,card,blocks:B,q:[],i:0,lastBi:null,t0:0,title:(o&&o.title)||((h||{}).textContent||"Notes").replace(/: (short|simple) notes$/,"")});
+  B.forEach((b,bi)=>ttsSplit(b.raw).forEach(([a,z])=>{const t=ttsClean(b.raw.slice(a,z));if(t)TTS.q.push({bi,a,z,t,lang:b.lang})}));
+  if(!TTS.q.length){ttsStop();alertBox("There is nothing to read here.");return false}
+  if(B.some(b=>b.lang==="hi")&&!TTS.hiWarn){const V=ttsVoices();if(V.length&&!ttsVoice("hi")){TTS.hiWarn=1;alertBox("No Hindi voice on this phone. Add Hindi in your phone's Text-to-speech settings for better Hindi reading.")}}
+  if(!store.get("bph_ttstip",0)){store.set("bph_ttstip",1);TTS.tipUntil=Date.now()+7000}
+  ttsWake(1);ttsSpeak();return true}
+function ttsSpeak(){if(!TTS.on||TTS.paused)return;clearTimeout(TTS.gap);const it=TTS.q[TTS.i];if(!it){ttsDone();return}TTS.gen++;const g=TTS.gen;ttsMark(it.bi);ttsHi(it);let u;
+  try{u=new SpeechSynthesisUtterance(it.t)}catch(e){ttsStop();return}
+  const vl=it.lang==="hing"?(store.get("bph_ttshing","en")==="hi"?"hi":"en"):it.lang,v=ttsVoice(vl);
+  u.lang=v&&v.lang?String(v.lang).replace("_","-"):(vl==="hi"?"hi-IN":"en-IN");if(v)try{u.voice=v}catch(e){}
+  u.rate=ttsRate()*(ttsClear()?0.9:1);u.pitch=ttsPitch();u.volume=1;
+  u.onstart=()=>{if(g===TTS.gen)TTS.t0=Date.now()};
+  u.onend=()=>{if(g!==TTS.gen||!TTS.on||TTS.paused)return;TTS.t0=0;TTS.i++;if(ttsClear()){TTS.gap=setTimeout(()=>{if(g===TTS.gen)ttsSpeak()},420)}else ttsSpeak()};
+  u.onerror=ev=>{if(g!==TTS.gen||!TTS.on||TTS.paused)return;const er=ev&&ev.error;if(er==="interrupted"||er==="canceled")return;TTS.t0=0;
+    if(er==="not-allowed"){ttsStop();alertBox("Tap 🔊 Notes suno again to start reading.");return}
+    if(v&&!TTS.bad[ttsKey(v)]&&/network|synthesis|voice|language/.test(String(er||""))){TTS.bad[ttsKey(v)]=1;ttsSpeak();return}  /* that voice failed (often an online voice with no internet): try the next best one */
+    TTS.i++;ttsSpeak()};
+  u.onboundary=ev=>{if(g!==TTS.gen||(ev.name&&ev.name!=="word"))return;try{ttsWord(it,ev.charIndex||0,ev.charLength||0)}catch(e){}};
+  TTS.u=u;TTS.t0=Date.now();TTS.est=Date.now()+Math.round(it.t.length*95/Math.max(0.5,u.rate))+9000;
+  try{if(speechSynthesis.paused)speechSynthesis.resume()}catch(e){}
+  try{speechSynthesis.speak(u)}catch(e){ttsStop();return}ttsBar()}
 function ttsMark(bi){(TTS.blocks||[]).forEach((b,i)=>b.el.classList.toggle("ttsread",i===bi));const el=TTS.blocks&&TTS.blocks[bi]&&TTS.blocks[bi].el;
-  if(el&&TTS.lastBi!==bi){TTS.lastBi=bi;try{const r=el.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-180)el.scrollIntoView({block:"center",behavior:RMOT()?"auto":"smooth"})}catch(e){}}}
-function ttsHalt(){TTS.gen++;try{speechSynthesis.cancel()}catch(e){}}
-function ttsPause(){if(!TTS.on)return;if(TTS.paused){TTS.paused=0;ttsSpeak()}else{TTS.paused=1;ttsHalt();ttsBar()}}
+  if(el&&TTS.lastBi!==bi){TTS.lastBi=bi;try{const r=el.getBoundingClientRect(),bar=document.getElementById("ttsBar"),lim=bar&&!bar.hidden?bar.getBoundingClientRect().top-12:innerHeight-180;if(r.top<90||r.bottom>lim)el.scrollIntoView({block:"center",behavior:RMOT()?"auto":"smooth"})}catch(e){}}}
+function ttsHalt(){TTS.gen++;clearTimeout(TTS.gap);TTS.t0=0;try{speechSynthesis.cancel()}catch(e){}}
+function ttsPause(){if(!TTS.on)return;if(TTS.paused){TTS.paused=0;ttsWake(1);ttsSpeak()}else{TTS.paused=1;ttsHalt();ttsWake(0);ttsBar()}}
+function ttsJump(bi){if(!TTS.on)return;const j=TTS.q.findIndex(x=>x.bi===bi);if(j<0)return;TTS.i=j;TTS.paused=0;ttsHalt();ttsWake(1);ttsSpeak()}
 function ttsSkip(){if(!TTS.on)return;const bi=(TTS.q[TTS.i]||{}).bi;let j=TTS.i;while(j<TTS.q.length&&TTS.q[j].bi===bi)j++;TTS.i=j;TTS.paused=0;ttsHalt();ttsSpeak()}
-function ttsRateNext(){const n=TTSR[(TTSR.indexOf(ttsRate())+1)%TTSR.length];store.set("bph_ttsrate",n);if(TTS.on&&!TTS.paused){ttsHalt();ttsSpeak()}else ttsBar()}
-function ttsStop(){const was=TTS.on;TTS.on=0;TTS.paused=0;if(was||TTS.blocks)ttsHalt();(TTS.blocks||[]).forEach(b=>{try{b.el.classList.remove("ttsread")}catch(e){}});Object.assign(TTS,{blocks:null,card:null,lastBi:null,u:null});ttsBar()}
+function ttsPrev(){if(!TTS.on||!TTS.q.length)return;const k=Math.min(TTS.i,TTS.q.length-1),bi=TTS.q[k].bi,first=TTS.q.findIndex(x=>x.bi===bi);
+  if(k===first&&first>0){const pb=TTS.q[first-1].bi;TTS.i=TTS.q.findIndex(x=>x.bi===pb)}else TTS.i=first;TTS.paused=0;ttsHalt();ttsWake(1);ttsSpeak()}
+function ttsRedo(){if(TTS.on&&!TTS.paused){ttsHalt();ttsSpeak()}else ttsBar()}
+function ttsRateNext(){const n=TTSR[(TTSR.indexOf(ttsRate())+1)%TTSR.length];store.set("bph_ttsrate",n);ttsRedo();ttsOptsSync()}
+function ttsStop(){const was=TTS.on;TTS.on=0;TTS.paused=0;if(was||TTS.blocks)ttsHalt();(TTS.blocks||[]).forEach(b=>{try{b.el.classList.remove("ttsread")}catch(e){}});ttsHiClear();ttsWake(0);Object.assign(TTS,{blocks:null,card:null,lastBi:null,u:null,t0:0});ttsBar()}
 function ttsDone(){ttsStop();alertBox(SS&&SS.on&&SS.step===0?"Notes finished ✓ Now open the session bar and start Practice.":"Finished reading ✓")}
 function ttsBusy(){return !!(TTS.on&&!TTS.paused)}
-function ttsGuard(){if(TTS.on&&(!TTS.card||!TTS.card.isConnected||!TTS.card.getClientRects().length))ttsStop()}
+function ttsGuard(){if(!TTS.on)return;const cb=TTS.blocks&&TTS.q[TTS.i]&&TTS.blocks[TTS.q[TTS.i].bi];
+  if(!TTS.card||!TTS.card.isConnected||!TTS.card.getClientRects().length||(cb&&(!cb.el.isConnected||cb.el.closest("[hidden]")))){ttsStop();return}
+  /* some voices stop without saying so (a known browser fault): move on instead of going quiet */
+  if(!TTS.paused&&TTS.t0){const ss=window.speechSynthesis;if(ss&&typeof ss.speaking==="boolean"&&(Date.now()>TTS.est||(!ss.speaking&&!ss.pending&&Date.now()-TTS.t0>8000))){ttsHalt();TTS.i++;ttsSpeak()}}}
 function ttsBar(){let el=document.getElementById("ttsBar");document.body.classList.toggle("hastts",!!TTS.on);if(!TTS.on){if(el)el.hidden=true;return}
   if(!el){el=document.createElement("div");el.id="ttsBar";el.className="ttsbar";el.setAttribute("role","region");el.setAttribute("aria-label","Reading aloud");
-    el.innerHTML=`<span class="ttsic" aria-hidden="true">🔊</span><span class="ttstx"><b></b><small></small></span><button type="button" class="ttsb" data-ttsc="pause"></button><button type="button" class="ttsb" data-ttsc="next" aria-label="Skip to the next point">${TTSI.next}</button><button type="button" class="ttsb ttsr" data-ttsc="rate"></button><button type="button" class="ttsb" data-ttsc="stop" aria-label="Stop reading">${TTSI.stop}</button>`;document.body.appendChild(el)}
+    el.innerHTML=`<div class="ttstop"><span class="ttsic" aria-hidden="true">🔊</span><span class="ttstx"><b></b><small></small></span></div><div class="ttscap" aria-hidden="true" hidden></div><div class="ttsctl"><button type="button" class="ttsb" data-ttsc="prev" aria-label="Go back one point">${TTSI.prev}</button><button type="button" class="ttsb ttsmain" data-ttsc="pause"></button><button type="button" class="ttsb" data-ttsc="next" aria-label="Skip to the next point">${TTSI.next}</button><button type="button" class="ttsb ttsr" data-ttsc="rate"></button><button type="button" class="ttsb" data-ttsc="opts" aria-haspopup="dialog" aria-expanded="false" aria-label="Voice settings: voice, speed, pitch, captions">${TTSI.gear}</button><button type="button" class="ttsb" data-ttsc="stop" aria-label="Stop reading">${TTSI.stop}</button></div>`;document.body.appendChild(el)}
   el.hidden=false;const it=TTS.q[TTS.i]||{},n=(TTS.blocks||[]).length,r=ttsRate();el.querySelector(".ttstx b").textContent=TTS.title;el.querySelector(".ttstx small").textContent=(TTS.paused?"Paused":"Reading")+(n?` · ${Math.min(n,(it.bi||0)+1)} of ${n}`:"");
   const p=el.querySelector('[data-ttsc="pause"]');p.innerHTML=TTS.paused?TTSI.play:TTSI.pause;p.setAttribute("aria-label",TTS.paused?"Resume reading":"Pause reading");
-  const rb=el.querySelector('[data-ttsc="rate"]');rb.textContent=r+"×";rb.setAttribute("aria-label","Reading speed "+r+" times. Tap to change.")}
-document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  const rb=el.querySelector('[data-ttsc="rate"]');rb.textContent=r+"×";rb.setAttribute("aria-label","Reading speed "+r+" times. Tap to change.");
+  const cap=el.querySelector(".ttscap"),tip=TTS.tipUntil>Date.now();cap.hidden=!(ttsCap()||tip);
+  if(!cap.hidden){cap.classList.toggle("tip",tip);if(tip)cap.textContent="New: tap a line to read from there · ⚙ picks a clearer voice";else{const b=TTS.blocks&&TTS.blocks[it.bi];cap.textContent=b?b.raw.slice(it.a,it.z).trim():""}}
+  if(tip)setTimeout(()=>{if(TTS.on&&TTS.tipUntil&&TTS.tipUntil<=Date.now()){TTS.tipUntil=0;ttsBar()}},Math.max(50,TTS.tipUntil-Date.now()+30))}
+/* ---- settings sheet: voice, speed, pitch, Hinglish voice, clear mode, captions, test, help for a low voice ---- */
+function ttsOptsHTML(){const V=ttsVoices(),pref=store.get("bph_ttsvoice",{})||{},en=ttsList("en"),hi=ttsList("hi"),hg=store.get("bph_ttshing","en")==="hi"?"hi":"en";
+  const lab=v=>`${ttsEsc(v.name)} (${ttsEsc(String(v.lang).replace("_","-"))})${/natural|neural|online|premium|enhanced/i.test(v.name)?" ★ clear":""}${v.localService===false?" · needs internet":""}${TTS.bad[ttsKey(v)]?" · did not work":""}`;
+  const sel=(list,cur,lang)=>`<select data-ttsov="${lang}"><option value="">Best voice on this device (automatic)</option>${list.map(v=>`<option value="${ttsEsc(ttsKey(v))}" ${ttsKey(v)===cur?"selected":""}>${lab(v)}</option>`).join("")}</select>`;
+  const seg=(attr,list,cur)=>`<div class="seg">${list.map(([v,l])=>`<button type="button" class="${v===cur?"on":""}" ${attr}="${v}" aria-pressed="${v===cur}">${l}</button>`).join("")}</div>`;
+  const bE=ttsVoice("en"),bH=ttsVoice("hi");
+  return `<div class="ttsoh"><h2 id="ttsoT">Read-aloud settings</h2><button type="button" class="ttsb" data-ttso="close" aria-label="Close settings">${TTSI.stop}</button></div>
+  ${V.length?`<label class="ttsol">English voice${sel(en,pref.en,"en")}</label><p class="note ttsnow">Now using: <b>${bE?ttsEsc(bE.name):"the device's default voice"}</b></p>
+  ${hi.length?`<label class="ttsol">Hindi voice${sel(hi,pref.hi,"hi")}</label><p class="note ttsnow">Now using: <b>${bH?ttsEsc(bH.name):"—"}</b></p>`:`<p class="note">No Hindi voice on this device, so Hindi lines use the English voice. You can add one in your phone's Text-to-speech settings.</p>`}`:`<p class="note">Your device has not listed its voices yet. Start reading once, then open this again.</p>`}
+  <div class="ttsol"><span>Speed</span>${seg("data-ttsor",TTSR.map(r=>[r,r+"×"]),ttsRate())}</div>
+  <div class="ttsol"><span>Pitch</span>${seg("data-ttsop",TTSPI,ttsPitch())}</div>
+  <div class="ttsol"><span>Hinglish explanations are read by</span>${seg("data-ttsoh",[["en","English (India) voice"],["hi","Hindi voice"]],hg)}</div>
+  <label class="ttsck"><input type="checkbox" data-ttsoc="clear" ${ttsClear()?"checked":""}> <span><b>Clear mode</b>: a little slower, with a short pause after every sentence</span></label>
+  <label class="ttsck"><input type="checkbox" data-ttsoc="cap" ${ttsCap()?"checked":""}> <span><b>Captions</b>: show the sentence being read in the reading bar</span></label>
+  <div class="row"><button type="button" class="btn small" data-ttso="test">▶ Test the voice</button></div>
+  <details class="ttslow"><summary>Voice too low or not clear?</summary><ol>
+   <li>The app always plays at full volume (100%). Your phone's <b>media volume</b> is the limit: press the volume-up key while it is reading.</li>
+   <li>Choose a voice marked <b>★ clear</b> (Natural / Online / Enhanced). They are clearer and usually louder than basic voices.</li>
+   <li><b>Android:</b> Settings → search “Text-to-speech” → choose <b>Speech Services by Google</b> → ⚙ → Install voice data → English (India) → download a voice. Then come back and pick it here.</li>
+   <li><b>iPhone / iPad:</b> Settings → Accessibility → Spoken Content → Voices → English → download an <b>Enhanced</b> or <b>Premium</b> voice.</li>
+   <li><b>Windows:</b> Microsoft Edge has “Online (Natural)” voices. In Chrome, voices named “Google …” need internet.</li>
+   <li>Earphones or a small speaker give the loudest, clearest sound. Turn on <b>Clear mode</b> if words run together.</li></ol></details>`}
+function ttsOptsSync(){const p=document.getElementById("ttsOpts");if(p&&!p.hidden){const f=document.activeElement&&p.contains(document.activeElement)?document.activeElement:null,fk=f&&(f.dataset.ttsov?"[data-ttsov='"+f.dataset.ttsov+"']":f.dataset.ttsor?"[data-ttsor='"+f.dataset.ttsor+"']":f.dataset.ttsop?"[data-ttsop='"+f.dataset.ttsop+"']":f.dataset.ttsoh?"[data-ttsoh='"+f.dataset.ttsoh+"']":f.dataset.ttsoc?"[data-ttsoc='"+f.dataset.ttsoc+"']":null);
+  p.innerHTML=ttsOptsHTML();if(fk){const g=p.querySelector(fk);if(g)g.focus()}}}
+function ttsOptsOpen(from){let p=document.getElementById("ttsOpts");if(!p){p=document.createElement("div");p.id="ttsOpts";p.className="ttsopts";p.setAttribute("role","dialog");p.setAttribute("aria-labelledby","ttsoT");document.body.appendChild(p)}
+  TTS.optFrom=from||null;p.innerHTML=ttsOptsHTML();p.hidden=false;document.body.classList.add("hasttso");document.querySelectorAll('[data-ttsc="opts"]').forEach(b=>b.setAttribute("aria-expanded","true"));
+  try{(p.querySelector("select,button:not([data-ttso=close])")||p).focus()}catch(e){}}
+function ttsOptsClose(){const p=document.getElementById("ttsOpts");if(!p||p.hidden)return;p.hidden=true;document.body.classList.remove("hasttso");document.querySelectorAll('[data-ttsc="opts"]').forEach(b=>b.setAttribute("aria-expanded","false"));
+  const f=TTS.optFrom&&TTS.optFrom.isConnected?TTS.optFrom:document.querySelector('#ttsBar [data-ttsc="opts"]');try{f&&f.focus()}catch(e){}}
+function ttsTest(){if(!ttsOK())return;if(TTS.on&&!TTS.paused)ttsPause();ttsHalt();const say=(t,lang)=>{const v=ttsVoice(lang),u=new SpeechSynthesisUtterance(t);u.lang=v&&v.lang?String(v.lang).replace("_","-"):(lang==="hi"?"hi-IN":"en-IN");if(v)try{u.voice=v}catch(e){}u.rate=ttsRate()*(ttsClear()?0.9:1);u.pitch=ttsPitch();u.volume=1;try{speechSynthesis.speak(u)}catch(e){}};
+  say("This is how your notes will sound. Electric field lines start on positive charges and end on negative charges.","en");if(ttsList("hi").length)say("यह हिंदी आवाज़ है। नोट्स इसी आवाज़ में पढ़े जाएँगे।","hi")}
+function ttsSay(btn){const k=btn.dataset.say,root=k==="hing"?btn.closest(".hing"):btn.closest(".q,.ncq,.ncard");if(!root)return;if(TTS.on&&TTS.card===root){ttsStop();return}
+  ttsStart(root,{title:k==="hing"?"Hinglish explanation":k==="q"?"Question and answer":""})}
+document.addEventListener("click",e=>{const b=e.target.closest("button");
+  if(!b){if(TTS.on&&TTS.blocks&&!e.target.closest("a,input,select,textarea,label,summary,#ttsBar,#ttsOpts")){const bi=TTS.blocks.findIndex(x=>x.el.contains(e.target));if(bi>=0)ttsJump(bi)}return}
+  const d=b.dataset;
   if(d.tts){const card=b.closest(".ncard");if(TTS.on&&TTS.card===card)ttsStop();else ttsStart(card);return}
-  if(d.ttsc){if(d.ttsc==="pause")ttsPause();else if(d.ttsc==="next")ttsSkip();else if(d.ttsc==="rate")ttsRateNext();else ttsStop()}});
+  if(d.say){ttsSay(b);return}
+  if(d.ttsset){ttsOptsOpen(b);return}
+  if(d.ttsc){if(d.ttsc==="pause")ttsPause();else if(d.ttsc==="next")ttsSkip();else if(d.ttsc==="prev")ttsPrev();else if(d.ttsc==="rate")ttsRateNext();else if(d.ttsc==="opts"){const p=document.getElementById("ttsOpts");if(p&&!p.hidden)ttsOptsClose();else ttsOptsOpen(b)}else{ttsOptsClose();ttsStop()}return}
+  if(d.ttso){if(d.ttso==="close")ttsOptsClose();else if(d.ttso==="test")ttsTest();return}
+  if(d.ttsor){store.set("bph_ttsrate",+d.ttsor);ttsRedo();ttsOptsSync();return}
+  if(d.ttsop){store.set("bph_ttspitch",+d.ttsop);ttsRedo();ttsOptsSync();return}
+  if(d.ttsoh){store.set("bph_ttshing",d.ttsoh);ttsRedo();ttsOptsSync();return}});
+document.addEventListener("change",e=>{const t=e.target,d=t.dataset||{};
+  if(d.ttsov){const p=store.get("bph_ttsvoice",{})||{};if(t.value){p[d.ttsov]=t.value;delete TTS.bad[t.value]}else delete p[d.ttsov];store.set("bph_ttsvoice",p);ttsRedo();ttsOptsSync()}
+  if(d.ttsoc){store.set(d.ttsoc==="clear"?"bph_ttsclear":"bph_ttscap",t.checked?1:0);ttsRedo();ttsBar()}});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const p=document.getElementById("ttsOpts");if(p&&!p.hidden){ttsOptsClose();e.stopPropagation()}},true);
 setInterval(ttsGuard,1000);
-try{if(ttsOK()&&speechSynthesis.getVoices)speechSynthesis.getVoices()}catch(e){}
+try{if(ttsOK()&&speechSynthesis.getVoices){speechSynthesis.getVoices();if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",()=>{ttsOptsSync()})}}catch(e){}
 
 /* ---------- healthy-study reminders: 20-20-20 eye break, a break after 50 minutes in a row, a sleep reminder after 11 pm, a pat on the back at 6 hours.
    Small cards that never block the page. Not shown during a timed test or on a break. Each can be turned off on the Study time page. ---------- */
@@ -3486,6 +3606,815 @@ function frzEarn(){const n=streak(),k=todayKey();if(n>0&&n%7===0&&!FRZ.earned[k]
 function frzLine(){return `❄️ Streak freezes: <b>${FRZ.n}</b> of 2. Miss a day and one is used by itself, so your streak stays. You earn one for every 7 days in a row.`}
 frzCheck();
 
+/* ---------- Study plus (Dec 2026): Simple notes (the whole chapter in easy words, with diagrams, worked examples, tips),
+   diagram-based questions (MCQ + theory), more question types to filter by, and a "how to write it for full marks" line under answers.
+   Data: sn-*.js (window.SNX[subject][chapter] = text), diag2.js (more diagrams: window.DIAGX lists + DIAGSVG pictures),
+   bq-12.js (more board-pattern questions; row[8] = {fig, k}). ---------- */
+const QKL={num:"Numerical",der:"Derivation",rsn:"Give reasons",dif:"Differentiate / compare",def:"Definition / law",gr:"Graph-based",exp:"Experiment / activity",prf:"Proof",rd:"Reading passage",wr:"Writing task",lit:"Literature"};
+const TYPE_X=[["mcq","MCQ",1],["ar","Assertion–Reason",1],["sa2","Short answer · 2 marks",0],["sa3","Short answer · 3 marks",0],["sa","Short answer (all)",1],["case","Case-based",1],["la","Long answer",1],["fig","Diagram-based (MCQ + theory)",0]];
+const QT_CHIPS=[["all","All types"],["mcq","MCQ"],["ar","Assertion–Reason"],["sa2","2 marks"],["sa3","3 marks"],["la","Long answer"],["case","Case-based"],["fig","Diagram"],["num","Numerical"],["der","Derivation"],["rsn","Give reasons"],["dif","Differences"],["gr","Graphs"],["prf","Proofs"],["rd","Reading"],["wr","Writing"],["lit","Literature"]];
+function tMatch(x,t){if(!t||t==="all")return true;if(t==="sa2")return x.t==="sa"&&x.m===2;if(t==="sa3")return x.t==="sa"&&x.m===3;if(t==="fig")return !!x.fig;if(QKL[t])return x.qk===t;return x.t===t}
+function bankTypeOpts(s){const pool=bankPool(s);return TYPE_X.concat(Object.entries(QKL).map(([k,l])=>[k,l,0])).map(([k,l,always])=>{const n=pool.filter(x=>tMatch(x,k)).length;return n||always?`<option value="${k}">${l}${n?` (${n})`:""}</option>`:""}).join("")}
+function qtChips(qtc,qt){return qtc.length>2?`<div class="tpchips qtchips" role="group" aria-label="Practise by question type">${qtc.map(([k,l,n])=>`<button class="tpc ${k===qt?"on":""}" data-chqt="${k}" aria-pressed="${k===qt}">${l} <b>${n}</b></button>`).join("")}</div>`:""}
+/* the line under a theory answer: what the examiner looks for at that many marks */
+function ansFrame(x){if(!x||x.o||/class="mk"/.test(x.sol||""))return "";const s=x.s||"",m=+x.m||0;if(!m||!/^(sa|la|case)$/.test(x.t))return "";let t="";
+  if(/^eng/.test(s))t=x.t==="la"?"Right format (for a letter, notice, report or article) + clear points in paragraphs + correct grammar, within the word limit.":x.t==="case"?"Answer every part in full sentences. Copy words from the passage only when the question asks for them.":"Answer in 2–3 sentences: the point + one detail from the text that proves it.";
+  else if(/^math/.test(s))t=m>=5?"Write what is given and the formula, then every step with its reason; draw the figure if there is one; box the final answer.":x.t==="case"?"Answer each part separately and show the working for each.":m>=3?"Show every step; the last mark is for the correct final answer.":"Write the main step and the final answer.";
+  else if(/^(phy|chem|bio)/.test(s))t=x.qk==="num"?"Formula → values put in with units → final answer with the unit.":x.t==="case"?"Answer each part separately; give a reason or formula wherever you can.":m>=5?"Neat labelled diagram + explanation or derivation in steps + the final result or conclusion.":m>=3?"Three clear points, or formula + working + answer with unit; add a diagram if it helps.":"Two clear points, or a definition + formula.";
+  return t?`<div class="afr"><b>✍️ For full marks (${m} mark${m>1?"s":""}):</b> ${t}</div>`:""}
+/* ---- Simple notes ---- */
+function snHas(s){const X=window.SNX&&SNX[s];return !!(X&&X.some(Boolean))}
+function snText(s,i){const X=window.SNX&&SNX[s];return (X&&X[i])||""}
+function dgName(key){const [s,i]=String(key).split("|"),L=DIAG[s];return L&&L[+i]?L[+i][0]:"diagram"}
+function snFig(key,cap){const sv=(window.DIAGSVG||{})[key];if(!sv)return "";const nm=cap||dgName(key);return `<figure class="snfig"><div class="dgfig" role="button" tabindex="0" aria-label="Labelled diagram: ${ncEsc(nm)}. Tap to enlarge">${sv}</div><figcaption>Simplified diagram: ${nm}<span class="fzhint" aria-hidden="true"> · tap to enlarge</span></figcaption></figure>`}
+function snRender(txt){let h="",list=0,ex=null;const rec=[],LAB={TIP:"Exam tip",MISTAKE:"Common mistake",REAL:"In real life",REMEMBER:"Remember"};
+  const endList=()=>{if(list){h+="</ul>";list=0}},endEx=()=>{if(ex!==null){h+=ex+"</div>";ex=null}},end=()=>{endList();endEx()};
+  String(txt||"").split("\n").forEach(r=>{const l=r.trim();if(!l){end();return}
+    if(ex!==null&&l.startsWith("=> ")){ex+=`<span class="snstep">${l.slice(3)}</span>`;return}
+    if(l.startsWith("- ")){endEx();if(!list){h+="<ul>";list=1}h+=`<li>${l.slice(2)}</li>`;return}
+    end();let m;
+    if(l.startsWith("## "))h+=`<h3>${l.slice(3)}</h3>`;
+    else if(l.startsWith("> "))h+=`<p class="snlead">${l.slice(2)}</p>`;
+    else if(l.startsWith("= "))h+=`<div class="snf">${l.slice(2)}</div>`;
+    else if((m=l.match(/^(TIP|MISTAKE|REAL|REMEMBER):\s*(.*)$/)))h+=`<div class="snbox ${m[1].toLowerCase()}"><b>${LAB[m[1]]}:</b> ${m[2]}</div>`;
+    else if((m=l.match(/^EG:\s*(.*)$/)))ex=`<div class="snbox eg"><b>Worked example:</b> ${m[1]}`;
+    else if((m=l.match(/^CHECK:\s*(.*?)\s*\|\|\s*(.*)$/)))h+=`<details class="snbox chk"><summary><b>Check yourself:</b> ${m[1]}</summary><p>${m[2]}</p></details>`;
+    else if((m=l.match(/^FIG:\s*([a-z0-9]+\|\d+)\s*(?:\|\s*(.*))?$/)))h+=snFig(m[1],m[2]);
+    else if((m=l.match(/^RECAP:\s*(.*)$/)))rec.push(m[1]);
+    else h+=`<p>${l}</p>`});
+  end();if(rec.length)h+=`<div class="snbox sum"><b>Quick recap</b><ul>${rec.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;return h}
+function snToggle(s){if(!snHas(s)||bookKind(s)==="exam")return "";const v=NCST.view==="simple";
+  return `<div class="seg snseg" role="group" aria-label="Type of notes" style="margin-top:10px"><button class="${v?"":"on"}" data-nview="short" aria-pressed="${!v}">Short notes</button><button class="${v?"on":""}" data-nview="simple" aria-pressed="${v}">Simple notes${store.get("bph_snseen",0)?"":` <span class="snnew">NEW</span>`}</button></div>${v?`<p class="note" style="margin:6px 0 0">The whole chapter explained in easy words, with diagrams, worked examples, exam tips and common mistakes.</p>`:""}`}
+function snCard(c,s,idp,where){const i=+String(c.key).split("~")[1],t=c.old?"":snText(s,i);if(!t)return "";
+  return `<article class="ncard sncard" id="${idp}-${c.key}" style="--c:${C(s)}"><header><h2>${c.name}: simple notes</h2><span class="tag sntag">Easy words · full chapter</span></header><div class="sn">${snRender(t)}</div><div class="row" style="margin-top:12px">${ttsOK()?`<button type="button" class="btn ghost small" data-tts="1">🔊 Simple notes suno</button>`:""}${where==="c"?`${ttsOK()?`<button type="button" class="btn ghost small" data-ttsset="1">⚙ Voice</button>`:""}${tszQuick()}<button class="btn ghost small" data-chtab="practice">Practise this chapter</button>`:`<button class="btn ghost small" data-chgo="${s}|${i}|notes">Open chapter page</button>`}${snPrintBtn()}</div>${hingHTML(c,where)}</article>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-nview]");if(!b)return;NCST.view=b.dataset.nview==="simple"?"simple":"short";if(NCST.view==="simple")store.set("bph_snseen",1);saveNC();try{ttsStop()}catch(_){}
+  const ch=document.getElementById("chapter"),v=NCST.view,fo=()=>{const x=document.querySelector(`.sec.on [data-nview="${v}"]`);try{x&&x.focus()}catch(_){}};
+  if(ch&&ch.classList.contains("on")){setTimeout(fo,40);return}  /* the chapter page draws itself again after any button press */
+  try{renderNotes()}catch(err){console.error(err)}fo()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-chqt]");if(!b||!CHS)return;CHS.qt=b.dataset.chqt;CHS.more=0;try{saveCHS()}catch(_){}});
+/* ---- tap a diagram (in simple notes or a question) to see it large; scroll or pinch inside ---- */
+let FZFROM=null;
+function figZoom(f){const sv=f.querySelector("svg");if(!sv)return;let z=document.getElementById("figZoom");
+  if(!z){z=document.createElement("div");z.id="figZoom";z.className="figzoom";z.setAttribute("role","dialog");z.setAttribute("aria-modal","true");z.setAttribute("aria-labelledby","fzT");document.body.appendChild(z)}
+  const cap=(f.closest("figure")||f).querySelector("figcaption"),t=(cap?cap.textContent.replace(/ · tap to enlarge$/,"").replace(/^Simplified diagram:?\s*/,""):"")||"Diagram";
+  z.innerHTML=`<div class="fzbar"><b id="fzT">${ncEsc(t)}</b><button type="button" class="ttsb" data-fzclose="1" aria-label="Close the enlarged diagram">✕</button></div><div class="fzbody" style="--c:${getComputedStyle(f).getPropertyValue("--c")||"var(--hl)"}">${sv.outerHTML}</div><p class="fznote">Scroll sideways or pinch to zoom. Simplified (schematic) diagram.</p>`;
+  z.hidden=false;FZFROM=f;document.body.classList.add("hasfz");try{z.querySelector("[data-fzclose]").focus()}catch(_){}}
+function figZoomClose(){const z=document.getElementById("figZoom");if(!z||z.hidden)return;z.hidden=true;document.body.classList.remove("hasfz");try{FZFROM&&FZFROM.isConnected&&FZFROM.focus()}catch(_){}FZFROM=null}
+document.addEventListener("click",e=>{if(e.target.closest("[data-fzclose]")||e.target.id==="figZoom"){figZoomClose();return}
+  const f=e.target.closest(".snfig .dgfig,.qfig");if(f&&!e.target.closest("button,a,#figZoom"))figZoom(f)});
+document.addEventListener("keydown",e=>{const z=document.getElementById("figZoom");if(z&&!z.hidden&&e.key==="Escape"){figZoomClose();e.stopPropagation();return}
+  if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".snfig .dgfig,.qfig")){e.preventDefault();figZoom(e.target)}},true);
+
+/* ---------- Tools (Dec 2026) ----------
+   1. Text size (A− / A+): bigger or smaller reading text in notes, questions, answers and tables. Saved on this device only.
+   2. Result card: a picture of a test score to share on WhatsApp or save.
+   3. Doubt Finder: type a doubt in English or Hinglish; it searches the app's own notes, simple notes, formulas,
+      Hinglish explanations and solved questions. It is a search, not AI: it never writes new answers.
+   4. Study Buddies: compare progress with friends — share your progress card as a link, add friends' cards, see a leaderboard.
+      No server and no chat: a card changes only when its owner sends a new link. Nickname only. */
+
+/* small shared helpers */
+function tlSay(t){let el=document.getElementById("tlSay");if(!el){el=document.createElement("p");el.id="tlSay";el.className="vh";el.setAttribute("aria-live","polite");document.body.appendChild(el)}el.textContent="";setTimeout(()=>{el.textContent=t},30)}
+async function tlCopy(t){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return true}}catch(e){}
+  try{const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.position="fixed";a.style.top="0";a.style.opacity="0";document.body.appendChild(a);a.select();const ok=document.execCommand("copy");a.remove();return !!ok}catch(e){return false}}
+function tlAgo(min){const m=Math.max(0,Math.floor(Date.now()/60000)-min);if(m<60)return "just now";const h=Math.floor(m/60);if(h<24)return h+(h>1?" hours ago":" hour ago");const d=Math.floor(h/24);return d===1?"yesterday":d+" days ago"}
+
+/* ===== 1. Text size ===== */
+var TSZ_STEPS=[0.9,1,1.12,1.25,1.4],TSZ_NAMES=["Small","Normal","Big","Bigger","Biggest"];
+function tszGet(){const v=+store.get("bph_tsz",1);return Number.isInteger(v)&&v>=0&&v<TSZ_STEPS.length?v:1}
+function tszApply(i){const r=document.documentElement;
+  if(i===1){delete r.dataset.tsz;r.style.removeProperty("--tsz")}else{r.dataset.tsz=String(i);r.style.setProperty("--tsz",String(TSZ_STEPS[i]))}
+  document.querySelectorAll("[data-tszlbl]").forEach(e=>{e.textContent=TSZ_NAMES[i]});
+  document.querySelectorAll("[data-tszb]").forEach(b=>{const d=+b.dataset.tszb;b.disabled=d<0?i<=0:i>=TSZ_STEPS.length-1})}
+function tszSet(i){i=Math.max(0,Math.min(TSZ_STEPS.length-1,i));store.set("bph_tsz",i);tszApply(i);tlSay("Text size: "+TSZ_NAMES[i])}
+try{BK_LOCAL.add("bph_tsz")}catch(e){}
+try{tszApply(tszGet())}catch(e){}
+function tszTile(n){const v=tszGet();return `<div class="htile tsztile" style="--i:${n||3}" role="group" aria-label="Text size"><span class="hti">${icon("tsz")}</span><span class="htx"><b>Text size</b><small data-tszlbl="1">${TSZ_NAMES[v]}</small></span><span class="tszbtns"><button type="button" class="tszb" data-tszb="-1" aria-label="Smaller text" ${v<=0?"disabled":""}>A−</button><button type="button" class="tszb" data-tszb="1" aria-label="Bigger text" ${v>=TSZ_STEPS.length-1?"disabled":""}>A+</button></span></div>`}
+function tszQuick(){const v=tszGet();return `<span class="tszq" role="group" aria-label="Text size"><button type="button" class="tszb" data-tszb="-1" aria-label="Smaller text" ${v<=0?"disabled":""}>A−</button><button type="button" class="tszb" data-tszb="1" aria-label="Bigger text" ${v>=TSZ_STEPS.length-1?"disabled":""}>A+</button></span>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-tszb]");if(!b||b.disabled)return;tszSet(tszGet()+(+b.dataset.tszb>0?1:-1))});
+
+/* ===== 2. Result card (a picture to share) ===== */
+function rcFromExam(){if(!EX||!EX.submitted)return null;const sc=exScore();
+  return {title:EX.title||"Test",sub:SUBJ[EX.s]?SUBJ[EX.s].name:"",got:sc.got,max:EX.total,pend:sc.pend,at:Date.now(),
+    rows:sc.by.map(([sec,g])=>[`Section ${sec.name}${sec.desc?" · "+gsPlain(sec.desc):""}`,g,sec.each*sec.items.length])}}
+function rcFromResult(i){const r=resAll()[+i];if(!r)return null;return {title:r.title,sub:"",got:Math.round(r.got*100)/100,max:r.max,pend:r.pend||0,at:r.at,rows:[]}}
+function rcExtras(){let st=0,lv=null;try{st=streak()}catch(e){}try{lv=lv9(XP9.t||0)}catch(e){}return {streak:st,level:lv?lv.name:"",nick:(FME&&FME.nick)||""}}
+function rcWrap(x,t,maxW,lines){const words=String(t).split(/\s+/).filter(Boolean),out=[];let cur="";
+  for(const w of words){const tryL=cur?cur+" "+w:w;if(x.measureText(tryL).width<=maxW||!cur)cur=tryL;else{out.push(cur);cur=w}}if(cur)out.push(cur);
+  if(out.length>lines){const keep=out.slice(0,lines);let last=keep[lines-1];while(last.length>1&&x.measureText(last+"…").width>maxW)last=last.slice(0,-1);keep[lines-1]=last.replace(/\s+\S*$/,"")+"…";return keep}return out}
+function rcRound(x,X,Y,W,H,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()}
+function rcLogo(){return new Promise(res=>{try{const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100">${LOGOMARK.split("@@").join("rc")}</svg>`,img=new Image();
+  const t=setTimeout(()=>res(null),1500);img.onload=()=>{clearTimeout(t);res(img)};img.onerror=()=>{clearTimeout(t);res(null)};img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)}catch(e){res(null)}})}
+async function rcFonts(){try{await Promise.race([Promise.all(["700 60px 'Space Grotesk'","700 30px Figtree","600 30px Figtree","500 28px Figtree"].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,1200))])}catch(e){}}
+async function rcDraw(D,noLogo){const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
+  await rcFonts();const DF2="'Space Grotesk','Bricolage Grotesque','Segoe UI',system-ui,sans-serif",BF="Figtree,'Segoe UI',system-ui,sans-serif";
+  x.fillStyle="#04060F";x.fillRect(0,0,W,H);
+  let g=x.createRadialGradient(170,140,0,170,140,760);g.addColorStop(0,"rgba(34,225,255,.30)");g.addColorStop(1,"rgba(34,225,255,0)");x.fillStyle=g;x.fillRect(0,0,W,H);
+  g=x.createRadialGradient(930,1220,0,930,1220,820);g.addColorStop(0,"rgba(168,85,247,.32)");g.addColorStop(1,"rgba(168,85,247,0)");x.fillStyle=g;x.fillRect(0,0,W,H);
+  rcRound(x,56,56,W-112,H-112,44);x.fillStyle="rgba(255,255,255,.045)";x.fill();x.lineWidth=2;x.strokeStyle="rgba(255,255,255,.12)";x.stroke();
+  const logo=noLogo?null:await rcLogo();if(logo)x.drawImage(logo,108,104,92,92);
+  const tx=logo?222:108;x.textBaseline="alphabetic";x.fillStyle="#FFFFFF";x.font=`700 40px ${DF2}`;x.fillText("Class 9–12 Study Hub",tx,146);
+  x.fillStyle="rgba(255,255,255,.62)";x.font=`500 27px ${BF}`;x.fillText("My test result · "+new Date(D.at||Date.now()).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}),tx,186);
+  x.fillStyle="#22E1FF";x.font=`700 26px ${BF}`;x.fillText((D.sub||"Test").toUpperCase(),108,292);
+  x.fillStyle="#FFFFFF";x.font=`700 54px ${DF2}`;const tl=rcWrap(x,D.title||"Test",W-216,2);tl.forEach((l,i)=>x.fillText(l,108,356+i*64));
+  const rows0=(D.rows||[]).filter(r=>r&&r.length>=3),pct=D.max>0?Math.max(0,Math.min(100,Math.round(D.got*100/D.max))):0,cx=W/2,R=rows0.length?150:185,cy=(tl.length>1?468:410)+R+17;
+  x.lineCap="round";x.lineWidth=34;x.strokeStyle="rgba(255,255,255,.09)";x.beginPath();x.arc(cx,cy,R,0,Math.PI*2);x.stroke();
+  if(pct>0){g=x.createLinearGradient(cx-R,cy-R,cx+R,cy+R);g.addColorStop(0,"#22E1FF");g.addColorStop(1,"#A855F7");x.strokeStyle=g;x.beginPath();x.arc(cx,cy,R,-Math.PI/2,-Math.PI/2+Math.PI*2*pct/100);x.stroke()}
+  x.textAlign="center";x.fillStyle="#FFFFFF";x.font=`700 ${R>160?112:96}px ${DF2}`;x.fillText(pct+"%",cx,cy+(R>160?22:18));
+  x.fillStyle="rgba(255,255,255,.75)";x.font=`600 ${R>160?34:30}px ${BF}`;x.fillText(`${D.got} / ${D.max} marks`,cx,cy+(R>160?80:68));
+  const word=pct>=90?"Outstanding!":pct>=75?"Great work!":pct>=50?"Good going!":"Practice makes it better!";
+  x.fillStyle="#22E1FF";x.font=`700 34px ${DF2}`;x.fillText(word,cx,cy+R+72);
+  let y=cy+R+118;x.textAlign="left";
+  if(D.pend){x.fillStyle="rgba(255,255,255,.6)";x.font=`500 26px ${BF}`;x.textAlign="center";x.fillText(`Score so far · ${D.pend} written answer${D.pend>1?"s":""} still to self-mark`,cx,y);x.textAlign="left";y+=48}
+  const fit=Math.max(0,Math.floor((1110-(y+6))/52)+1);let rows=rows0.slice(0,Math.min(5,fit)),extra=0;if(rows0.length>rows.length&&rows.length){rows=rows.slice(0,-1);extra=rows0.length-rows.length}
+  if(rows.length){y+=6;rows.forEach(([n,a,b])=>{rcRound(x,108,y-33,W-216,46,13);x.fillStyle="rgba(255,255,255,.06)";x.fill();x.fillStyle="rgba(255,255,255,.85)";x.font=`600 25px ${BF}`;
+    const nm=rcWrap(x,n,W-460,1)[0];x.fillText(nm,132,y);x.textAlign="right";x.fillStyle="#FFFFFF";x.font=`700 27px ${DF2}`;x.fillText(`${a} / ${b}`,W-132,y);x.textAlign="left";y+=52});
+    if(extra){x.fillStyle="rgba(255,255,255,.6)";x.font=`500 24px ${BF}`;x.textAlign="center";x.fillText(`+ ${extra} more section${extra>1?"s":""} in the app`,cx,y-4);x.textAlign="left"}}
+  const ex=rcExtras(),chips=[];if(ex.streak>0)chips.push(`${ex.streak}-day streak`);if(ex.level)chips.push("Level: "+ex.level);if(ex.nick)chips.push("by "+ex.nick);
+  if(chips.length){x.font=`700 26px ${BF}`;let widths=chips.map(c=>x.measureText(c).width+44);while(chips.length>1&&widths.reduce((a,b)=>a+b,0)+(chips.length-1)*16>W-216){chips.pop();widths.pop()}
+    const tot=widths.reduce((a,b)=>a+b,0)+(chips.length-1)*16;let cxp=Math.max(108,(W-tot)/2);const cyp=1172;
+    chips.forEach((c,i)=>{rcRound(x,cxp,cyp-36,widths[i],52,26);x.fillStyle="rgba(168,85,247,.18)";x.fill();x.strokeStyle="rgba(168,85,247,.55)";x.lineWidth=2;x.stroke();x.fillStyle="#FFFFFF";x.fillText(c,cxp+22,cyp);cxp+=widths[i]+16})}
+  x.fillStyle="rgba(255,255,255,.55)";x.font=`500 26px ${BF}`;x.textAlign="center";x.fillText("Practise free: class12-prep-hub.vercel.app",cx,H-108);x.textAlign="left";
+  return cv}
+function rcBlob(cv){return new Promise((res,rej)=>{try{cv.toBlob(b=>b?res(b):rej(new Error("no image")),"image/png")}catch(e){rej(e)}})}
+var RC={from:null,url:null,blob:null};
+function rcClose(){const ov=document.getElementById("rcModal");if(ov)ov.remove();document.body.classList.remove("rcopen");if(RC.url){try{URL.revokeObjectURL(RC.url)}catch(e){}RC.url=null}RC.blob=null;try{RC.from&&RC.from.isConnected&&RC.from.focus()}catch(e){}}
+async function rcOpen(D,from){if(!D)return;rcClose();RC.from=from||document.activeElement;
+  const ov=document.createElement("div");ov.id="rcModal";ov.className="rcmodal";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-labelledby","rcTitle");
+  ov.innerHTML=`<div class="rcbox"><div class="rchead"><h2 id="rcTitle">Your result card</h2><button type="button" class="gsx" data-rcclose="1" aria-label="Close">✕</button></div><div class="rcimg"><p class="note">Making your card…</p></div><div class="row rcbtns"></div><p class="note rcnote">Share it only with people you know. The card shows your score, streak and level, never your name or account.</p></div>`;
+  document.body.appendChild(ov);document.body.classList.add("rcopen");try{ov.querySelector("[data-rcclose]").focus()}catch(e){}
+  const pct=D.max>0?Math.max(0,Math.min(100,Math.round(D.got*100/D.max))):0,alt=`Result card: ${D.title}, ${D.got} out of ${D.max} marks, ${pct} percent.`;
+  let blob=null;try{blob=await rcBlob(await rcDraw(D))}catch(e){try{blob=await rcBlob(await rcDraw(D,1))}catch(e2){blob=null}}
+  if(!document.body.contains(ov))return;
+  if(!blob){ov.querySelector(".rcimg").innerHTML=`<p class="note">Sorry, this browser could not make the picture.</p>`;return}
+  RC.blob=blob;RC.url=URL.createObjectURL(blob);const file=new File([blob],"study-hub-result.png",{type:"image/png"});
+  let share=false;try{share=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){}
+  ov.querySelector(".rcimg").innerHTML=`<img src="${RC.url}" alt="${escH(alt)}" width="1080" height="1350">`;
+  ov.querySelector(".rcbtns").innerHTML=`${share?`<button type="button" class="btn" data-rcshare="1">📤 Share (WhatsApp…)</button>`:""}<a class="btn ${share?"ghost":""}" href="${RC.url}" download="study-hub-result.png" data-rcsave="1">⬇ Save image</a><button type="button" class="btn ghost" data-rcclose="1">Close</button>`;
+  tlSay("Your result card is ready")}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-rcex],[data-rcres],[data-rcclose],[data-rcshare]");if(!b)return;
+  if(b.dataset.rcex){rcOpen(rcFromExam(),b);return}
+  if(b.dataset.rcres!=null){rcOpen(rcFromResult(b.dataset.rcres),b);return}
+  if(b.dataset.rcclose){rcClose();return}
+  if(b.dataset.rcshare&&RC.blob){const file=new File([RC.blob],"study-hub-result.png",{type:"image/png"});try{await navigator.share({files:[file],title:"My test result",text:"My test result on Class 9–12 Study Hub"})}catch(err){}}});
+document.addEventListener("keydown",e=>{const ov=document.getElementById("rcModal");if(!ov)return;if(e.key==="Escape"){e.preventDefault();rcClose();return}
+  if(e.key==="Tab"){const f=[...ov.querySelectorAll("button,a[href]")].filter(el=>!el.disabled&&el.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+document.addEventListener("click",e=>{const ov=document.getElementById("rcModal");if(ov&&e.target===ov)rcClose()});
+
+/* ===== 3. Doubt Finder (search over the app's own content; not AI) ===== */
+var DF={idx:null,q:"",s:"all",open:{},saved:"",busy:false};
+var DF_STOP=new Set(("a an the is are was were be been being am of to in on at by for from with as and or not no yes it its this that these those there here what which who whom whose why how when where does do did done doing can could should would will shall may might must has have had i me my we our you your he she they them their his her than then so such into out up down over about also very just only more most less any some all each every both other same too give explain define write find tell describe please plz pls sir mam difference differences between differentiate distinguish compare comparison versus vs example examples meaning means important "+
+  "kya kia hai ha hain he hota hoti hote hua hue hui kaise kaisa kaisi kese kyu kyun kyon kyo kiu ka ki ke ko se mein mai main ma aur ya nahi nhi na toh kab kaun kon kis kisi kuch batao bataiye bata btao samjhao samjha samjhaye samajh samjh mujhe muje mujko hum tum aap matlab yeh ye woh wo vo isme usme iska uska inka unka kar karo kare karte karta karti krte krta jata jati jate raha rahi rahe tha thi sakta sakte sakti chahiye wala wali wale liye lie bhi hi par pe hota hai").split(/\s+/));
+var DF_SYN={chumbak:"magnet",chumbakiya:"magnetic",prakash:"light",urja:"energy",bijli:"electricity",vidyut:"electric",dhara:"current",pratirodh:"resistance",gati:"motion",vegh:"velocity",tvaran:"acceleration",dabav:"pressure",taap:"heat",tapman:"temperature",parmanu:"atom",anu:"molecule",koshika:"cell",paudha:"plant",paudhe:"plant",beej:"seed",rakt:"blood",khoon:"blood",jeen:"gene"};
+function dfStem(w){if(w.length<=3)return w;if(w.endsWith("ies")&&w.length>4)return w.slice(0,-3)+"y";if(/(ss|us|is|ous)$/.test(w))return w;if(/(xes|ches|shes|sses|oes)$/.test(w))return w.slice(0,-2);if(w.endsWith("s"))return w.slice(0,-1);return w}
+function dfToks(t){const out=[];String(dfDeva(t||"")).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/'s\b/g,"").replace(/[’']/g,"").replace(/[^a-z0-9]+/g," ").split(" ").forEach(w=>{if(!w||DF_STOP.has(w))return;if(w.length<2&&!/[0-9]/.test(w))return;w=DF_SYN[w]||w;w.split(" ").forEach(v=>out.push(dfStem(v)))});return out}
+function dfSnLines(txt){const out=[];let h="",eg=null;const push=o=>{if(o&&o.t)out.push(o)};
+  String(txt||"").split("\n").forEach(r=>{const l=r.trim();if(!l){push(eg);eg=null;return}
+    if(eg&&l.startsWith("=> ")){eg.t+=" "+gsPlain(l.slice(3));return}push(eg);eg=null;let m;
+    if(l.startsWith("## ")){h=gsPlain(l.slice(3)).replace(/^\d+\.\s*/,"");return}
+    if(/^FIG:/.test(l))return;
+    if((m=l.match(/^EG:\s*(.*)$/))){eg={t:"Worked example: "+gsPlain(m[1]),h};return}
+    if((m=l.match(/^CHECK:\s*(.*?)\s*\|\|\s*(.*)$/))){push({t:gsPlain(m[1])+" — "+gsPlain(m[2]),h});return}
+    if((m=l.match(/^(TIP|MISTAKE|REAL|REMEMBER):\s*(.*)$/))){push({t:({TIP:"Exam tip: ",MISTAKE:"Common mistake: ",REAL:"In real life: ",REMEMBER:"Remember: "})[m[1]]+gsPlain(m[2]),h});return}
+    if((m=l.match(/^RECAP:\s*(.*)$/))){push({t:"Recap: "+gsPlain(m[1]),h:h||"Quick recap"});return}
+    push({t:gsPlain(l.replace(/^(- |> |= )/,"")),h})});push(eg);return out}
+function dfBuild(){const docs=[],post=new Map(),subs=gsSubs();let tot=0;
+  const add=(o,text)=>{const toks=dfToks(text);if(!toks.length)return;const id=docs.length;o.n=toks.length;tot+=toks.length;docs.push(o);const tf=new Map();toks.forEach(w=>tf.set(w,(tf.get(w)||0)+1));tf.forEach((c,w)=>{let p=post.get(w);if(!p){p=[];post.set(w,p)}p.push(id,c)})};
+  subs.forEach(s=>{const chs=CHAP[s]||[];
+    chs.forEach((c,g)=>{add({k:"chap",t:c,s,g},c);let tl=[];try{tl=chTopics(s,g)||[]}catch(e){}tl.forEach(tp=>{const t=gsPlain(tp);if(t)add({k:"topic",t,s,g},t)})});
+    try{ncChapters(s,"new").forEach(c=>{const g=+String(c.key).split("~")[1];if(!(g>=0))return;parseNotes(c.e.notes,"new").forEach(x=>{const h=gsPlain(x.h);(x.pts||[]).forEach(p=>{const t=gsPlain(p);if(t&&t.length>8)add({k:"note",t,h,s,g},t+" "+h)})})})}catch(e){}
+    try{((window.SNX&&SNX[s])||[]).forEach((txt,g)=>{if(!txt)return;dfSnLines(txt).forEach(o=>{if(o.t.length>8)add({k:"sn",t:o.t,h:o.h,s,g},o.t+" "+o.h)})})}catch(e){}
+    try{fsData(s).forEach(c=>{const g=chs.indexOf(c[0]);if(g<0)return;(c[1]||[]).forEach(r=>{const t=gsPlain(r[0]),f=gsPlain(r[1]);if(t)add({k:"formula",t,fh:r[1],f,s,g},t+" "+t+" "+f)})})}catch(e){}
+    try{((window.HING&&HING[s])||[]).forEach((txt,g)=>{if(!txt)return;gsPlain(txt).replace(/([.!?।])\s+/g,"$1\n").split("\n").forEach(sen=>{sen=sen.trim();if(sen.length>24)add({k:"hing",t:sen,s,g},sen)})})}catch(e){}});
+  BANK.forEach(x=>{if(!subs.includes(x.s)||!x.q)return;const q=gsPlain(x.q),sol=gsPlain(x.sol||"").slice(0,700),opt=x.o&&x.o[x.a]!=null?gsPlain(x.o[x.a]):"";add({k:"q",t:q,id:x.id,s:x.s,g:x.ch},q+" "+q+" "+opt+" "+sol)});
+  return {docs,post,avg:tot/Math.max(1,docs.length),subs:subs.join(",")}}
+var DFW={note:1.12,sn:1.15,formula:1.05,q:1,hing:.9,topic:1,chap:1};
+function dfSearch(q,sf){const I=DF.idx;if(!I)return {main:[],chaps:[],terms:[]};const terms=[...new Set(dfToks(q))].slice(0,14);if(!terms.length)return {main:[],chaps:[],terms};
+  const N=I.docs.length,k1=1.2,b=.6,score=new Map(),hit=new Map();let known=0;
+  const miss=terms.filter(w=>!I.post.has(w));terms.forEach(w=>{const p=I.post.get(w);if(!p)return;known++;const df=p.length/2,idf=Math.log(1+(N-df+.5)/(df+.5));
+    for(let j=0;j<p.length;j+=2){const id=p[j],d=I.docs[id];if(sf&&sf!=="all"&&d.s!==sf)continue;const tf=p[j+1];score.set(id,(score.get(id)||0)+idf*tf*(k1+1)/(tf+k1*(1-b+b*d.n/I.avg)));hit.set(id,(hit.get(id)||0)+1)}});
+  if(!known)return {main:[],chaps:[],terms,miss};
+  const isCh=d=>d.k==="chap"||d.k==="topic";
+  let list=[];score.forEach((sc,id)=>{const d=I.docs[id],cov=hit.get(id)/known;list.push([sc*Math.pow(cov,1.6)*(DFW[d.k]||1),id])});list.sort((a,b)=>b[0]-a[0]);
+  list=list.slice(0,300).map(([v,id])=>{const d=I.docs[id],dt=dfToks(d.t);if(terms.length>1){let bi=0;for(let i=0;i+1<terms.length;i++){for(let j=0;j+1<dt.length;j++)if(dt[j]===terms[i]&&dt[j+1]===terms[i+1]){bi++;break}}if(bi)v*=1+Math.min(.6,.25*bi)}if(dt.length&&terms.includes(dt[0]))v*=1.15;return [v,id]});
+  list.sort((a,b)=>b[0]-a[0]);const firstOf=f=>{const x=list.find(([,id])=>f(I.docs[id]));return x?x[0]:0},topM=firstOf(d=>!isCh(d)),topC=firstOf(isCh),main=[],chaps=[],per={},seenCh=new Set(),seenT=new Set();let best=0;
+  for(const [v,id] of list){const d=I.docs[id];
+    if(isCh(d)){if(v<topC*.45||chaps.length>=4)continue;const key=d.s+"|"+d.g+"|"+d.k+"|"+d.t;if(!seenCh.has(key)){seenCh.add(key);chaps.push(d)}continue}
+    if(main.length>=10||v<topM*.3)continue;const tk=d.t.toLowerCase().slice(0,90);if(seenT.has(tk))continue;const gk=d.k+"|"+d.s+"|"+d.g+"|"+(d.h||"");if((per[gk]||0)>=2)continue;per[gk]=(per[gk]||0)+1;seenT.add(tk);main.push(d);best=Math.max(best,hit.get(id)||0)}
+  return {main,chaps,terms,miss,all:best>=terms.length}}
+function dfRe(q){const words=new Set();dfToks(q).forEach(w=>{if(w.length>=3)words.add(w)});String(q||"").toLowerCase().replace(/[^a-z0-9 ]+/g," ").split(" ").forEach(w=>{if(w.length>=3&&!DF_STOP.has(w))words.add(w)});
+  const list=[...words].sort((a,b)=>b.length-a.length).map(gsRe);if(!list.length)return null;try{return new RegExp("\\b("+list.join("|")+")[a-z]*","gi")}catch(e){return null}}
+function dfMark(t,re){const h=escH(t);if(!re)return h;return h.split(/(&[a-z#0-9]+;)/i).map(p=>/^&[a-z#0-9]+;$/i.test(p)?p:p.replace(re,"<mark>$&</mark>")).join("")}
+function dfCut(t,re,n){if(t.length<=n)return t;let i=0;if(re){re.lastIndex=0;const m=re.exec(t);if(m)i=m.index;re.lastIndex=0}const a=Math.max(0,Math.min(i-40,t.length-n));return (a?"…":"")+t.slice(a,a+n).trim()+(a+n<t.length?"…":"")}
+function dfExamples(){const out=[],subs=gsSubs();subs.forEach((s,i)=>{if(out.length>=4)return;try{const g=nextCh(s),tl=chTopics(s,g)||[],tp=gsPlain(tl[0]||(CHAP[s]||[])[g]||"");if(tp)out.push(i%2?`Explain ${tp}`:`${tp} kya hai?`)}catch(e){}});return out}
+function dfIntro(){const ex=dfExamples(),open=(doubts||[]).filter(x=>x&&!x.ok).slice(0,4);
+  return `${ex.length?`<div class="card"><h2>Try asking</h2><div class="gstags">${ex.map(t=>`<button type="button" class="gstag" data-dfq="${escH(t)}">${escH(t)}</button>`).join("")}</div></div>`:""}
+  ${open.length?`<div class="card"><h2>My doubts</h2><ul class="dfmy">${open.map(x=>`<li><span>${escH(x.t)}</span><button type="button" class="mini" data-dfq="${escH(x.t)}">Find answer</button></li>`).join("")}</ul><button type="button" class="linkbtn" data-go="saved">See all my doubts</button></div>`:""}
+  <div class="card dfhow"><h2>How it works</h2><ul><li>Type a doubt in your own words, in English, Hinglish or Hindi.${dfvAPI()?" Or tap 🎤 and speak it.":""}</li><li>It looks through the notes, simple notes, formulas, Hinglish explanations and solved questions of your subjects.</li><li>It shows the closest matches, each with a button to open the full chapter. It does not make up answers: if nothing fits, save the doubt and ask your teacher.</li>${dfvAPI()?`<li>Voice: your browser's speech service turns your voice into text (in Chrome that is Google's service, so voice needs internet). The app keeps only the text, on your device.</li>`:""}</ul></div>`}
+function dfItem(d,re){const S=SUBJ[d.s],ch=(CHAP[d.s]||[])[d.g]||"",nc=d.k==="q"&&String(d.id).startsWith("nc~");
+  const tag={note:"Short notes",sn:"Simple notes",formula:"Formula",q:nc?"NCERT question":"Solved question",hing:"Hinglish"}[d.k]||"Notes",ctx=escH([d.h,ch,S&&S.name].filter(Boolean).join(" · "));let body="",btn="";
+  if(d.k==="q"){const x=BANK.find(y=>y.id===d.id),o=!!DF.open[d.id];body=`<p class="dfp">${dfMark(dfCut(d.t,re,240),re)}</p>`;
+    if(o&&x)body+=`<div class="dfans">${x.o?`<ol class="gsopts" type="A">${x.o.map((op,j)=>`<li class="${j===x.a?"ok":""}">${op}</li>`).join("")}</ol>`:""}<div class="ans">${x.o?`<b>Answer: ${String.fromCharCode(65+x.a)}.</b> `:"<b>Solution:</b> "}${x.sol||""}</div></div>`;
+    btn=`<button type="button" class="btn small" data-dfans="${escH(d.id)}" aria-expanded="${o}">${o?"Hide answer":"Show answer"}</button><button type="button" class="btn ghost small" data-chgo="${d.s}|${d.g}|practice">Practise this chapter</button>`}
+  else if(d.k==="formula"){body=`<p class="dfp"><b>${dfMark(d.t,re)}</b></p><div class="dff">${d.fh}</div>`;btn=`<button type="button" class="btn ghost small" data-chgo="${d.s}|${d.g}|formulas">Open formulas</button>`}
+  else{body=`<p class="dfp">${dfMark(dfCut(d.t,re,280),re)}</p>`;btn=`<button type="button" class="btn ghost small" data-chgo="${d.s}|${d.g}|notes" data-dfview="${d.k==="sn"?"simple":"short"}"${d.k==="hing"?` data-dfhing="${d.s}~${d.g}"`:""}>${d.k==="sn"?"Open simple notes":d.k==="hing"?"Open Hinglish explanation":"Open notes"}</button>`}
+  return `<li class="dfi" style="--c:${C(d.s)}"><div class="dfh"><span class="tag dft">${tag}</span><small>${ctx}</small></div>${body}<div class="row dfb">${btn}</div></li>`}
+function dfResults(){const q=DF.q,R=dfSearch(q,DF.s),re=dfRe(q),saved=DF.saved===q;
+  const more=`<div class="card dfmore"><p style="margin-top:0">${R.main.length?"Not what you needed?":"No close match in the app's notes and questions."} Try other words, like the chapter name or the main term, or save it to <b>My doubts</b> and ask a teacher or friend.</p><div class="row"><button type="button" class="btn small" data-dfsave="1" ${saved?"disabled":""}>${saved?"Saved to My doubts ✓":"Save to My doubts"}</button><button type="button" class="btn ghost small" data-go="saved">Open My doubts</button></div></div>`;
+  if(!R.main.length&&!R.chaps.length)return {n:0,h:`<div class="card dfnone"><h2>Nothing close found</h2><p class="note" style="margin-top:0">The search looked for: ${R.terms.length?R.terms.map(t=>`<b>${escH(t)}</b>`).join(", "):"(no useful words, try a longer doubt)"}.${DF.s!=="all"?` Only in ${escH(SUBJ[DF.s].name)}: <button type="button" class="linkbtn" data-dfs="all">search all subjects</button>.`:""}</p></div>`+more};
+  const weak=R.miss&&R.miss.length?`<p class="dfweak">Not found anywhere in your subjects: ${R.miss.map(w=>`<b>${escH(w)}</b>`).join(", ")}. ${R.miss.length*2>=R.terms.length?"These results match only your other words, so they may not answer your doubt.":"The results below match your other words."}</p>`:R.terms.length>1&&!R.all&&R.main.length?`<p class="dfweak">No single result has all your key words (${R.terms.map(w=>`<b>${escH(w)}</b>`).join(", ")}), so these are only the closest matches. They may not answer your doubt.</p>`:"";
+  return {n:R.main.length,h:`<p class="note dfsum">Closest matches in the app for <b>“${escH(q)}”</b>. Read them, then open the chapter for the full idea.</p>${weak}
+  ${R.chaps.length?`<div class="dfchips"><span class="note">Open:</span>${R.chaps.map(d=>`<button type="button" class="chip2" style="--c:${C(d.s)}" data-chgo="${d.s}|${d.g}|${d.k==="topic"?"topics":"overview"}">${escH(d.k==="topic"?d.t+" · "+((CHAP[d.s]||[])[d.g]||""):d.t)}</button>`).join("")}</div>`:""}
+  ${R.main.length?`<ol class="dflist">${R.main.map(d=>dfItem(d,re)).join("")}</ol>`:""}${more}`}}
+function dfShow(){const res=document.getElementById("dfRes");if(!res)return;const say=document.getElementById("dfSay");
+  if(!DF.q){res.innerHTML=dfIntro();if(say)say.textContent="";return}
+  const subs=gsSubs().join(",");if(!DF.idx||DF.idx.subs!==subs){if(DF.busy)return;DF.busy=true;res.innerHTML=`<div class="card"><p class="note" style="margin:0">Getting the search ready…</p></div>`;
+    setTimeout(()=>{try{DF.idx=dfBuild()}catch(e){console.error(e);DF.idx={docs:[],post:new Map(),avg:1,subs}}DF.busy=false;dfShow()},30);return}
+  const r=dfResults();res.innerHTML=r.h;if(say)say.textContent=r.n?`${r.n} matches found`:"No close match found"}
+function renderDoubt(){const box=document.getElementById("dfBox");if(!box)return;const subs=gsSubs();if(DF.s!=="all"&&!subs.includes(DF.s))DF.s="all";
+  box.innerHTML=`<div class="card dfask"><form id="dfForm" class="dfform" autocomplete="off"><label for="dfIn"><b>Your doubt</b> <small class="note">English, Hinglish or <span lang="hi">हिंदी</span></small></label><textarea id="dfIn" rows="2" maxlength="300" placeholder="e.g. Ohm ka law kya hai? · Why is DNA a double helix? · प्रकाश संश्लेषण क्या है?">${escH(DF.q)}</textarea>${dfvUI()}
+  <div class="dfsubs" role="group" aria-label="Search in">${[["all","All subjects"],...subs.map(s=>[s,SUBJ[s].name])].map(([k,l])=>`<button type="button" class="gsc" data-dfs="${k}" aria-pressed="${DF.s===k}">${escH(l)}</button>`).join("")}</div>
+  <div class="row"><button type="submit" class="btn">🔎 Find answer</button><span class="note dfnot">Searches this app's own notes and solved questions. Not AI: it does not write new answers.</span></div></form><p class="vh" id="dfSay" aria-live="polite"></p></div><div id="dfRes" class="stack"></div>`;
+  dfShow()}
+function dfRun(q){DF.q=String(q||"").replace(/\s+/g," ").trim().slice(0,300);DF.open={};const sec=document.getElementById("doubt");if(sec&&sec.classList.contains("on")){const i=document.getElementById("dfIn");if(i)i.value=DF.q;dfShow()}else go("doubt")}
+document.addEventListener("submit",e=>{if(!e.target||e.target.id!=="dfForm")return;e.preventDefault();const i=document.getElementById("dfIn");dfRun(i?i.value:"")});
+document.addEventListener("keydown",e=>{if(e.target&&e.target.id==="dfIn"&&e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();const f=document.getElementById("dfForm");if(f){if(f.requestSubmit)f.requestSubmit();else dfRun(e.target.value)}}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-chgo][data-dfview]");if(!b)return;try{NCST.view=b.dataset.dfview==="simple"?"simple":"short";saveNC()}catch(err){}if(b.dataset.dfhing){try{HOPEN[b.dataset.dfhing]=true}catch(err){}}},true);
+document.addEventListener("click",e=>{const b=e.target.closest("[data-dfq],[data-dfs],[data-dfans],[data-dfsave]");if(!b)return;const d=b.dataset;
+  if(d.dfq!=null){if(b.closest("#gs"))try{gsClose()}catch(err){}dfRun(d.dfq);return}
+  if(d.dfs){DF.s=d.dfs;document.querySelectorAll("[data-dfs]").forEach(x=>{if(x.classList.contains("gsc"))x.setAttribute("aria-pressed",String(x.dataset.dfs===DF.s))});dfShow();return}
+  if(d.dfans){DF.open[d.dfans]=!DF.open[d.dfans];const li=b.closest(".dfi"),doc=DF.idx&&DF.idx.docs.find(x=>x.k==="q"&&x.id===d.dfans);if(li&&doc){li.outerHTML=dfItem(doc,dfRe(DF.q));const nb=document.querySelector(`[data-dfans="${CSS.escape(d.dfans)}"]`);try{nb&&nb.focus()}catch(err){}}return}
+  if(d.dfsave&&DF.q){if(!doubts.some(x=>x&&x.t===DF.q)){doubts.unshift({t:DF.q,at:Date.now(),ok:false});store.set("bph_doubts",doubts)}DF.saved=DF.q;b.disabled=true;b.textContent="Saved to My doubts ✓";tlSay("Saved to My doubts")}});
+
+/* ===== 4. Study Buddies (compare progress with friends through share links; no server, no chat) ===== */
+var FRK="bph_friends",FRMEK="bph_frme",FRL=store.get(FRK,[]),FME=store.get(FRMEK,{}),FRP=null,FRT="w",FRDEL=null,FRMSG="";
+if(!Array.isArray(FRL))FRL=[];if(!FME||typeof FME!=="object"||Array.isArray(FME))FME={};
+function frRandId(){try{const a=new Uint8Array(8);crypto.getRandomValues(a);return [...a].map(v=>(v%36).toString(36)).join("")+"0a".slice(0,2)}catch(e){return (Math.random().toString(36).slice(2,12)+"00000000").slice(0,10)}}
+function frNick(v){return String(v==null?"":v).replace(/[\u0000-\u001f\u007f-\u009f<>"'`\\{}]/g,"").replace(/\s+/g," ").trim().slice(0,20)}
+function frWeekMin(){let t=0;const d=new Date();for(let i=0;i<7;i++){try{t+=timeOn(dateKey(d))}catch(e){}d.setDate(d.getDate()-1)}return Math.round(t/60)}
+function frMine(){const [q,a]=attTot();let b=0;try{b=badgeList().filter(x=>x[2]).length}catch(e){}let s=0;try{s=streak()}catch(e){}
+  return {v:1,id:FME.fid||"",n:FME.nick||"",c:String(CLS||""),x:Math.max(0,Math.round(+XP9.t||0)),s,w:frWeekMin(),q,a,b,d:Math.floor(Date.now()/60000)}}
+function b64uEnc(str){const bytes=new TextEncoder().encode(str);let bin="";bytes.forEach(v=>{bin+=String.fromCharCode(v)});return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function b64uDec(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";const bin=atob(s),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new TextDecoder().decode(bytes)}
+function frHash(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(36)}
+function frEncode(c){const j=JSON.stringify(c);return b64uEnc(j)+"."+frHash(j)}
+function frClean(o){if(!o||typeof o!=="object"||o.v!==1)return null;const num=(v,max)=>{v=Math.round(+v);return Number.isFinite(v)?Math.max(0,Math.min(max,v)):0};
+  const id=String(o.id||"");if(!/^[a-z0-9]{8,16}$/.test(id))return null;const n=frNick(o.n);if(n.length<2)return null;
+  const now=Math.floor(Date.now()/60000),d=Math.round(+o.d);if(!Number.isFinite(d)||d<29000000||d>now+1440)return null;
+  return {v:1,id,n,c:["9","10","11","12"].includes(String(o.c))?String(o.c):"",x:num(o.x,1e7),s:num(o.s,3650),w:num(o.w,10080),q:num(o.q,1e7),a:num(o.a,100),b:num(o.b,500),d}}
+function frDecode(code){try{code=String(code||"").trim();const m=code.match(/friend=([A-Za-z0-9_\-]+\.[a-z0-9]+)/);if(m)code=m[1];if(code.length>1500||!/^[A-Za-z0-9_\-]+\.[a-z0-9]+$/.test(code))return null;
+  const k=code.lastIndexOf("."),j=b64uDec(code.slice(0,k));if(frHash(j)!==code.slice(k+1))return null;return frClean(JSON.parse(j))}catch(e){return null}}
+function frBase(){try{if(/^https?:$/.test(location.protocol)&&!/claudeusercontent|claude\.ai|localhost|127\.0\.0\.1|\[::1\]/.test(location.host))return location.origin+location.pathname}catch(e){}return "https://class12-prep-hub.vercel.app/"}
+function frLink(){if(!FME.fid){FME.fid=frRandId();store.set(FRMEK,FME)}return frBase()+"#friend="+frEncode(frMine())}
+function frText(){return `Be my Study Buddy on Class 9–12 Study Hub! Add my card and let's see who studies more this week. I'm "${FME.nick}". Open this link:`}
+function frLevel(c){try{if(c.c==="9"){let i=0;LV9.forEach((l,k)=>{if(c.x>=l[0])i=k});return LV9[i][2]+" "+LV9[i][1]}const L=lvX(c.x);return L.ic+" "+L.name}catch(e){return ""}}
+function frCatch(h){const m=String(h||"").match(/^#?friend=([A-Za-z0-9_\-]+\.[a-z0-9]+)/);if(!m)return false;FRP=frDecode(m[1])||{bad:1};try{sessionStorage.setItem("bph_frpend",m[1])}catch(e){}return true}
+function frDone(){FRP=null;try{sessionStorage.removeItem("bph_frpend")}catch(e){}}
+try{if(frCatch(location.hash))history.replaceState(null,"",location.pathname+location.search+"#friends");else{const p=sessionStorage.getItem("bph_frpend");if(p)FRP=frDecode(p)||{bad:1}}}catch(e){}
+/* called first by the app's own hashchange listener: a friend link opened while the app is already open */
+function frHashCatch(){try{if(!frCatch(location.hash))return false;history.replaceState(null,"",location.pathname+location.search+"#friends");go("friends");return true}catch(e){return false}}
+function frJump(id){if((id==="home"||id==="xhome")&&FRP&&!FRP.jumped&&!GATED()){FRP.jumped=1;setTimeout(()=>{try{go("friends")}catch(e){}},0)}}
+function frAdd(c){if(!c)return "bad";if(FME.fid&&c.id===FME.fid)return "self";const i=FRL.findIndex(f=>f&&f.id===c.id);
+  if(i>=0){if(c.d<FRL[i].d)return "older";FRL[i]=Object.assign({},c,{at:FRL[i].at||Date.now()});store.set(FRK,FRL);return "updated"}
+  if(FRL.length>=50)return "full";FRL.push(Object.assign({},c,{at:Date.now()}));store.set(FRK,FRL);return "added"}
+var FRMSGS={bad:"This link looks broken or changed. Ask your friend to send it again.",self:"That is your own card.",older:"You already have a newer card from this friend.",full:"You can keep up to 50 friends. Remove one first.",added:"Friend added.",updated:"Friend's card updated."};
+function frCardHTML(c,mine){const nm=c.n||"Your nickname";return `<div class="frcard${mine?" mine":""}"><div class="frtop"><span class="frav" aria-hidden="true">${escH(nm.charAt(0).toUpperCase())}</span><div class="frid"><b>${escH(nm)}</b><small>${c.c?"Class "+escH(c.c)+" · ":""}${escH(frLevel(c))}</small></div>${mine?"":`<small class="frage">Card from ${tlAgo(c.d)}</small>`}</div>
+  <div class="frstats"><span><b data-nomath>${c.w}</b><small>min this week</small></span><span><b data-nomath>${c.s}</b><small>day streak</small></span><span><b data-nomath>${c.x}</b><small>XP</small></span><span><b data-nomath>${c.q}</b><small>questions</small></span><span><b data-nomath>${c.q?c.a+"%":"—"}</b><small>accuracy</small></span><span><b data-nomath>${c.b}</b><small>badges</small></span></div></div>`}
+var FRTABS=[["w","This week"],["x","XP"],["s","Streak"],["a","Accuracy"]];
+function frVal(c,k){return k==="a"?(c.q>=20?c.a:-1):(+c[k]||0)}
+function frShowVal(c,k){if(k==="w")return c.w+" min";if(k==="x")return c.x+" XP";if(k==="s")return c.s+(c.s===1?" day":" days");return c.q>=20?c.a+"%":"—"}
+function frBoard(){const me=Object.assign(frMine(),{me:1,n:FME.nick||"You"}),all=[me,...FRL.filter(Boolean)],k=FRT,rows=all.slice().sort((a,b)=>frVal(b,k)-frVal(a,k)||b.x-a.x);
+  return `<div class="seg frtabs" role="group" aria-label="Rank by">${FRTABS.map(([t,l])=>`<button type="button" class="${t===k?"on":""}" data-frt="${t}" aria-pressed="${t===k}">${l}</button>`).join("")}</div>
+  ${k==="a"?`<p class="note">Accuracy counts only for people with at least 20 questions answered.</p>`:""}
+  <ol class="frlist">${rows.map((c,i)=>`<li class="${c.me?"me":""}"><span class="frrank" aria-label="Rank ${i+1}">${i<3&&frVal(c,k)>0?["🥇","🥈","🥉"][i]:i+1}</span><span class="frav sm" aria-hidden="true">${escH(String(c.n||"?").charAt(0).toUpperCase())}</span><span class="frwho"><b>${escH(c.n)}${c.me?" (you)":""}</b><small>${c.c?"Class "+escH(c.c)+" · ":""}${c.me?"your card today":"card from "+tlAgo(c.d)}${!c.me&&Math.floor(Date.now()/60000)-c.d>10080?" · old card":""}</small></span><b class="frv" data-nomath>${frShowVal(c,k)}</b>${c.me?"":FRDEL===c.id?`<span class="frdel"><button type="button" class="mini" data-frdelok="${escH(c.id)}">Remove</button><button type="button" class="mini" data-frdelno="1">Keep</button></span>`:`<button type="button" class="mini frx" data-frdel="${escH(c.id)}" aria-label="Remove ${escH(c.n)}">✕</button>`}</li>`).join("")}</ol>
+  ${FRL.length?"":`<p class="note">No friends yet. Share your card, and add the cards your friends send you.</p>`}`}
+function frPendHTML(){if(!FRP)return "";if(FRP.bad)return `<div class="card frpend"><h2>Friend link not working</h2><p style="margin-top:0">${FRMSGS.bad}</p><button type="button" class="btn small" data-frskip="1">OK</button></div>`;
+  const self=FME.fid&&FRP.id===FME.fid;return `<div class="card frpend"><h2>${self?"This is your own card":"Add this friend?"}</h2>${frCardHTML(FRP,0)}<p class="note">Add only people you know in real life. You can remove a friend any time.</p><div class="row">${self?`<button type="button" class="btn small" data-frskip="1">OK</button>`:`<button type="button" class="btn" data-fradd="1">Add friend</button><button type="button" class="btn ghost" data-frskip="1">Don't add</button>`}</div></div>`}
+function renderFriends(){const box=document.getElementById("frBox");if(!box)return;const me=frMine(),has=(FME.nick||"").length>=2;let wa="";
+  if(has){try{wa="https://wa.me/?text="+encodeURIComponent(frText()+" "+frLink())}catch(e){}}
+  box.innerHTML=`${frPendHTML()}
+  <div class="card frme"><h2>My card</h2><label for="frNick" class="frlab"><b>Nickname</b> <small class="note">not your real name · 2 to 20 letters</small></label>
+   <div class="row frrow"><input id="frNick" type="text" maxlength="20" value="${escH(FME.nick||"")}" placeholder="e.g. Rocket Riya" autocomplete="off" spellcheck="false"><button type="button" class="btn small" data-frnick="1">Save</button></div>
+   ${frCardHTML(Object.assign({},me,{n:FME.nick||""}),1)}
+   ${has?`<div class="row"><button type="button" class="btn" data-frshare="1">📤 Share my card</button>${wa?`<a class="btn ghost" href="${escH(wa)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`:""}<button type="button" class="btn ghost" data-frcopy="1">Copy link</button></div><p class="note">Your card is a snapshot of today. Send a new link when you want friends to see your latest progress.</p>`:`<p class="note">Save a nickname first, then you can share your card.</p>`}</div>
+  <div class="card"><h2>Add a friend</h2><p class="note" style="margin-top:0">Open the link your friend sent you, or paste it here.</p><div class="row frrow"><input id="frIn" type="text" inputmode="url" placeholder="Paste your friend's link" autocomplete="off" spellcheck="false" aria-label="Friend's link"><button type="button" class="btn small" data-frpaste="1">Add</button></div>${FRMSG?`<p class="frmsg">${escH(FRMSG)}</p>`:""}</div>
+  <div class="card frboard"><h2>Leaderboard</h2>${frBoard()}</div>
+  <div class="card frsafe"><h2>Safe and simple</h2><ul><li>Shared on a card: nickname, class, level, XP, streak, minutes this week, questions answered, accuracy and badges. Never your name, username, phone or email.</li><li>There is no chat and no server. Cards stay on this phone and change only when a friend sends a new link.</li><li>Share your link only with people you know in real life.</li><li>Compare for fun. The best comparison is still with your own last week.</li></ul></div>`;FRMSG=""}
+function frStatus(t,focusSel,keepMsg){FRMSG=keepMsg?t:"";renderFriends();tlSay(t);if(focusSel){const el=document.querySelector(focusSel);try{if(el&&/^H\d$/.test(el.tagName))el.setAttribute("tabindex","-1");el&&el.focus()}catch(e){}}}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-frnick],[data-frshare],[data-frcopy],[data-frpaste],[data-fradd],[data-frskip],[data-frt],[data-frdel],[data-frdelok],[data-frdelno]");if(!b)return;const d=b.dataset;
+  if(d.frnick){const el=document.getElementById("frNick"),n=frNick(el?el.value:"");if(n.length<2){tlSay("Nickname needs at least 2 letters");if(el){el.setAttribute("aria-invalid","true");el.focus()}return}FME.nick=n;if(!FME.fid)FME.fid=frRandId();store.set(FRMEK,FME);frStatus("Nickname saved","[data-frshare]");return}
+  if(d.frshare){const link=frLink(),text=frText();if(navigator.share){try{await navigator.share({title:"My study card",text,url:link});return}catch(err){if(err&&err.name==="AbortError")return}}const ok=await tlCopy(text+" "+link);tlSay(ok?"Link copied. Paste it in WhatsApp or a message.":"Could not copy. Use the WhatsApp button.");return}
+  if(d.frcopy){const ok=await tlCopy(frText()+" "+frLink());tlSay(ok?"Link copied":"Could not copy");b.textContent=ok?"Copied ✓":"Copy failed";setTimeout(()=>{if(b.isConnected)b.textContent="Copy link"},2200);return}
+  if(d.frpaste){const el=document.getElementById("frIn"),c=frDecode(el?el.value:"");const r=frAdd(c);frStatus(FRMSGS[r]+(c&&(r==="added"||r==="updated")?" ("+c.n+")":""),"#frIn",1);return}
+  if(d.fradd&&FRP&&!FRP.bad){const c=FRP;frDone();const r=frAdd(c);frStatus(FRMSGS[r]+(r==="added"||r==="updated"?" ("+c.n+")":""),".frboard h2",1);return}
+  if(d.frskip){frDone();renderFriends();const h=document.querySelector(".frme h2");try{h&&h.setAttribute("tabindex","-1");h&&h.focus()}catch(err){}return}
+  if(d.frt){FRT=d.frt;renderFriends();const nb=document.querySelector(`[data-frt="${FRT}"]`);try{nb&&nb.focus()}catch(err){}return}
+  if(d.frdel){FRDEL=d.frdel;renderFriends();const nb=document.querySelector("[data-frdelno]");try{nb&&nb.focus()}catch(err){}return}
+  if(d.frdelno){FRDEL=null;renderFriends();return}
+  if(d.frdelok){const id=d.frdelok,i=FRL.findIndex(f=>f&&f.id===id);let nm="";if(i>=0){nm=FRL[i].n;FRL.splice(i,1);store.set(FRK,FRL)}FRDEL=null;frStatus(nm?nm+" removed":"Removed",".frboard h2")}});
+document.addEventListener("keydown",e=>{if(e.key!=="Enter"||!e.target)return;if(e.target.id==="frNick"){e.preventDefault();const b=document.querySelector("[data-frnick]");b&&b.click()}if(e.target.id==="frIn"){e.preventDefault();const b=document.querySelector("[data-frpaste]");b&&b.click()}});
+
+/* ===== 5. Report a mistake (no server: the student sends the report through an app they choose) ===== */
+var RPT_TO=""; /* an email address for reports; empty until the makers set one up, so the student chooses who gets it */
+var RPT={from:null,o:null,drafts:{}};
+var RPT_PARTS=[["notes","Notes"],["simple","Simple notes"],["facts","Key facts or formulas"],["question","A practice or exam question"],["ncert","NCERT solutions"],["diagram","A diagram"],["video","Video"],["other","Something else"]];
+function rptTabPart(t){return ({notes:"notes",formulas:"facts",facts:"facts",practice:"question",pyq:"question",test:"question",ncert:"ncert",video:"video"})[t]||"other"}
+function rptPlain(h){const d=document.createElement("div");d.innerHTML=String(h==null?"":h);return (d.textContent||"").replace(/\s+/g," ").trim()}
+function rptList(){const L=store.get("bph_reports",[]);return Array.isArray(L)?L:[]}
+function rptCls(){let st="";try{const x=STREAMS&&STREAM&&STREAMS[STREAM.id];if(x&&!/^Class /.test(x.name)&&STREAM.id!=="custom")st=x.name}catch(e){}return "Class "+CLS+(st?" · "+st:"")}
+function rptFromChapter(){const s=CHS.s,g=+CHS.g;if(!s||!SUBJ[s]||!CHAP[s]||!(g>=0))return null;const t=CHS.tab||"overview";
+  let part=rptTabPart(t);if(t==="notes"){try{if(NCST.view==="simple"&&snHas(s))part="simple"}catch(e){}}
+  return {key:"c|"+s+"|"+g,subj:SUBJ[s].name,g,ch:CHAP[s][g],part,where:""}}
+function rptFromQ(id){let x=null;try{x=getItem(id)}catch(e){}if(!x||!SUBJ[x.s])return null;const g=+x.ch;
+  return {key:"q|"+id,subj:SUBJ[x.s].name,g:g>=0?g:null,ch:x.chn||(CHAP[x.s]&&CHAP[x.s][g])||"",part:"question",where:"Question: "+rptPlain(x.q).slice(0,110)+(rptPlain(x.q).length>110?"…":""),qid:id}}
+function rptText(o,v){const pl=(RPT_PARTS.find(p=>p[0]===v.part)||RPT_PARTS[RPT_PARTS.length-1])[1];
+  const L=["⚑ Mistake report — Class 9–12 Study Hub",rptCls(),"Subject: "+o.subj];if(o.ch)L.push((o.g!=null&&o.g>=0?"Chapter "+(o.g+1)+": ":"Chapter: ")+o.ch);L.push("Part: "+pl);
+  if(o.qid)L.push("Question id: "+o.qid);if(v.where)L.push("Where: "+v.where);L.push("What is wrong: "+v.what);if(v.fix)L.push("What it should say: "+v.fix);
+  L.push("Reported on "+new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})+" · class12-prep-hub.vercel.app");return L.join("\n")}
+function rptVals(){const q=id=>{const el=document.getElementById(id);return el?String(el.value||"").replace(/\s+/g," ").trim():""};return {part:q("rptPart")||"other",where:q("rptWhere"),what:q("rptWhat"),fix:q("rptFix")}}
+function rptSavedHTML(){const L=rptList();if(!L.length)return "";
+  return `<details class="rptsaved"><summary>Saved on this phone (${L.length})</summary><ul>${L.slice(0,8).map(r=>`<li><b>${escH(r.h||"Report")}</b><span>${escH(String(r.w||"").slice(0,90))}</span></li>`).join("")}</ul><div class="row"><button type="button" class="btn ghost small" data-rptcopyall="1">📋 Copy all</button><button type="button" class="btn ghost small" data-rptclear="1">Delete saved reports</button></div></details>`}
+function rptClose(){const ov=document.getElementById("rptModal");if(ov){if(RPT.o)RPT.drafts[RPT.o.key]=rptVals();ov.remove()}document.body.classList.remove("rcopen");try{RPT.from&&RPT.from.isConnected&&RPT.from.focus()}catch(e){}RPT.o=null}
+function rptOpen(o,from){if(!o)return;rptClose();RPT.o=o;RPT.from=from||document.activeElement;const dr=RPT.drafts[o.key]||{};
+  const ov=document.createElement("div");ov.id="rptModal";ov.className="rcmodal";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-labelledby","rptTitle");
+  const part=dr.part||o.part,share=!!navigator.share;
+  ov.innerHTML=`<div class="rcbox rptbox"><div class="rchead"><h2 id="rptTitle">⚑ Report a mistake</h2><button type="button" class="gsx" data-rptclose="1" aria-label="Close">✕</button></div>
+  <p class="rptctx"><b>${escH(o.subj)}</b>${o.ch?` · ${o.g!=null&&o.g>=0?"Chapter "+(o.g+1)+": ":""}${escH(o.ch)}`:""}</p>
+  <form class="rptform" novalidate onsubmit="return false">
+  <label for="rptPart">Which part?</label><select id="rptPart">${RPT_PARTS.map(p=>`<option value="${p[0]}" ${p[0]===part?"selected":""}>${p[1]}</option>`).join("")}</select>
+  <label for="rptWhere">Where exactly? <small>(optional: a heading, the question, or the first few words)</small></label><input id="rptWhere" type="text" maxlength="200" autocomplete="off" value="${escH(dr.where!=null?dr.where:o.where)}">
+  <label for="rptWhat">What is wrong?</label><textarea id="rptWhat" rows="3" maxlength="800" required aria-required="true" aria-describedby="rptErr">${escH(dr.what||"")}</textarea>
+  <label for="rptFix">What should it say? <small>(optional, if you know)</small></label><textarea id="rptFix" rows="2" maxlength="800">${escH(dr.fix||"")}</textarea>
+  <p id="rptErr" class="rpterr" hidden>Please write what is wrong (at least a few words).</p></form>
+  <p class="note rptnote">This app has no server, so nothing is sent by itself. Choose how to send your report: to your teacher, a classmate who knows the app makers, or the app makers themselves. Don't write your name, phone number or any personal details. A copy stays on this phone.</p>
+  <div class="row rptbtns">${share?`<button type="button" class="btn" data-rptshare="1">📤 Share report</button>`:""}<button type="button" class="btn ${share?"ghost":""}" data-rptwa="1">WhatsApp</button><button type="button" class="btn ghost" data-rptcopy="1">📋 Copy</button>${RPT_TO?`<button type="button" class="btn ghost" data-rptmail="1">✉ Email the makers</button>`:""}</div>
+  <p class="note rptstat" role="status" aria-live="polite"></p><div class="rptsavedbox">${rptSavedHTML()}</div></div>`;
+  document.body.appendChild(ov);document.body.classList.add("rcopen");try{document.getElementById(dr.what?"rptFix":"rptWhat").focus()}catch(e){}}
+function rptReady(){const v=rptVals(),err=document.getElementById("rptErr"),w=document.getElementById("rptWhat");
+  if(v.what.length<4){if(err){err.hidden=false}if(w){w.setAttribute("aria-invalid","true");try{w.focus()}catch(e){}}tlSay("Please write what is wrong");return null}
+  if(err)err.hidden=true;if(w)w.removeAttribute("aria-invalid");const o=RPT.o;if(!o)return null;const txt=rptText(o,v);
+  const L=rptList();if(!L.length||L[0].t!==txt){const pl=(RPT_PARTS.find(p=>p[0]===v.part)||RPT_PARTS[7])[1];L.unshift({at:Date.now(),t:txt,h:o.subj+(o.g!=null&&o.g>=0?" · Ch "+(o.g+1):"")+" · "+pl,w:v.what});store.set("bph_reports",L.slice(0,30))}
+  const box=document.querySelector("#rptModal .rptsavedbox");if(box){const op=!!box.querySelector("details[open]");box.innerHTML=rptSavedHTML();if(op){const dd=box.querySelector("details");dd&&(dd.open=true)}}
+  return {txt,v,o}}
+function rptStat(t){const el=document.querySelector("#rptModal .rptstat");if(el){el.textContent="";setTimeout(()=>{el.textContent=t},30)}}
+function rptCopyText(t){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).then(()=>true,()=>rptCopyOld(t));return Promise.resolve(rptCopyOld(t))}
+function rptCopyOld(t){try{const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();const ok=document.execCommand("copy");a.remove();return ok}catch(e){return false}}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-rpt],[data-rptq],[data-rptclose],[data-rptshare],[data-rptwa],[data-rptcopy],[data-rptmail],[data-rptcopyall],[data-rptclear]");if(!b)return;const d=b.dataset;
+  if(d.rpt){rptOpen(rptFromChapter(),b);return}
+  if(d.rptq){rptOpen(rptFromQ(d.rptq),b);return}
+  if(d.rptclose){rptClose();return}
+  if(d.rptcopyall){const L=rptList();const ok=await rptCopyText(L.map(r=>r.t).join("\n\n"));rptStat(ok?`Copied ${L.length} report${L.length===1?"":"s"}. Paste them in WhatsApp or email.`:"This browser could not copy. Press and hold to select the text instead.");return}
+  if(d.rptclear){store.set("bph_reports",[]);const box=document.querySelector("#rptModal .rptsavedbox");if(box)box.innerHTML="";rptStat("Saved reports deleted from this phone.");try{const c=document.querySelector("#rptModal [data-rptcopy]");c&&c.focus()}catch(err){}return}
+  const r=rptReady();if(!r)return;
+  if(d.rptshare){try{await navigator.share({title:"Mistake report",text:r.txt});rptStat("Report ready to send. Thank you for helping fix the app!")}catch(err){if(!(err&&err.name==="AbortError"))rptStat("Sharing didn't open. Use Copy instead.")}return}
+  if(d.rptwa){try{window.open("https://wa.me/?text="+encodeURIComponent(r.txt),"_blank","noopener")}catch(err){}rptStat("WhatsApp opened: pick who to send it to. Thank you!");return}
+  if(d.rptcopy){const ok=await rptCopyText(r.txt);rptStat(ok?"Report copied. Paste it in WhatsApp, email or any app.":"This browser could not copy. Press and hold to select the text instead.");return}
+  if(d.rptmail&&RPT_TO){location.href="mailto:"+RPT_TO+"?subject="+encodeURIComponent("Mistake report: "+r.o.subj+(r.o.ch?" – "+r.o.ch:""))+"&body="+encodeURIComponent(r.txt);rptStat("Your email app should open now. Thank you!");return}});
+document.addEventListener("keydown",e=>{const ov=document.getElementById("rptModal");if(!ov)return;if(e.key==="Escape"){e.preventDefault();rptClose();return}
+  if(e.key==="Tab"){const f=[...ov.querySelectorAll("button,a[href],input,select,textarea,summary")].filter(el=>!el.disabled&&el.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+try{BK_LOCAL.add("bph_reports")}catch(e){}
+
+/* ---------- Part 2 (Dec 2026): new features that run without our own server ----------
+   1. Voice doubts: a 🎤 button in Doubt Finder (English/Hinglish or Hindi), and Hindi (Devanagari) doubts, typed or
+      spoken, are turned into the English words the notes use. The browser's speech service turns speech into text
+      (in Chrome that is Google's service, so voice needs internet); the app keeps only the text.
+   2. Simple notes: Print / Save as PDF (only that chapter's notes, check-yourself answers open, diagrams kept).
+   3. App shortcuts: ./#daily opens today's practice set (Quick quiz in board mode, Daily practice in exam modes).
+   4. Weekly report photo: a picture of this week's study to share or save, like the result card.
+   5. Board exam timetable (Classes 10 and 12, board mode): a countdown to every paper and a day-wise plan up to the
+      last paper. Default dates come from the CBSE date sheet for the 2027 Board Examinations (released 6 Nov 2026). */
+
+/* ===== 1. Voice doubts + Hindi doubts ===== */
+function dfHiNorm(w){return String(w||"").normalize("NFC").replace(/[\u200C\u200D]/g,"").replace(/\u093C/g,"").replace(/\u0901/g,"\u0902")
+  .replace(/[\u0919\u091E\u0923\u0928\u092E]\u094D(?=[\u0915-\u092E])/g,"\u0902")}
+var DF_HI_STOP=new Set(("क्या है हैं था थी थे हो होता होती होते हुआ हुई हुए कैसे कैसा कैसी क्यों क्यूँ क्यूं कब कहाँ कहां कौन कौनसा कौनसी किस किसे किसको "+
+  "किसका किसकी किसके का की के को में मे से पर और या एक यह ये वह वो इस उस इसका उसका इसकी उसकी इसके उसके इसमें उसमें इन उन मतलब अर्थ बताओ बताइए "+
+  "बताइये बताएं बताएँ बताना बतायें बताइयेगा समझाओ समझाइए समझाइये समझाएं समझाएँ समझाना समझाइयेगा कहते कहा कहलाता कहलाती कहलाते जाता जाती जाते "+
+  "जा रहा रही रहे सकता सकती सकते चाहिए भी ही तो ना नहीं मुझे हमें आप तुम मैं हम कृपया प्लीज कुछ सब सभी किसी दो लिखो लिखिए परिभाषा अंतर बीच "+
+  "प्रकार उदाहरण कौन-कौन क्या-क्या कर करते करता करती करें करो किया की गई गया गए वाला वाली वाले लिए द्वारा साथ बारे बारें कक्षा पाठ अध्याय "+
+  "प्रश्न उत्तर सवाल जवाब विज्ञान गणित इतिहास भूगोल अर्थशास्त्र भौतिकी रसायन जीवविज्ञान हिंदी अंग्रेजी विषय").split(/\s+/).map(dfHiNorm));
+/* Hindi (and Hindi-spelt English) study words → the English words used in the notes and questions */
+var DF_HI_RAW={
+  /* physics */
+  "ओम":"ohm","नियम":"law","बल":"force","ऊर्जा":"energy","कार्य":"work","शक्ति":"power","प्रकाश":"light","विद्युत":"electric","बिजली":"electricity",
+  "विद्युत धारा":"electric current","धारा":"current","प्रतिरोध":"resistance","प्रतिरोधकता":"resistivity","चालकता":"conductivity","चालक":"conductor",
+  "विभवांतर":"potential difference","विभव":"potential","आवेश":"charge","विद्युत क्षेत्र":"electric field","चुंबक":"magnet","चुंबकीय":"magnetic","चुंबकत्व":"magnetism",
+  "चुंबकीय क्षेत्र":"magnetic field","प्रेरण":"induction","विद्युत चुंबकीय प्रेरण":"electromagnetic induction","गति":"motion","वेग":"velocity",
+  "चाल":"speed","त्वरण":"acceleration","संवेग":"momentum","जड़त्व":"inertia","घर्षण":"friction","गुरुत्वाकर्षण":"gravitation","गुरुत्व":"gravity",
+  "द्रव्यमान":"mass","भार":"weight","घनत्व":"density","दाब":"pressure","उत्प्लावन":"buoyancy","उत्प्लावन बल":"buoyant force","ऊष्मा":"heat","ताप":"heat",
+  "तापमान":"temperature","तरंग":"wave","तरंगदैर्ध्य":"wavelength","तरंग दैर्ध्य":"wavelength","आवृत्ति":"frequency","आयाम":"amplitude","ध्वनि":"sound",
+  "प्रतिध्वनि":"echo","परावर्तन":"reflection","अपवर्तन":"refraction","अपवर्तनांक":"refractive index","लेंस":"lens","दर्पण":"mirror","प्रिज्म":"prism",
+  "विक्षेपण":"dispersion","वर्ण विक्षेपण":"dispersion","प्रकीर्णन":"scattering","व्यतिकरण":"interference","विवर्तन":"diffraction","ध्रुवण":"polarisation",
+  "संधारित्र":"capacitor","धारिता":"capacitance","प्रत्यावर्ती धारा":"alternating current","दिष्ट धारा":"direct current","ट्रांसफार्मर":"transformer",
+  "ट्रांसफॉर्मर":"transformer","जनित्र":"generator","मोटर":"motor","अर्धचालक":"semiconductor","डायोड":"diode","नाभिक":"nucleus","नाभिकीय":"nuclear",
+  "रेडियोधर्मिता":"radioactivity","फोटॉन":"photon","इलेक्ट्रॉन":"electron","प्रोटॉन":"proton","न्यूट्रॉन":"neutron","परमाणु":"atom","अणु":"molecule",
+  "प्रकाश विद्युत प्रभाव":"photoelectric effect","प्रत्यास्थता":"elasticity","श्यानता":"viscosity","पृष्ठ तनाव":"surface tension","दोलन":"oscillation",
+  "सरल आवर्त गति":"simple harmonic motion","घूर्णन":"rotation","बलाघूर्ण":"torque","कोणीय":"angular","प्रक्षेप्य":"projectile","सदिश":"vector",
+  "अदिश":"scalar","मात्रक":"unit","मापन":"measurement","विमा":"dimension","ऊष्मागतिकी":"thermodynamics","न्यूटन":"newton","कूलॉम":"coulomb",
+  "जूल":"joule","वाट":"watt","वोल्ट":"volt","एम्पियर":"ampere","किरचॉफ":"kirchhoff","फैराडे":"faraday","लेंज":"lenz","हुक":"hooke",
+  "आर्किमिडीज":"archimedes","पास्कल":"pascal","बरनौली":"bernoulli","उपग्रह":"satellite","ग्रह":"planet",
+  /* chemistry */
+  "अम्ल":"acid","क्षार":"base","क्षारक":"base","लवण":"salt","धातु":"metal","अधातु":"non metal","उपधातु":"metalloid","अभिक्रिया":"reaction",
+  "रासायनिक अभिक्रिया":"chemical reaction","रासायनिक":"chemical","समीकरण":"equation","रासायनिक समीकरण":"chemical equation","तत्व":"element",
+  "तत्त्व":"element","यौगिक":"compound","मिश्रण":"mixture","विलयन":"solution","विलेय":"solute","विलायक":"solvent","सांद्रता":"concentration",
+  "मोल":"mole","मोलरता":"molarity","मोललता":"molality","संयोजकता":"valency","आबंध":"bond","बंध":"bond","सहसंयोजक":"covalent","आयनिक":"ionic",
+  "आयन":"ion","ऑक्सीकरण":"oxidation","उपचयन":"oxidation","अपचयन":"reduction","संक्षारण":"corrosion","विकृतगंधिता":"rancidity","उत्प्रेरक":"catalyst",
+  "साम्य":"equilibrium","संतुलन":"equilibrium","कार्बन":"carbon","हाइड्रोकार्बन":"hydrocarbon","एल्केन":"alkane","एल्कीन":"alkene","एल्काइन":"alkyne",
+  "ऐल्कोहॉल":"alcohol","एल्कोहल":"alcohol","एस्टर":"ester","साबुन":"soap","अपमार्जक":"detergent","आवर्त सारणी":"periodic table","आवर्त":"periodic",
+  "सारणी":"table","परमाणु क्रमांक":"atomic number","परमाणु द्रव्यमान":"atomic mass","समस्थानिक":"isotope","समभारिक":"isobar",
+  "इलेक्ट्रॉनिक विन्यास":"electronic configuration","विन्यास":"configuration","कक्षक":"orbital","कोश":"shell","संकरण":"hybridisation",
+  "विद्युत अपघटन":"electrolysis","वैद्युत अपघटन":"electrolysis","अपघटन":"decomposition","संयोजन":"combination","विस्थापन":"displacement",
+  "द्विविस्थापन":"double displacement","अवक्षेपण":"precipitation","उदासीनीकरण":"neutralisation","सूचक":"indicator","अपररूप":"allotrope",
+  "अपररूपता":"allotropy","हीरा":"diamond","ग्रेफाइट":"graphite","धातुकर्म":"metallurgy","अयस्क":"ore","खनिज":"mineral","मिश्रातु":"alloy",
+  "गलनांक":"melting point","क्वथनांक":"boiling point","वाष्पन":"evaporation","ऊर्ध्वपातन":"sublimation","विसरण":"diffusion","परासरण":"osmosis",
+  "कोलाइड":"colloid","निलंबन":"suspension","जैव अणु":"biomolecule","प्रोटीन":"protein","कार्बोहाइड्रेट":"carbohydrate","विटामिन":"vitamin",
+  "एंजाइम":"enzyme","किण्वक":"enzyme","बहुलकीकरण":"polymerisation",
+  /* biology */
+  "कोशिका":"cell","ऊतक":"tissue","अंग":"organ","जीव":"organism","पौधा":"plant","पौधे":"plant","पादप":"plant","जंतु":"animal","प्राणी":"animal",
+  "प्रकाश संश्लेषण":"photosynthesis","प्रकाशसंश्लेषण":"photosynthesis","श्वसन":"respiration","पाचन":"digestion","उत्सर्जन":"excretion",
+  "परिसंचरण":"circulation","हृदय":"heart","रक्त":"blood","खून":"blood","वृक्क":"kidney","गुर्दा":"kidney","गुर्दे":"kidney","फेफड़ा":"lung",
+  "फेफड़े":"lung","फुफ्फुस":"lung","तंत्रिका":"nerve","तंत्रिका तंत्र":"nervous system","मस्तिष्क":"brain","हार्मोन":"hormone","हॉर्मोन":"hormone",
+  "अंतःस्रावी":"endocrine","प्रजनन":"reproduction","जनन":"reproduction","लैंगिक":"sexual","अलैंगिक":"asexual","निषेचन":"fertilisation",
+  "परागण":"pollination","भ्रूण":"embryo","युग्मनज":"zygote","युग्मक":"gamete","गुणसूत्र":"chromosome","जीन":"gene","आनुवंशिकता":"heredity",
+  "वंशागति":"inheritance","जैव विकास":"evolution","उत्परिवर्तन":"mutation","प्राकृतिक वरण":"natural selection","पारितंत्र":"ecosystem",
+  "पारिस्थितिक तंत्र":"ecosystem","खाद्य श्रृंखला":"food chain","खाद्य जाल":"food web","जैव विविधता":"biodiversity","पर्यावरण":"environment",
+  "प्रदूषण":"pollution","ओजोन":"ozone","जीवाणु":"bacteria","विषाणु":"virus","कवक":"fungi","शैवाल":"algae","रोग":"disease","प्रतिरक्षा":"immunity",
+  "टीका":"vaccine","टीकाकरण":"vaccination","प्रतिजैविक":"antibiotic","डीएनए":"dna","आरएनए":"rna","प्रतिकृतियन":"replication","अनुलेखन":"transcription",
+  "अनुवादन":"translation","जैव प्रौद्योगिकी":"biotechnology","पुनर्योगज":"recombinant","क्लोनिंग":"cloning","हरितलवक":"chloroplast",
+  "माइटोकॉन्ड्रिया":"mitochondria","केंद्रक":"nucleus","कोशिका भित्ति":"cell wall","कोशिका झिल्ली":"cell membrane","झिल्ली":"membrane",
+  "रंध्र":"stomata","वाष्पोत्सर्जन":"transpiration","जाइलम":"xylem","फ्लोएम":"phloem","पुष्प":"flower","फूल":"flower","बीज":"seed","फल":"fruit",
+  "जड़":"root","तना":"stem","पत्ती":"leaf","पत्तियाँ":"leaf","पत्ता":"leaf","नेफ्रॉन":"nephron","न्यूरॉन":"neuron","अग्न्याशय":"pancreas","यकृत":"liver",
+  "आमाशय":"stomach","आंत":"intestine","पित्त":"bile","मलेरिया":"malaria","कैंसर":"cancer","एड्स":"aids","वृद्धि":"growth",
+  /* maths */
+  "बहुपद":"polynomial","द्विघात":"quadratic","रैखिक":"linear","चर":"variable","रैखिक समीकरण":"linear equation","द्विघात समीकरण":"quadratic equation",
+  "समांतर श्रेढ़ी":"arithmetic progression","समांतर श्रेणी":"arithmetic progression","श्रेढ़ी":"progression","त्रिभुज":"triangle","समरूप":"similar",
+  "सर्वांगसम":"congruent","वृत्त":"circle","स्पर्श रेखा":"tangent","स्पर्शरेखा":"tangent","जीवा":"chord","त्रिज्या":"radius","व्यास":"diameter",
+  "परिधि":"circumference","क्षेत्रफल":"area","आयतन":"volume","पृष्ठीय क्षेत्रफल":"surface area","बेलन":"cylinder","शंकु":"cone","गोला":"sphere",
+  "घन":"cube","घनाभ":"cuboid","निर्देशांक":"coordinate","निर्देशांक ज्यामिति":"coordinate geometry","दूरी":"distance","सूत्र":"formula",
+  "दूरी सूत्र":"distance formula","विभाजन सूत्र":"section formula","त्रिकोणमिति":"trigonometry","त्रिकोणमितीय":"trigonometric","ऊंचाई":"height",
+  "प्रायिकता":"probability","सांख्यिकी":"statistics","माध्य":"mean","माध्यक":"median","माध्यिका":"median","वास्तविक संख्या":"real number",
+  "वास्तविक संख्याएं":"real number","संख्या":"number","अपरिमेय":"irrational","परिमेय":"rational","अभाज्य":"prime","गुणनखंड":"factor",
+  "गुणनखंडन":"factorisation","समुच्चय":"set","संबंध":"relation","फलन":"function","प्रतिलोम":"inverse","आव्यूह":"matrix","सारणिक":"determinant",
+  "सांतत्य":"continuity","अवकलनीयता":"differentiability","अवकलज":"derivative","अवकलन":"differentiation","समाकलन":"integration","समाकल":"integral",
+  "अवकल समीकरण":"differential equation","त्रिविमीय ज्यामिति":"three dimensional geometry","रैखिक प्रोग्रामन":"linear programming","क्रमचय":"permutation",
+  "संचय":"combination","द्विपद प्रमेय":"binomial theorem","द्विपद":"binomial","प्रमेय":"theorem","शंकु परिच्छेद":"conic section","परवलय":"parabola",
+  "दीर्घवृत्त":"ellipse","अतिपरवलय":"hyperbola","सम्मिश्र संख्या":"complex number","असमिका":"inequality","अनुक्रम":"sequence",
+  "कोण":"angle","रेखा":"line","समांतर":"parallel","लंब":"perpendicular","पाइथागोरस":"pythagoras","बिंदु":"point","ढाल":"slope",
+  /* economics, commerce */
+  "मांग":"demand","पूर्ति":"supply","आपूर्ति":"supply","मांग की लोच":"elasticity of demand","लोच":"elasticity","उपयोगिता":"utility","उपभोक्ता":"consumer",
+  "उत्पादक":"producer","उत्पादन":"production","उत्पादन फलन":"production function","लागत":"cost","आगम":"revenue","बाजार":"market","कीमत":"price",
+  "मूल्य":"price","प्रतियोगिता":"competition","पूर्ण प्रतियोगिता":"perfect competition","एकाधिकार":"monopoly","राष्ट्रीय आय":"national income",
+  "आय":"income","मुद्रा":"money","बैंक":"bank","केंद्रीय बैंक":"central bank","ऋण":"credit","साख":"credit","बजट":"budget",
+  "भुगतान शेष":"balance of payments","विनिमय दर":"exchange rate","मुद्रास्फीति":"inflation","महंगाई":"inflation","बेरोजगारी":"unemployment",
+  "गरीबी":"poverty","विकास":"development","आर्थिक विकास":"economic development","उदारीकरण":"liberalisation","निजीकरण":"privatisation",
+  "वैश्वीकरण":"globalisation","आंकड़े":"data","आंकड़ों":"data","सहसंबंध":"correlation","सूचकांक":"index number","केंद्रीय प्रवृत्ति":"central tendency",
+  "लेखांकन":"accounting","लेखा":"account","खाता":"account","रोजनामचा":"journal","खाताबही":"ledger","तलपट":"trial balance","ह्रास":"depreciation",
+  "मूल्यह्रास":"depreciation","साझेदारी":"partnership","साझेदार":"partner","ख्याति":"goodwill","ऋणपत्र":"debenture","रोकड़ बही":"cash book",
+  "बैंक समाधान विवरण":"bank reconciliation statement","लाभ":"profit","हानि":"loss","पूंजी":"capital","संपत्ति":"asset","परिसंपत्ति":"asset",
+  "देयता":"liability","दायित्व":"liability","प्रबंधन":"management","प्रबंध":"management","नियोजन":"planning","संगठन":"organising",
+  "नियुक्तिकरण":"staffing","निर्देशन":"directing","नियंत्रण":"controlling","विपणन":"marketing","उपभोक्ता संरक्षण":"consumer protection",
+  "व्यवसाय":"business","उद्यमिता":"entrepreneurship","कंपनी":"company","वित्तीय विवरण":"financial statements","नकद प्रवाह विवरण":"cash flow statement",
+  /* history, political science, geography, psychology, sociology */
+  "लोकतंत्र":"democracy","संविधान":"constitution","मौलिक अधिकार":"fundamental rights","अधिकार":"rights","कर्तव्य":"duties","न्यायपालिका":"judiciary",
+  "विधायिका":"legislature","कार्यपालिका":"executive","संसद":"parliament","चुनाव":"election","निर्वाचन":"election","संघवाद":"federalism",
+  "धर्मनिरपेक्षता":"secularism","राष्ट्रवाद":"nationalism","स्वतंत्रता":"freedom","समानता":"equality","न्याय":"justice","नागरिकता":"citizenship",
+  "शीत युद्ध":"cold war","गुटनिरपेक्ष":"non aligned","संयुक्त राष्ट्र":"united nations","क्रांति":"revolution","फ्रांसीसी क्रांति":"french revolution",
+  "औद्योगिक क्रांति":"industrial revolution","उपनिवेशवाद":"colonialism","उपनिवेश":"colony","राष्ट्रीय आंदोलन":"national movement","आंदोलन":"movement",
+  "विद्रोह":"revolt","हड़प्पा":"harappan","सभ्यता":"civilisation","मुगल":"mughal","विजयनगर":"vijayanagara","भक्ति":"bhakti","सूफी":"sufi",
+  "विभाजन":"partition","जनसंख्या":"population","प्रवास":"migration","जलवायु":"climate","मौसम":"weather","मानसून":"monsoon","मृदा":"soil",
+  "मिट्टी":"soil","वन":"forest","जंगल":"forest","वन्यजीव":"wildlife","जल":"water","पानी":"water","संसाधन":"resource","उद्योग":"industry",
+  "कृषि":"agriculture","खेती":"agriculture","परिवहन":"transport","संचार":"communication","व्यापार":"trade","मानचित्र":"map","नक्शा":"map",
+  "अक्षांश":"latitude","देशांतर":"longitude","भूकंप":"earthquake","ज्वालामुखी":"volcano","महासागर":"ocean","चट्टान":"rock","शैल":"rock",
+  "पर्वत":"mountain","नदी":"river","मनोविज्ञान":"psychology","बुद्धि":"intelligence","व्यक्तित्व":"personality","तनाव":"stress",
+  "मनोवैज्ञानिक विकार":"psychological disorder","चिकित्सा":"therapy","अभिवृत्ति":"attitude","समाजशास्त्र":"sociology","समाज":"society","जाति व्यवस्था":"caste system","भारत":"india","भारतीय":"indian","चीन":"china","अमेरिका":"america","रूस":"russia",
+  "पाकिस्तान":"pakistan","जापान":"japan","ब्रिटेन":"britain","फ्रांस":"france","यूरोप":"europe","गांधी":"gandhi","नेहरू":"nehru","अंबेडकर":"ambedkar","अकबर":"akbar",
+  "परिवार":"family","जनजाति":"tribe","आदिवासी":"tribal","महिला":"women","सामाजिक":"social","आर्थिक":"economic","राजनीतिक":"political",
+  /* English */
+  "व्याकरण":"grammar","निबंध":"essay","पत्र":"letter","विज्ञापन":"advertisement","भाषण":"speech","वाद विवाद":"debate",
+  "कविता":"poem","कहानी":"story","सारांश":"summary","लेखक":"author","कवि":"poet",
+  /* English words as Hindi speech is often written */
+  "फोटोसिंथेसिस":"photosynthesis","रेजिस्टेंस":"resistance","करंट":"current","वोल्टेज":"voltage","मैग्नेट":"magnet","मैग्नेटिक":"magnetic",
+  "फील्ड":"field","फोर्स":"force","एनर्जी":"energy","पावर":"power","मोमेंटम":"momentum","एक्सीलरेशन":"acceleration","वेलोसिटी":"velocity",
+  "ग्रेविटी":"gravity","ग्रेविटेशन":"gravitation","थ्योरम":"theorem","फार्मूला":"formula","फॉर्मूला":"formula","इक्वेशन":"equation",
+  "डेरिवेटिव":"derivative","इंटीग्रेशन":"integration","मैट्रिक्स":"matrix","डिटरमिनेंट":"determinant","प्रोबेबिलिटी":"probability",
+  "पॉलिनोमियल":"polynomial","ट्रायंगल":"triangle","सर्कल":"circle","एसिड":"acid","सॉल्ट":"salt","मेटल":"metal","रिएक्शन":"reaction",
+  "एलिमेंट":"element","कंपाउंड":"compound","मॉलिक्यूल":"molecule","एटम":"atom","सेल":"cell","टिशू":"tissue","हार्ट":"heart","किडनी":"kidney",
+  "ब्रेन":"brain","डिमांड":"demand","सप्लाई":"supply","इलास्टिसिटी":"elasticity","मार्केट":"market","इन्फ्लेशन":"inflation","अकाउंट":"account",
+  "अकाउंटिंग":"accounting","लेजर":"ledger","जर्नल":"journal","डेप्रिसिएशन":"depreciation","पार्टनरशिप":"partnership","गुडविल":"goodwill",
+  "डिबेंचर":"debenture","मैनेजमेंट":"management","मार्केटिंग":"marketing","कॉन्स्टिट्यूशन":"constitution","डेमोक्रेसी":"democracy",
+  "फेडरलिज्म":"federalism","सेकुलरिज्म":"secularism","नेशनलिज्म":"nationalism","क्लाइमेट":"climate","रिवॉल्यूशन":"revolution","ग्रामर":"grammar",
+  "टेंस":"tense","पोएम":"poem","चैप्टर":"chapter","न्यूट्रल":"neutral","रिफ्लेक्शन":"reflection","रिफ्रैक्शन":"refraction","मिरर":"mirror"
+};
+var DF_HI=new Map(Object.entries(DF_HI_RAW).map(([k,v])=>[k.split(/\s+/).map(dfHiNorm).join(" "),v]));
+var DFR_C={"क":"k","ख":"kh","ग":"g","घ":"gh","ङ":"n","च":"ch","छ":"chh","ज":"j","झ":"jh","ञ":"n","ट":"t","ठ":"th","ड":"d","ढ":"dh","ण":"n","त":"t",
+  "थ":"th","द":"d","ध":"dh","न":"n","प":"p","फ":"ph","ब":"b","भ":"bh","म":"m","य":"y","र":"r","ल":"l","ळ":"l","व":"v","श":"sh","ष":"sh","स":"s","ह":"h"},
+  DFR_N={"क":"q","ख":"kh","ग":"g","ज":"z","ड":"r","ढ":"rh","फ":"f"},
+  DFR_V={"अ":"a","आ":"aa","इ":"i","ई":"i","उ":"u","ऊ":"u","ऋ":"ri","ए":"e","ऐ":"ai","ओ":"o","औ":"au","ऑ":"o","ऍ":"e"},
+  DFR_M={"\u093E":"a","\u093F":"i","\u0940":"i","\u0941":"u","\u0942":"u","\u0943":"ri","\u0947":"e","\u0948":"ai","\u094B":"o","\u094C":"au","\u0949":"o","\u0945":"e"};
+/* a Hindi word written in Roman letters, the way Hinglish is usually typed (the last silent "a" is dropped) */
+function dfHiRoman(w){w=String(w||"").normalize("NFC");let out="",i=0,inh=false;
+  while(i<w.length){const c=w[i];inh=false;
+    if(DFR_C[c]){let r=DFR_C[c];i++;if(w[i]==="\u093C"){r=DFR_N[c]||r;i++}
+      if(DFR_M[w[i]]){r+=DFR_M[w[i]];i++}else if(w[i]==="\u094D"){i++}else{r+="a";inh=true}out+=r;continue}
+    if(DFR_V[c]){out+=DFR_V[c];i++;continue}
+    if(c==="\u0902"||c==="\u0901"){out+="n";i++;continue}
+    if(c==="\u0903"){out+="h";i++;continue}
+    const dg="०१२३४५६७८९".indexOf(c);if(dg>=0){out+=String(dg);i++;continue}
+    i++}
+  if(inh&&out.length>2)out=out.slice(0,-1);return out}
+var DF_HI_SUF=["ियों","ियां","ाओं","ओं","ों","ें","ाएं","एं","ी","े","ा"];
+function dfHiLook(w){if(DF_HI.has(w))return DF_HI.get(w);for(const s of DF_HI_SUF){if(w.length>s.length+1&&w.endsWith(s)){const b=w.slice(0,-s.length);
+  for(const t of [b,b+"ा",b+"ी"])if(DF_HI.has(t))return DF_HI.get(t)}}return null}
+/* turn every Hindi (Devanagari) part of a doubt into English study words or Hinglish; other text is left as it is */
+function dfDeva(t){t=String(t==null?"":t);if(!/[\u0900-\u097F]/.test(t))return t;
+  return t.replace(/[\u0900-\u097F]+(?:[\s\-]+[\u0900-\u097F]+)*/g,run=>{const raw=run.split(/[\s\-\u0964\u0965]+/).filter(Boolean),nm=raw.map(dfHiNorm),out=[];
+    for(let i=0;i<nm.length;){let hit=false;
+      for(let L=Math.min(3,nm.length-i);L>=2;L--){const k=nm.slice(i,i+L).join(" ");if(DF_HI.has(k)){out.push(DF_HI.get(k));i+=L;hit=true;break}}
+      if(hit)continue;const w=nm[i],m=dfHiLook(w);
+      if(m)out.push(m);else if(!DF_HI_STOP.has(w)){const r=dfHiRoman(raw[i]);if(r)out.push(r)}i++}
+    return " "+out.join(" ")+" "})}
+/* the 🎤 button: the browser's own speech recognition (Chrome, Edge, Android, Safari); hidden where it does not exist */
+var DFV={rec:null,on:false,skip:null,lang:(()=>{try{return store.get("bph_dfmic","en-IN")==="hi-IN"?"hi-IN":"en-IN"}catch(e){return "en-IN"}})(),tmo:0,err:"",fin:"",tmp:""};
+try{BK_LOCAL.add("bph_dfmic")}catch(e){}
+function dfvAPI(){return window.SpeechRecognition||window.webkitSpeechRecognition||null}
+function dfvBtn(){return DFV.on?`<span class="dfdot" aria-hidden="true"></span> Listening… tap to stop`:"🎤 Speak your doubt"}
+function dfvUI(){if(!dfvAPI())return "";const hi=DFV.lang==="hi-IN";
+  return `<div class="dfvoice"><button type="button" class="btn ghost dfmic${DFV.on?" on":""}" data-dfmic="1" aria-pressed="${DFV.on}">${dfvBtn()}</button><span class="note dflab" aria-hidden="true">Speak in</span><span class="dflang" role="group" aria-label="Language you will speak in"><button type="button" class="gsc" data-dfml="en-IN" aria-pressed="${!hi}">English / Hinglish</button><button type="button" class="gsc" data-dfml="hi-IN" aria-pressed="${hi}" lang="hi">हिंदी</button></span></div><p class="note dfvmsg" id="dfvMsg" role="status"></p>`}
+function dfvMsg(t){const m=document.getElementById("dfvMsg");if(m)m.textContent=t||""}
+function dfvPaint(){document.querySelectorAll("[data-dfmic]").forEach(b=>{b.innerHTML=dfvBtn();b.setAttribute("aria-pressed",String(DFV.on));b.classList.toggle("on",DFV.on)})}
+function dfvErr(x){return x==="not-allowed"||x==="service-not-allowed"?"The microphone is blocked for this site. Allow it in your browser's site settings (tap 🔒 next to the address), or type your doubt."
+  :x==="network"?"Voice needs internet (your browser's speech service does the listening). Type your doubt instead: typed search works offline too."
+  :x==="audio-capture"?"No microphone was found. Please type your doubt."
+  :x==="language-not-supported"?"Hindi voice isn't available in this browser. Try English / Hinglish, or type your doubt."
+  :x==="aborted"?"Stopped."
+  :"Didn't hear anything. Tap 🎤 and speak again, or type your doubt."}
+function dfvStop(){try{DFV.rec&&DFV.rec.stop()}catch(e){}}
+/* stop without searching (leaving the page, switching the language) */
+function dfvCancel(note){if(!DFV.rec&&!DFV.on)return;DFV.skip=note==null?"":String(note);try{DFV.rec&&DFV.rec.abort()}catch(e){try{DFV.rec&&DFV.rec.stop()}catch(e2){}}}
+function dfvStart(){const R=dfvAPI();if(!R)return;if(DFV.on||DFV.rec){dfvStop();return}
+  if(navigator.onLine===false){dfvMsg(dfvErr("network"));return}
+  let r;try{r=new R()}catch(e){dfvMsg("Voice input could not start in this browser. Please type your doubt.");return}
+  DFV.rec=r;DFV.err="";DFV.fin="";DFV.tmp="";DFV.skip=null;
+  try{r.lang=DFV.lang;r.interimResults=true;r.continuous=false;r.maxAlternatives=1}catch(e){}
+  r.onstart=()=>{DFV.on=true;dfvPaint();dfvMsg(DFV.lang==="hi-IN"?"Listening… speak your doubt in Hindi.":"Listening… speak your doubt.");tlSay("Listening");clearTimeout(DFV.tmo);DFV.tmo=setTimeout(()=>{try{r.stop()}catch(e){}},15000)};
+  r.onresult=e=>{let fin="",tmp="";const L=e&&e.results?e.results:[];for(let i=0;i<L.length;i++){const x=L[i],t=x&&x[0]?String(x[0].transcript||""):"";if(x.isFinal)fin+=t;else tmp+=t}
+    DFV.fin=fin;DFV.tmp=tmp;const box=document.getElementById("dfIn");if(box)box.value=(fin+tmp).replace(/\s+/g," ").trim()};
+  r.onerror=e=>{DFV.err=(e&&e.error)||"error"};
+  r.onend=()=>{clearTimeout(DFV.tmo);DFV.on=false;DFV.rec=null;dfvPaint();if(DFV.skip!=null){dfvMsg(DFV.skip);DFV.skip=null;return}const t=(DFV.fin||DFV.tmp||"").replace(/\s+/g," ").trim();
+    if(t&&DFV.err!=="aborted"){const w=[...new Set(dfToks(t))];dfvMsg(`You said: “${t}”${w.length&&/[\u0900-\u097F]/.test(t)?` · searched for: ${w.join(", ")}`:""}`);dfRun(t);return}
+    dfvMsg(dfvErr(DFV.err))};
+  try{r.start()}catch(e){DFV.rec=null;DFV.on=false;dfvPaint();dfvMsg("Voice input could not start. Please try again, or type your doubt.")}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-dfmic],[data-dfml]");if(!b)return;
+  if(b.dataset.dfmic){dfvStart();return}
+  DFV.lang=b.dataset.dfml==="hi-IN"?"hi-IN":"en-IN";try{store.set("bph_dfmic",DFV.lang)}catch(err){}
+  document.querySelectorAll("[data-dfml]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.dfml===DFV.lang)));
+  const m=DFV.lang==="hi-IN"?"Voice language: Hindi (हिंदी). Tap 🎤 to speak.":"Voice language: English / Hinglish. Tap 🎤 to speak.";if(DFV.on||DFV.rec)dfvCancel(m);else dfvMsg(m)});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&(DFV.on||DFV.rec))dfvCancel("Stopped listening.")});
+
+/* ===== 2. Simple notes: Print / Save as PDF ===== */
+function snPrintBtn(){return `<button type="button" class="btn ghost small" data-snprint="1">🖨 Print / Save as PDF</button>`}
+function snPrintBox(card){const sn=card&&card.querySelector(".sn");if(!sn)return null;
+  const key=String(card.id||"").replace(/^[a-z]+-/,""),s=key.split("~")[0],sub=SUBJ[s]?SUBJ[s].name:"",
+    nm=((card.querySelector("h2")||{}).textContent||"Simple notes").replace(/:\s*simple notes\s*$/i,"").trim(),c=sn.cloneNode(true);
+  c.querySelectorAll("details").forEach(d=>d.setAttribute("open",""));
+  c.querySelectorAll("button,input,select,textarea,.fzhint,[hidden]").forEach(e=>e.remove());
+  c.querySelectorAll("[role],[tabindex],[id],[aria-label]").forEach(e=>{["role","tabindex","id","aria-label"].forEach(a=>e.removeAttribute(a))});
+  c.querySelectorAll(".ttsread").forEach(e=>e.classList.remove("ttsread"));
+  let col="";try{col=getComputedStyle(card).getPropertyValue("--c").trim()}catch(e){}
+  const box=document.createElement("div");box.id="snPrint";box.className="snprint";box.setAttribute("aria-hidden","true");if(SUBJ[s])box.style.setProperty("--c",/^(#|rgb)/.test(col)?`color-mix(in srgb,${col} 72%,#000)`:C(s));
+  box.innerHTML=`<header class="snph"><p class="snpb">Class 9–12 Study Hub</p><h1>${escH(nm)}</h1><p class="snps">${escH(CLSNAME())}${sub?" · "+escH(sub):""} · Simple notes</p></header>`;
+  box.appendChild(c);
+  box.insertAdjacentHTML("beforeend",`<footer class="snpf">class12-prep-hub.vercel.app · Notes in easy words. Diagrams are simplified. Printed ${new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}.</footer>`);
+  return {box,nm,col}}
+function snCSS(){let out="";try{for(const sh of document.styleSheets){let rs;try{rs=sh.cssRules}catch(e){continue}if(!rs)continue;
+  for(const r of rs){const sel=r.selectorText||"";if(r.type===1&&/\.(sn|snp\w*|dg\w*|m(?:th|fr|nu|de|sl|rt|rd|x))\b|\.sn[a-z]/.test(sel)&&!/html\[data-tsz\]/.test(sel))out+=r.cssText+"\n"}}}catch(e){}return out}
+/* phones and in-app browsers without printing: a printable copy of the notes (with the diagrams) is downloaded instead */
+function snDownload(P){const col=P.col||"#2563eb",
+  css=`:root{--ink:#111;--muted:#444;--line:#bbb;--surface:#fff;--surface-2:#f5f5f7;--bg:#fff;--hl:#2563eb;--display:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--c:color-mix(in srgb,${col} 78%,#000)}
+body{font:15px/1.6 var(--body);color:var(--ink);background:#fff;max-width:820px;margin:20px auto;padding:0 16px}.snph h1{font:800 24px/1.25 var(--display);margin:2px 0 4px}.snpb{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#555}.snps{margin:0 0 10px;color:#444}.snpf{margin-top:18px;padding-top:8px;border-top:1px solid #bbb;font-size:12px;color:#555}
+.sn{max-width:none}.sn .snfig .dgfig svg{min-width:0!important}@media print{body{margin:0;max-width:none}}`,
+  html='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escH(P.nm)+' – simple notes</title><style>'+css+snCSS()+'</style></head><body>'+P.box.innerHTML+'<script>addEventListener("load",function(){setTimeout(function(){try{print()}catch(e){}},600)})<\/script></body></html>',
+  fname=(P.nm.replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"")||"chapter")+"-simple-notes.html";
+  const ns=typeof DLNS!=="undefined"&&DLNS;
+  saveFile(fname,html,"text/html").then(ok=>alertBox(ok?(ns?"Printable notes saved. Open the file in Chrome: the print screen opens by itself. Choose 'Save as PDF'.":"Printing doesn't open here, so a printable copy of these notes was downloaded. Open it from Downloads in Chrome: the print screen opens by itself. Choose 'Save as PDF'."):"Printing is blocked here. Open the site in Chrome (not inside WhatsApp) and try again."))}
+function snPrintEnd(){document.body.classList.remove("snprinting");const b=document.getElementById("snPrint");if(b)b.remove()}
+function snPrint(btn){const card=btn&&btn.closest(".sncard"),P=snPrintBox(card);if(!P)return;snPrintEnd();
+  document.body.appendChild(P.box);document.body.classList.add("snprinting");
+  let fired=false;const on=()=>{fired=true},after=()=>{window.removeEventListener("afterprint",after);snPrintEnd()};
+  window.addEventListener("beforeprint",on,{once:true});window.addEventListener("afterprint",after);
+  try{window.print()}catch(e){}
+  setTimeout(()=>{window.removeEventListener("beforeprint",on);if(fired){setTimeout(after,60000);return}
+    window.removeEventListener("afterprint",after);snPrintEnd();snDownload(P)},1200)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-snprint]");if(!b)return;e.preventDefault();snPrint(b)});
+
+/* ===== 3. App shortcuts (manifest): ./#daily opens today's practice set ===== */
+function p2Alias(id){if(id==="daily")return (typeof MODE!=="undefined"&&MODE!=="board")?"xdaily":"quiz";return id}
+
+/* ===== 4. Weekly report photo (like the result card) ===== */
+function wkData(){const D=stDays(7),P=stDays(14).slice(0,7),by={};
+  const sum=(L,acc)=>{let t=0;L.forEach(x=>{const r=TIMEST[x.k];if(r&&r.s&&typeof r.s==="object")Object.entries(r.s).forEach(([k,v])=>{if(typeof v!=="number"||!(v>0))return;if(acc)acc[k]=(acc[k]||0)+v;t+=v})});return t};
+  const tot=sum(D,by),prev=sum(P,null);let qn=0,qc=0,xp=0,steps=0,rnd=0;
+  D.forEach(x=>{const q=qlog[x.k];if(q){qn+=q.n||0;qc+=q.c||0}const d=XP9&&XP9.d&&XP9.d[x.k];if(d){xp+=d.xp||0;steps+=d.step||0;rnd+=d.rnd||0}});
+  const wk=Date.now()-7*864e5;let md=0;try{Object.values(MEDAL||{}).forEach(v=>{if(v&&typeof v==="object"&&v.at>=wk&&v.l>=1&&v.l<=3)md++})}catch(e){}
+  const g=GOALM(),days=D.map(x=>({k:x.k,d:x.d,m:minOf(timeOn(x.k))})),met=days.filter(x=>x.m>=g).length,
+    subs=Object.entries(by).filter(([k,v])=>k!=="_"&&SUBJ[k]&&v>=60).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>({k,n:SUBJ[k].name,m:minOf(v)}));
+  let st=0;try{st=streak()}catch(e){}
+  return {days,tot:minOf(tot),prev:minOf(prev),qn,qc,xp,steps,rnd,md,g,met,subs,st,any:tot>=60||qn>0||xp>0||steps>0||rnd>0}}
+function wkCol(k){let c="";try{c=getComputedStyle(document.documentElement).getPropertyValue("--"+k).trim()}catch(e){}
+  let m=/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(c);if(!m)return "#22E1FF";let h=m[1];if(h.length===3)h=h.split("").map(z=>z+z).join("");
+  let r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);const L=(0.2126*r+0.7152*g+0.0722*b)/255;
+  if(L<0.55){const f=Math.min(0.6,0.55-L+0.25);r=Math.round(r+(255-r)*f);g=Math.round(g+(255-g)*f);b=Math.round(b+(255-b)*f)}return `rgb(${r},${g},${b})`}
+async function wkDraw(Wd,noLogo){const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
+  await rcFonts();const DF2="'Space Grotesk','Bricolage Grotesque','Segoe UI',system-ui,sans-serif",BF="Figtree,'Segoe UI',system-ui,sans-serif";
+  x.fillStyle="#04060F";x.fillRect(0,0,W,H);
+  let g=x.createRadialGradient(170,140,0,170,140,760);g.addColorStop(0,"rgba(34,225,255,.30)");g.addColorStop(1,"rgba(34,225,255,0)");x.fillStyle=g;x.fillRect(0,0,W,H);
+  g=x.createRadialGradient(930,1220,0,930,1220,820);g.addColorStop(0,"rgba(168,85,247,.32)");g.addColorStop(1,"rgba(168,85,247,0)");x.fillStyle=g;x.fillRect(0,0,W,H);
+  rcRound(x,56,56,W-112,H-112,44);x.fillStyle="rgba(255,255,255,.045)";x.fill();x.lineWidth=2;x.strokeStyle="rgba(255,255,255,.12)";x.stroke();
+  const logo=noLogo?null:await rcLogo();if(logo)x.drawImage(logo,108,104,92,92);
+  const tx=logo?222:108,fd=d=>d.toLocaleDateString("en-IN",{day:"numeric",month:"short"});x.textBaseline="alphabetic";x.textAlign="left";
+  x.fillStyle="#FFFFFF";x.font=`700 40px ${DF2}`;x.fillText("Class 9–12 Study Hub",tx,146);
+  x.fillStyle="rgba(255,255,255,.62)";x.font=`500 27px ${BF}`;x.fillText(`My study week · ${fd(Wd.days[0].d)} – ${fd(Wd.days[6].d)}`,tx,186);
+  /* total time and change from last week */
+  x.fillStyle="#22E1FF";x.font=`700 26px ${BF}`;x.fillText("LAST 7 DAYS",108,268);
+  x.fillStyle="#FFFFFF";x.font=`700 104px ${DF2}`;x.fillText(hmShort(Wd.tot),102,372);
+  x.fillStyle="rgba(255,255,255,.78)";x.font=`600 30px ${BF}`;x.fillText("studied in the app",108,418);
+  const dm=Wd.tot-Wd.prev;let dl,dc;
+  if(Wd.prev===0)dl=Wd.tot>0?"A great start!":"",dc="#22E1FF";else if(dm>0)dl=`▲ ${hmShort(dm)} more than last week`,dc="#4ADE80";else if(dm<0)dl=`▼ ${hmShort(-dm)} less than last week`,dc="#FBBF24";else dl="Same as last week",dc="rgba(255,255,255,.78)";
+  if(dl){x.fillStyle=dc;x.font=`700 30px ${BF}`;x.fillText(dl,108,464)}
+  /* goal ring: days the daily goal was met */
+  const rx=W-206,ry=350,R=84;x.lineCap="round";x.lineWidth=24;x.strokeStyle="rgba(255,255,255,.10)";x.beginPath();x.arc(rx,ry,R,0,Math.PI*2);x.stroke();
+  if(Wd.met>0){g=x.createLinearGradient(rx-R,ry-R,rx+R,ry+R);g.addColorStop(0,"#22E1FF");g.addColorStop(1,"#A855F7");x.strokeStyle=g;x.beginPath();x.arc(rx,ry,R,-Math.PI/2,-Math.PI/2+Math.PI*2*Wd.met/7);x.stroke()}
+  x.textAlign="center";x.fillStyle="#FFFFFF";x.font=`700 54px ${DF2}`;x.fillText(`${Wd.met}/7`,rx,ry+18);
+  x.fillStyle="rgba(255,255,255,.72)";x.font=`600 24px ${BF}`;x.fillText(`days goal met (${hmShort(Wd.g)})`,rx,ry+R+50);
+  /* bars: study time each day, dashed line = daily goal */
+  const L0=108,CW=W-216,top=566,bot=726,gap=22,bw=Math.floor((CW-6*gap)/7),mx=Math.max(Wd.g,...Wd.days.map(d=>d.m),1);
+  x.textAlign="left";x.fillStyle="rgba(255,255,255,.85)";x.font=`700 26px ${BF}`;x.fillText("Study time each day",L0,528);
+  x.textAlign="right";x.fillStyle="rgba(255,255,255,.6)";x.font=`500 22px ${BF}`;x.fillText(`dashed line = goal ${hmShort(Wd.g)}`,L0+CW,528);
+  Wd.days.forEach((d,i)=>{const bx=L0+i*(bw+gap),h=Math.round((bot-top)*d.m/mx);
+    rcRound(x,bx,top,bw,bot-top,14);x.fillStyle="rgba(255,255,255,.06)";x.fill()});
+  const gy=Math.round(bot-(bot-top)*Wd.g/mx);x.setLineDash([12,9]);x.strokeStyle="rgba(255,255,255,.55)";x.lineWidth=2;x.beginPath();x.moveTo(L0-6,gy);x.lineTo(L0+CW+6,gy);x.stroke();x.setLineDash([]);
+  Wd.days.forEach((d,i)=>{const bx=L0+i*(bw+gap),h=Math.round((bot-top)*d.m/mx);
+    if(h>0){const hh=Math.max(h,10);g=x.createLinearGradient(0,bot-hh,0,bot);g.addColorStop(0,d.m>=Wd.g?"#22E1FF":"rgba(34,225,255,.75)");g.addColorStop(1,d.m>=Wd.g?"#A855F7":"rgba(168,85,247,.6)");
+      rcRound(x,bx,bot-hh,bw,hh,Math.min(14,hh/2));x.fillStyle=g;x.fill();
+      x.textAlign="center";x.fillStyle="#FFFFFF";x.font=`700 21px ${BF}`;x.fillText(hmShort(d.m),bx+bw/2,Math.max(top-8,bot-hh-10))}
+    x.textAlign="center";x.fillStyle=i===6?"#22E1FF":"rgba(255,255,255,.7)";x.font=`${i===6?700:600} 22px ${BF}`;
+    x.fillText(i===6?"Today":d.d.toLocaleDateString("en-IN",{weekday:"short"}),bx+bw/2,bot+34)});
+  /* tiles */
+  const acc=Wd.qn?Math.round(Wd.qc*100/Wd.qn)+"%":"–",T=[[Wd.qn.toLocaleString("en-IN"),Wd.qn===1?"question answered":"questions answered"],[acc,"answers right"],[Wd.xp.toLocaleString("en-IN"),"XP earned"],
+    [String(Wd.st),"day streak"],[String(Wd.steps),Wd.steps===1?"course step":"course steps"],[String(Wd.md),Wd.md===1?"new medal":"new medals"]],tw=Math.floor((CW-2*20)/3),th=92;
+  T.forEach(([v,l],i)=>{const c=i%3,r=Math.floor(i/3),X=L0+c*(tw+20),Y=794+r*(th+16);rcRound(x,X,Y,tw,th,18);x.fillStyle="rgba(255,255,255,.06)";x.fill();x.strokeStyle="rgba(255,255,255,.10)";x.lineWidth=2;x.stroke();
+    x.textAlign="left";x.fillStyle="#FFFFFF";x.font=`700 40px ${DF2}`;x.fillText(v,X+22,Y+48);x.fillStyle="rgba(255,255,255,.66)";x.font=`500 21px ${BF}`;x.fillText(rcWrap(x,l,tw-44,1)[0],X+22,Y+78)});
+  /* top subjects */
+  let y=1046;
+  if(Wd.subs.length){x.textAlign="left";x.fillStyle="rgba(255,255,255,.85)";x.font=`700 26px ${BF}`;x.fillText("Top subjects",L0,y);y+=18;const mxs=Wd.subs[0].m||1;
+    Wd.subs.forEach(sb=>{const col=wkCol(sb.k);x.fillStyle=col;x.beginPath();x.arc(L0+10,y+22,9,0,Math.PI*2);x.fill();
+      x.fillStyle="#FFFFFF";x.font=`600 25px ${BF}`;x.textAlign="left";x.fillText(rcWrap(x,sb.n,300,1)[0],L0+32,y+31);
+      const bx=L0+350,bw2=CW-350-130;rcRound(x,bx,y+12,bw2,20,10);x.fillStyle="rgba(255,255,255,.08)";x.fill();rcRound(x,bx,y+12,Math.max(20,Math.round(bw2*sb.m/mxs)),20,10);x.fillStyle=col;x.fill();
+      x.textAlign="right";x.fillStyle="#FFFFFF";x.font=`700 25px ${DF2}`;x.fillText(hmShort(sb.m),L0+CW,y+31);y+=46})}
+  else{x.textAlign="center";x.fillStyle="rgba(255,255,255,.7)";x.font=`600 28px ${BF}`;x.fillText("Every day of study adds up. Keep going!",W/2,1110)}
+  x.textAlign="center";x.fillStyle="rgba(255,255,255,.55)";x.font=`500 26px ${BF}`;x.fillText("Study free: class12-prep-hub.vercel.app",W/2,H-108);x.textAlign="left";
+  return cv}
+function wkBtn(){let W0=null;try{W0=wkData()}catch(e){}if(!W0||!W0.any)return `<p class="note wknote">Your weekly report photo appears here once you study this week.</p>`;
+  return `<div class="row wkrow"><button type="button" class="btn ghost small" data-wkcard="1">📸 Weekly report photo</button><span class="note">A picture of this week's study to share or save.</span></div>`}
+async function wkOpen(from){let Wd=null;try{Wd=wkData()}catch(e){}if(!Wd||!Wd.any)return;rcClose();RC.from=from||document.activeElement;
+  const ov=document.createElement("div");ov.id="rcModal";ov.className="rcmodal";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-labelledby","rcTitle");
+  ov.innerHTML=`<div class="rcbox"><div class="rchead"><h2 id="rcTitle">Your weekly report photo</h2><button type="button" class="gsx" data-rcclose="1" aria-label="Close">✕</button></div><div class="rcimg"><p class="note">Making your photo…</p></div><div class="row rcbtns"></div><p class="note rcnote">Share it only with people you know. The photo shows your study time and scores for the last 7 days, never your name or account.</p></div>`;
+  document.body.appendChild(ov);document.body.classList.add("rcopen");try{ov.querySelector("[data-rcclose]").focus()}catch(e){}
+  let blob=null;try{blob=await rcBlob(await wkDraw(Wd))}catch(e){try{blob=await rcBlob(await wkDraw(Wd,1))}catch(e2){blob=null}}
+  if(!document.body.contains(ov))return;
+  if(!blob){ov.querySelector(".rcimg").innerHTML=`<p class="note">Sorry, this browser could not make the picture.</p>`;return}
+  RC.blob=blob;RC.url=URL.createObjectURL(blob);let share=false;
+  try{const file=new File([blob],"study-hub-week.png",{type:"image/png"});share=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){}
+  const alt=`Weekly report: ${hmShort(Wd.tot)} studied in the last 7 days, daily goal met on ${Wd.met} of 7 days, ${Wd.qn} questions answered.`;
+  ov.querySelector(".rcimg").innerHTML=`<img src="${RC.url}" alt="${escH(alt)}" width="1080" height="1350">`;
+  ov.querySelector(".rcbtns").innerHTML=`${share?`<button type="button" class="btn" data-wkshare="1">📤 Share (WhatsApp…)</button>`:""}<a class="btn ${share?"ghost":""}" href="${RC.url}" download="study-hub-week.png">⬇ Save image</a><button type="button" class="btn ghost" data-rcclose="1">Close</button>`;
+  tlSay("Your weekly report photo is ready")}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-wkcard],[data-wkshare]");if(!b)return;
+  if(b.dataset.wkcard){wkOpen(b);return}
+  if(RC.blob){const file=new File([RC.blob],"study-hub-week.png",{type:"image/png"});try{await navigator.share({files:[file],title:"My study week",text:"My study week on Class 9–12 Study Hub"})}catch(err){}}});
+
+/* ===== 5. Board exam timetable: countdown to every paper + a day-wise plan up to the last paper (Classes 10 and 12, board mode) ===== */
+function uiL(en,hi){return typeof UIL!=="undefined"&&UIL.on?hi:en}
+var BT_SRC="CBSE date sheet for the 2027 Board Examinations, released on 6 Nov 2026 (cbse.gov.in)";
+var BTT={all:false,msg:""},btPlan=store.get("bph_btplan",null),btDone=store.get("bph_btdone",{});
+if(!btDone||typeof btDone!=="object"||Array.isArray(btDone))btDone={};
+if(btPlan&&(typeof btPlan!=="object"||!Array.isArray(btPlan.days)))btPlan=null;
+function btOn(){return typeof MODE!=="undefined"&&MODE==="board"&&BOARDCLS()}
+function btT0(){const t=new Date();t.setHours(0,0,0,0);return t}
+function btDK(base,n){const d=new Date(base);d.setDate(d.getDate()+n);return dateKey(d)}
+function btDiff(a,b){return Math.round((new Date(b+"T00:00:00")-new Date(a+"T00:00:00"))/864e5)}
+function btNice(k,o){try{return new Date(k+"T00:00:00").toLocaleDateString(uiL("en-IN","hi-IN"),o||{weekday:"short",day:"numeric",month:"short"})}catch(e){return k}}
+/* every paper of this class and stream that has a date, in date order */
+function btPapers(){return KEYS.filter(s=>SUBJ[s]&&typeof dates[s]==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(dates[s])).map(s=>({s,d:dates[s],own:dates[s]!==(DEF_DATES[s]||"")}))
+  .sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:KEYS.indexOf(a.s)-KEYS.indexOf(b.s))}
+function btSig(){return btPapers().map(p=>p.s+":"+p.d).join(",")}
+function btGroups(P){const G=[];P.forEach(p=>{const g=G[G.length-1];if(g&&g.d===p.d)g.ss.push(p.s);else G.push({d:p.d,ss:[p.s]})});return G}
+function btNames(ss){return ss.map(s=>SUBJ[s].name).join(" / ")}
+/* items: ["c",subject,chapter,again] chapter · ["m",subject] sample paper · ["f",subject,part] final revision · ["e",subject] the paper */
+function btMake(hours){const t0=btT0(),tk=dateKey(t0),P=btPapers().filter(p=>p.d>=tk);if(!P.length)return null;
+  const G=btGroups(P),perDay=Math.max(1,Math.round(hours/1.5)),days=[],subs=[...new Set(P.map(p=>p.s))];
+  const acc=k=>{const v=att[k];return v&&v[1]>=3?v[0]/v[1]:null},wOf=(s,n)=>{const a=acc(s+"|"+n);return a===null?1:a<0.5?2:a<0.75?1.5:0.6};
+  const n1=btDiff(tk,G[0].d);let cap=0,heavy=false;
+  if(n1>0){const fin=Math.min(2,n1),span=n1-fin,mock=new Set();if(span>=10)for(let i=6;i<span;i+=7)mock.add(i);const study=span-mock.size;
+    const per={};subs.forEach(s=>{per[s]=ALLCH(s).map((n,i)=>({s,i,w:wOf(s,n)}))});
+    const order=[];let left=true;while(left){left=false;subs.forEach(s=>{const q=per[s];if(q&&q.length){order.push(q.shift());left=true}})}
+    const slots=[];order.forEach(x=>{slots.push(x);if(x.w>=1.5)slots.push(Object.assign({},x,{again:1}))});
+    cap=study>0?Math.max(perDay,Math.ceil(slots.length/study)):0;heavy=cap>perDay;let p=0,mk=0;
+    for(let i=0;i<span;i++){const d=btDK(t0,i);
+      if(mock.has(i)){days.push({d,k:"mock",items:[["m",subs[mk%subs.length]]]});mk++;continue}
+      const it=slots.slice(p,p+cap);p+=cap;days.push({d,k:"study",items:it.map(x=>["c",x.s,x.i,x.again?1:0])})}
+    for(let i=span;i<n1;i++)days.push({d:btDK(t0,i),k:"final",items:G[0].ss.map(s=>["f",s,i===n1-1?2:1])})}
+  G.forEach((g,j)=>{days.push({d:g.d,k:"exam",items:g.ss.map(s=>["e",s])});const nx=G[j+1];if(!nx)return;const gap=btDiff(g.d,nx.d)-1;if(gap<1)return;
+    const ch=[];const per=nx.ss.map(s=>ALLCH(s).map((n,i)=>[s,i]));let left=true;while(left){left=false;per.forEach(q=>{if(q.length){ch.push(q.shift());left=true}})}
+    if(gap===1){days.push({d:btDK(new Date(g.d+"T00:00:00"),1),k:"final",items:[...ch.map(([s,i])=>["c",s,i,1]),...nx.ss.map(s=>["f",s,2])]});return}
+    const rd=gap-1,c2=Math.max(1,Math.ceil(ch.length/rd));
+    for(let i=0;i<rd;i++){const it=ch.slice(i*c2,(i+1)*c2);days.push({d:btDK(new Date(g.d+"T00:00:00"),1+i),k:"rev",items:it.length?it.map(([s,i2])=>["c",s,i2,1]):nx.ss.map(s=>["m",s])})}
+    days.push({d:btDK(new Date(g.d+"T00:00:00"),gap),k:"final",items:nx.ss.map(s=>["f",s,2])})});
+  return {v:1,cls:CLS,mode:"board",sig:btSig(),hours,made:Date.now(),cap,heavy,days}}
+function btItem(it,d,j,next){const id=`bt-${d}-${j}`,k=d+"|"+j,ck=btDone[k]?"checked":"",S=SUBJ[it[1]];if(!S)return "";
+  const lab=(txt,sub)=>`<label class="p2item btitem" for="${id}" style="--c:${C(it[1])}"><input type="checkbox" id="${id}" data-bt="${k}" ${ck}> <span>${txt}</span><small>${sub}</small></label>`;
+  if(it[0]==="c"){const n=ALLCH(it[1])[it[2]];return n?lab(`${it[3]?uiL("Revise: ","रिवाइज़: "):""}${escH(n)}`,escH(S.name)):""}
+  if(it[0]==="m")return lab(uiL(`Sample paper: write one full ${escH(S.name)} paper in 3 hours, then check it and note your mistakes`,`सैंपल पेपर: ${escH(S.name)} का एक पूरा पेपर 3 घंटे में लिखें, फिर जाँचें और अपनी गलतियाँ नोट करें`),escH(S.name));
+  if(it[0]==="f")return lab(it[2]===2?uiL(`Last day before ${escH(S.name)}: formula sheet, diagrams, your revision list. Keep the admit card and pens ready. Sleep early.`,`${escH(S.name)} से पहले का आख़िरी दिन: फ़ॉर्मूला शीट, डायग्राम, अपनी रिवीज़न लिस्ट। एडमिट कार्ड और पेन तैयार रखें। जल्दी सोएँ।`):uiL(`Final revision of ${escH(S.name)}: every chapter quickly, then one sample paper`,`${escH(S.name)} का फ़ाइनल रिवीज़न: हर चैप्टर जल्दी से, फिर एक सैंपल पेपर`),escH(S.name));
+  if(it[0]==="e")return `<div class="btexam" style="--c:${C(it[1])}"><b>📝 ${escH(S.name)} ${uiL("paper","पेपर")}</b><span>${uiL(`10:30 am · read the whole paper in the 15-minute reading time first${next?`. After the paper: rest, don't discuss answers, then start ${escH(next)}.`:". This is your last paper. All the best!"}`,`सुबह 10:30 · पहले 15 मिनट के रीडिंग टाइम में पूरा पेपर पढ़ें${next?`। पेपर के बाद: आराम करें, जवाबों पर बहस न करें, फिर ${escH(next)} शुरू करें।`:"। यह आपका आख़िरी पेपर है। शुभकामनाएँ!"}`)}</span></div>`;
+  return ""}
+function btPlanHTML(){const tk=dateKey(btT0()),P=btPlan,G=btGroups(btPapers());
+  const nextOf=d=>{const g=G.find(x=>x.d>d);return g?btNames(g.ss):""};
+  const show=P.days.filter(d=>d.d>=tk||(d.k!=="exam"&&d.items.some((x,j)=>x[0]!=="e"&&!btDone[d.d+"|"+j])));
+  const tot=P.days.reduce((a,d)=>a+d.items.filter(x=>x[0]!=="e").length,0),dn=P.days.reduce((a,d)=>a+d.items.filter((x,j)=>x[0]!=="e"&&btDone[d.d+"|"+j]).length,0),
+    lim=BTT.all?show.length:Math.min(show.length,21),KL={study:"Study",mock:"Mock day",final:"Final revision",rev:"Revision",exam:"Paper day"};
+  return `<div class="card"><div class="row" style="justify-content:space-between"><b class="btprog">${dn} of ${tot} tasks done</b><span class="note" style="margin:0">${P.heavy?uiL(`${P.cap} chapters a day to finish in time. Start with weak and high-marks chapters.`,`समय पर पूरा करने के लिए रोज़ ${P.cap} चैप्टर। कमज़ोर और ज़्यादा अंक वाले चैप्टर से शुरू करें।`):""}</span></div><div class="bar" style="margin-top:6px"><i style="width:${tot?Math.round(dn*100/tot):0}%"></i></div></div>
+  <div class="card"><h2>Day by day</h2><div class="plan2 btplan">${show.slice(0,lim).map(d=>`<div class="p2day btday k-${d.k}${d.d===tk?" today":""}${d.d<tk?" late":""}"><div class="p2d">${d.d===tk?"Today":btNice(d.d)} <span class="bttag">${KL[d.k]||""}</span></div>${d.items.map((x,j)=>btItem(x,d.d,j,d.k==="exam"?nextOf(d.d):"")).join("")}</div>`).join("")}</div>
+  ${show.length>lim?`<div class="row" style="margin-top:10px"><button type="button" class="btn ghost small" data-btall="1">Show all ${show.length} days</button></div>`:""}</div>`}
+function renderBtime(){const box=document.getElementById("btBox");if(!box)return;
+  if(!btOn()){box.innerHTML=`<div class="card"><h2>For Class 10 and 12 board exams</h2><p>${uiL("This timetable is made from the CBSE board exam dates, so it is for Class 10 and Class 12 in board exam mode.","यह टाइमटेबल CBSE बोर्ड परीक्षा की तिथियों से बनता है, इसलिए यह बोर्ड मोड में क्लास 10 और 12 के लिए है।")}</p><div class="row"><button class="btn small" data-go="myplan">My study plan</button><button class="btn ghost small" data-go="${typeof MODE!=="undefined"&&MODE!=="board"?"xhome":"home"}">Home</button></div></div>`;return}
+  const tk=dateKey(btT0()),P=btPapers(),G=btGroups(P),up=G.filter(g=>g.d>=tk),nod=KEYS.filter(s=>SUBJ[s]&&!P.some(p=>p.s===s)),own=P.some(p=>p.own);
+  let h="";
+  if(!P.length)h+=`<div class="card"><h2>No exam dates yet</h2><p>${uiL("Add your paper dates in Exam info, then come back here.","परीक्षा जानकारी में अपने पेपर की तिथियाँ डालें, फिर यहाँ आएँ।")}</p><button class="btn small" data-go="examinfo">Set exam dates</button></div>`;
+  else if(!up.length)h+=`<div class="card btcount"><h2>All your papers are over 🎉</h2><p>${uiL("Well done! Your results come from CBSE. Keep an eye on cbse.gov.in.","शाबाश! आपका रिज़ल्ट CBSE देगा। cbse.gov.in देखते रहें।")}</p></div>`;
+  else{const f=up[0],l=up[up.length-1],df=btDiff(tk,f.d),dl=btDiff(tk,l.d);
+    h+=`<div class="card btcount"><div class="btbig"><b>${df===0?uiL("Today","आज"):df}</b><span>${df===0?uiL(`${escH(btNames(f.ss))} paper today. All the best!`,`आज ${escH(btNames(f.ss))} का पेपर है। शुभकामनाएँ!`):uiL(`day${df===1?"":"s"} to your ${G[0]===f?"first":"next"} paper: <b>${escH(btNames(f.ss))}</b>, ${btNice(f.d,{weekday:"long",day:"numeric",month:"long"})}`,`दिन बाकी, आपके ${G[0]===f?"पहले":"अगले"} पेपर में: <b>${escH(btNames(f.ss))}</b>, ${btNice(f.d,{weekday:"long",day:"numeric",month:"long"})}`)}</span></div>
+    ${up.length>1?`<p class="note" style="margin:8px 0 0">${uiL(`${dl} days to your last paper: <b>${escH(btNames(l.ss))}</b>, ${btNice(l.d,{day:"numeric",month:"long"})}.`,`आख़िरी पेपर में ${dl} दिन: <b>${escH(btNames(l.ss))}</b>, ${btNice(l.d,{day:"numeric",month:"long"})}।`)}</p>`:""}</div>`}
+  if(P.length){h+=`<div class="card"><h2>Your board papers</h2><ol class="btlist">${G.map((g,j)=>{const dd=btDiff(tk,g.d),past=dd<0,nx=G[j+1],gap=nx?btDiff(g.d,nx.d)-1:0,ow=g.ss.some(s=>P.find(p=>p.s===s).own);
+      return `<li class="btrow${past?" done":""}${dd===0?" now":""}" style="--c:${C(g.ss[0])}"><span class="btdate"><b>${btNice(g.d,{day:"numeric"})}</b><small>${btNice(g.d,{month:"short"})}</small></span><span class="btname"><b>${escH(btNames(g.ss))}</b><small>${btNice(g.d,{weekday:"long"})} · ${uiL("10:30 am","सुबह 10:30")}${ow?uiL(" · your date"," · आपकी तारीख़"):""}</small></span><span class="btleft">${past?"Done ✓":dd===0?"Today":dd===1?"Tomorrow":dd+" days"}</span></li>${nx&&gap>0?`<li class="btgap">${gap} day${gap>1?"s":""} to prepare for ${escH(btNames(nx.ss))}</li>`:""}`}).join("")}</ol>
+    ${nod.length?`<p class="note">${uiL("No date set for ","इनकी तारीख़ नहीं डाली गई: ")}${nod.map(s=>escH(SUBJ[s].name)).join(", ")}. <button type="button" class="linkbtn" data-go="examinfo">Add it in Exam info</button></p>`:""}
+    <p class="note btsrc">${uiL(`Dates: ${BT_SRC}. Papers start at 10:30 am.${own?" Dates marked “your date” were changed by you in Exam info.":""} Always check your admit card and cbse.gov.in for any change.${CLS==="10"?" Class 10 also has a second, optional board exam in May; its dates are not out yet, so it is not in this timetable.":""}`,`तिथियाँ: 2027 बोर्ड परीक्षाओं की CBSE डेट शीट, 6 नवंबर 2026 को जारी (cbse.gov.in)। पेपर सुबह 10:30 बजे शुरू होते हैं।${own?" “आपकी तारीख़” वाली तिथियाँ आपने परीक्षा जानकारी में बदली हैं।":""} किसी भी बदलाव के लिए अपना एडमिट कार्ड और cbse.gov.in ज़रूर देखें।${CLS==="10"?" क्लास 10 की मई में एक दूसरी, वैकल्पिक बोर्ड परीक्षा भी है; उसकी तिथियाँ अभी नहीं आईं, इसलिए वह इस टाइमटेबल में नहीं है।":""}`)}</p>
+    <div class="row"><button type="button" class="btn ghost small" data-go="examinfo">Edit dates</button></div></div>`}
+  if(up.length){const valid=btPlan&&btPlan.cls===CLS&&btPlan.mode==="board"&&btPlan.days.length,old=valid&&btPlan.sig!==btSig();
+    h+=`<div class="card"><h2>${valid?"Your day-wise timetable":"Make my day-wise timetable"}</h2><p class="note" style="margin-top:0">${uiL("Up to your first paper: every chapter of your subjects, weak chapters twice, a sample-paper day every week, and the last 2 days for your first paper. Between papers: the free days before each paper go to that subject.","पहले पेपर तक: आपके विषयों का हर चैप्टर, कमज़ोर चैप्टर दो बार, हर हफ़्ते एक सैंपल पेपर का दिन, और आख़िरी 2 दिन पहले पेपर के लिए। पेपरों के बीच: हर पेपर से पहले के खाली दिन उसी विषय के लिए।")}</p>
+    ${old?`<p class="btwarn" role="note">${uiL("Your exam dates or subjects changed after this timetable was made. Rebuild it to use the new dates.","यह टाइमटेबल बनने के बाद आपकी परीक्षा तिथियाँ या विषय बदले हैं। नई तिथियों के लिए इसे दोबारा बनाएँ।")}</p>`:""}
+    <div class="row"><label for="btHrs">Hours a day <select id="btHrs">${[1,2,3,4,5,6,8].map(n=>`<option ${n===(valid?btPlan.hours:3)?"selected":""}>${n}</option>`).join("")}</select></label><button type="button" class="btn small" data-btmake="1">${valid?"Rebuild timetable":"Make timetable"}</button>${valid?`<button type="button" class="btn ghost small" data-btprint="1">🖨 Print / Save as PDF</button>`:""}</div><p class="note" id="btSay" role="status">${escH(BTT.msg)}</p></div>`;
+    if(valid)h+=btPlanHTML();
+    h+=`<div class="card"><h2>Exam day checklist</h2><ul class="btcheck">${uiL(["Night before: admit card, pens, pencil, eraser, scale (geometry box for Maths), a clear water bottle. Check your admit card for what is allowed.","Reach the centre early: the reporting time is on your admit card.","Use the 15-minute reading time to read the whole paper and plan which questions to do first.","Keep the last 10 minutes to check your answers."],["पिछली रात: एडमिट कार्ड, पेन, पेंसिल, रबर, स्केल (मैथ्स के लिए ज्यामिति बॉक्स), पारदर्शी पानी की बोतल। क्या ले जा सकते हैं, यह एडमिट कार्ड पर देखें।","सेंटर जल्दी पहुँचें: पहुँचने का समय एडमिट कार्ड पर लिखा है।","15 मिनट के रीडिंग टाइम में पूरा पेपर पढ़ें और तय करें कि कौन-से प्रश्न पहले करने हैं।","आख़िरी 10 मिनट जवाब जाँचने के लिए रखें।"]).map(t=>`<li>${t}</li>`).join("")}</ul></div>`}
+  box.innerHTML=h;BTT.msg=""}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-btmake],[data-btall],[data-btprint]");if(!b)return;
+  if(b.dataset.btmake){const hr=+((document.getElementById("btHrs")||{}).value||3)||3,p=btMake(hr);if(!p){BTT.msg=uiL("No papers left to plan.","प्लान करने के लिए कोई पेपर बाकी नहीं।");renderBtime();return}
+    btPlan=p;btDone={};store.set("bph_btplan",btPlan);store.set("bph_btdone",btDone);BTT.all=false;BTT.msg=uiL(`Timetable ready: ${p.days.length} days, up to your last paper.`,`टाइमटेबल तैयार: ${p.days.length} दिन, आख़िरी पेपर तक।`);renderBtime();
+    try{const t=document.getElementById("btSay");t&&t.scrollIntoView({block:"center"})}catch(err){}return}
+  if(b.dataset.btall){BTT.all=true;renderBtime();return}
+  if(b.dataset.btprint){BTT.all=true;renderBtime();setTimeout(()=>{try{doPrint()}catch(err){}},50)}});
+document.addEventListener("change",e=>{const k=e.target&&e.target.dataset&&e.target.dataset.bt;if(!k)return;if(e.target.checked)btDone[k]=1;else delete btDone[k];store.set("bph_btdone",btDone);
+  const d=document.querySelector("#btBox .btprog");if(d&&btPlan){const tot=btPlan.days.reduce((a,x)=>a+x.items.filter(y=>y[0]!=="e").length,0),dn=btPlan.days.reduce((a,x)=>a+x.items.filter((y,j)=>y[0]!=="e"&&btDone[x.d+"|"+j]).length,0);
+    d.textContent=`${dn} of ${tot} tasks done`;const bar=d.closest(".card").querySelector(".bar i");if(bar)bar.style.width=(tot?Math.round(dn*100/tot):0)+"%"}});
+
+/* ===== 6. Hindi interface: menus, page names, buttons and labels in Hindi. Notes, questions and answers stay in English.
+   The words come from ui-hi.js (window.UI_HI: exact strings + a few patterns with numbers). Nothing leaves the device. ===== */
+var UIL={on:false,dict:null,re:[],obs:null,loading:false};
+try{UIL.on=store.get("bph_lang","en")==="hi";BK_LOCAL.add("bph_lang")}catch(e){}
+/* study content is never translated */
+var UI_SKIP=".sn,.nsec,.ncols,.nbody,.qt,.qtext,.opt,.qopts,.hingtxt,.dfb,.dfh small,.fsheet,.fbody,.frow,.flash .fq,.flash .fa,.fcard,.ncq,.ans,.expl,.sol,svg,math,script,style,textarea,input,code,pre,.mth,[data-noui],#snPrint,.p2item span,.btitem span,.chname,.toc,.qsrc";
+function uiSetDict(D){if(!D||typeof D!=="object")return false;UIL.dict=D.exact||{};UIL.re=(D.re||[]).map(([p,f,r])=>{try{return [new RegExp(p,f||""),r]}catch(e){return null}}).filter(Boolean);return true}
+function uiT(t){if(!UIL.dict||t==null)return null;const k=String(t).replace(/\s+/g," ").trim();if(!k||!/[A-Za-z]/.test(k))return null;let v=UIL.dict[k];
+  if(v==null)for(const [r,rep] of UIL.re){if(r.test(k)){v=k.replace(r,rep);break}}
+  if(v==null||v===k)return null;const m=String(t).match(/^(\s*)[\s\S]*?(\s*)$/);return (m?m[1]:"")+v+(m?m[2]:"")}
+function uiAttr(e){["aria-label","placeholder","title"].forEach(a=>{const o=e.getAttribute(a);if(!o)return;const v=uiT(o);if(v!=null)e.setAttribute(a,v.trim())})}
+function uiApply(root){if(!UIL.on||!UIL.dict||!root)return;const el=root.nodeType===1?root:root.parentElement;if(!el||(el.closest&&el.closest(UI_SKIP)))return;
+  if(root.nodeType===3){const v=uiT(root.nodeValue);if(v!=null)root.nodeValue=v;return}if(root.nodeType!==1)return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode:n=>n.nodeType===1?(n.matches(UI_SKIP)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_SKIP):NodeFilter.FILTER_ACCEPT}),T=[];let n;
+  while((n=w.nextNode()))T.push(n);T.forEach(t=>{const v=uiT(t.nodeValue);if(v!=null)t.nodeValue=v});
+  if(root.hasAttribute("aria-label")||root.hasAttribute("placeholder")||root.hasAttribute("title"))uiAttr(root);
+  root.querySelectorAll("[aria-label],[placeholder],[title]").forEach(e=>{if(!e.closest(UI_SKIP))uiAttr(e)})}
+function uiObserve(){if(UIL.obs||!window.MutationObserver)return;UIL.obs=new MutationObserver(ms=>{if(!UIL.on||!UIL.dict)return;const R=new Set();
+    ms.forEach(m=>{if(m.type==="childList")m.addedNodes.forEach(x=>R.add(x));else R.add(m.target)});
+    R.forEach(r=>{try{if(r.isConnected)uiApply(r)}catch(e){}});UIL.obs.takeRecords()});
+  UIL.obs.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["aria-label","placeholder","title"]})}
+function uiStart(){if(!UIL.on||!UIL.dict)return;document.documentElement.dataset.ui="hi";uiApply(document.body);uiObserve();try{UIL.obs.takeRecords()}catch(e){}}
+function uiFile(){try{const m=JSON.parse(document.getElementById("datamap").textContent);const r=m.find(x=>/(^|\/)ui-hi\.js$/.test(x[0]));return r?r[0]:"ui-hi.js"}catch(e){return "ui-hi.js"}}
+function uiLoad(cb){if(window.UI_HI&&uiSetDict(window.UI_HI)){cb&&cb(true);return}if(UIL.loading)return;UIL.loading=true;const f=uiFile(),s=document.createElement("script");s.src=f;
+  s.onload=()=>{UIL.loading=false;const ok=uiSetDict(window.UI_HI);try{if(ok&&window.__DATA){__DATA.loaded[f]=1;__DATA.tellSW()}}catch(e){}cb&&cb(ok)};
+  s.onerror=()=>{UIL.loading=false;cb&&cb(false)};document.head.appendChild(s)}
+function uiLangRow(){const hi=UIL.on;return `<div class="uilrow" role="group" aria-label="App language"><span class="note" data-noui>App language · <span lang="hi">ऐप की भाषा</span></span><button type="button" class="gsc" data-uilang="en" aria-pressed="${!hi}" data-noui>English</button><button type="button" class="gsc" data-uilang="hi" aria-pressed="${hi}" lang="hi" data-noui>हिंदी</button></div>`}
+function uiTile(n){const hi=UIL.on;return `<div class="htile uitile" style="--i:${n||4}" role="group" aria-label="App language"><span class="hti">${icon("uilang")}</span><span class="htx" data-noui><b>Language · <span lang="hi">भाषा</span></b><small>${hi?`<span lang="hi">हिंदी: मेनू और बटन हिंदी में</span>`:"English"}</small></span><span class="uibtns"><button type="button" class="gsc" data-uilang="en" aria-pressed="${!hi}" data-noui>English</button><button type="button" class="gsc" data-uilang="hi" aria-pressed="${hi}" lang="hi" data-noui>हिंदी</button></span></div>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-uilang]");if(!b)return;const want=b.dataset.uilang==="hi";if(want===UIL.on)return;
+  if(!want){store.set("bph_lang","en");alertBox("Switching to English…");setTimeout(()=>{try{location.reload()}catch(err){}},300);return}
+  b.disabled=true;uiLoad(ok=>{b.disabled=false;if(!ok){alertBox("Hindi could not load. Check your internet once and try again.");return}
+    UIL.on=true;store.set("bph_lang","hi");document.querySelectorAll("[data-uilang]").forEach(x=>x.setAttribute("aria-pressed",String((x.dataset.uilang==="hi")===UIL.on)));
+    uiStart();try{const sec=document.querySelector(".sec.on");if(sec&&sec.id==="me")renderMe()}catch(err){}alertBox("अब मेनू और बटन हिंदी में हैं। नोट्स और प्रश्न अंग्रेज़ी में ही रहेंगे।")})});
+/* start: the words were loaded before the app (data loader), or are fetched now */
+if(UIL.on){if(window.UI_HI&&uiSetDict(window.UI_HI))uiStart();else uiLoad(ok=>{if(ok)uiStart();else{UIL.on=false}})}
+
 var RUNID=(window.__RUNID=(window.__RUNID||0)+1),INITBOOT=true,
   INITQ=KEYS.map(k=>()=>renderSubject(k)).concat([()=>renderTracker(),()=>renderPYQ(),()=>renderTest(),()=>renderQuiz(),()=>renderImp(),()=>renderBuilder(),()=>renderPapers(),()=>renderExam(),()=>renderMistakes(),()=>renderStats(),()=>renderFocus(),()=>renderFormulas(),()=>renderCorner(),()=>renderPlanner(),()=>renderMock(),()=>renderNotes(),()=>renderNcert(),()=>renderBank(),()=>syncLabels()]);
 function initFlush(){while(INITQ.length){const f=INITQ.shift();try{f()}catch(e){console.error(e)}}}
@@ -3498,6 +4427,6 @@ INITBOOT=false;setTimeout(initDrain,50);
 try{const bt=document.getElementById("fxBoot");if(bt)setTimeout(()=>bt.classList.add("done"),350)}catch(e){}
 document.addEventListener("pointermove",e=>{if(document.documentElement.dataset.skin!=="future"||e.pointerType!=="mouse")return;const el=e.target.closest&&e.target.closest(".card,.qt2,.subcard,.stcard");if(!el)return;const r=el.getBoundingClientRect();el.style.setProperty("--mx",(e.clientX-r.left)+"px");el.style.setProperty("--my",(e.clientY-r.top)+"px")},{passive:true});
 
-;(function(){const ex={go:()=>go,MK:()=>MK,EXSEL:()=>EXSEL,renderAllX:()=>renderAllX,renderMock:()=>renderMock,mockPick:()=>mockPick,mockRows:()=>mockRows,EXAMS:()=>EXAMS,parseNum:()=>parseNum,alertBox:()=>alertBox,STREAM:()=>STREAM,MODE:()=>MODE,KEYS:()=>KEYS,GQ:()=>GQ,BANK:()=>BANK,SUBJ:()=>SUBJ,BANKRAW:()=>BANKRAW,fsData:()=>fsData,ALLCH:()=>ALLCH,modeSubjects:()=>modeSubjects,chTopics:()=>chTopics,chBank:()=>chBank,qTopic:()=>qTopic,JL_M:()=>JL_M,LV:()=>LV,lvPool:()=>lvPool,lvBuild:()=>lvBuild,lvCheck:()=>lvCheck,lvTyped:()=>lvTyped,lvScore:()=>lvScore,lvLevel:()=>lvLevel,lvNums:()=>lvNums,lvIsNum:()=>lvIsNum,lvNumMatch:()=>lvNumMatch,lvStart:()=>lvStart,addMistake:()=>addMistake,lvGenItem:()=>lvGenItem,ntHits:()=>ntHits,fsHits:()=>fsHits,NCST:()=>NCST,FSS:()=>FSS,lvNcOf:()=>lvNcOf,lvNoteItems:()=>lvNoteItems,chNC:()=>chNC,parseNotes:()=>parseNotes,CHAP:()=>CHAP,seededFor:()=>seededFor,GS:()=>GS,gsOpen:()=>gsOpen,gsFind:()=>gsFind,chProg:()=>chProg,course:()=>course,CHS:()=>CHS,renderChapter:()=>renderChapter,resAll:()=>resAll,TRACK:()=>TRACK,trkNext:()=>trkNext,trkPhases:()=>trkPhases,trkHi:()=>trkHi,exDates:()=>exDates,CSC:()=>CSC,CUREX:()=>CUREX,NAV:()=>NAV,SECMAP:()=>SECMAP,dateKey:()=>dateKey,SS:()=>SS,TIMEST:()=>TIMEST,XP9:()=>XP9,lv9:()=>lv9,MEDAL:()=>MEDAL,medalOf:()=>medalOf,engSync:()=>engSync,timeToday:()=>timeToday,tTick:()=>tTick,GOALM:()=>GOALM,celebrate:()=>celebrate,MISS:()=>MISS,SKILL:()=>SKILL,ssStart:()=>ssStart,xpAdd:()=>xpAdd,xpDay:()=>xpDay,renderStime:()=>renderStime,renderSess:()=>renderSess,ssEnter:()=>ssEnter,att:()=>att,mist:()=>mist,ytParse:()=>ytParse,VIDS:()=>VIDS,TTS:()=>TTS,ttsStart:()=>ttsStart,ttsStop:()=>ttsStop,FRZ:()=>FRZ,streak:()=>streak,frzCheck:()=>frzCheck,HLT:()=>HLT,HC:()=>HC,days:()=>days,ttsClean:()=>ttsClean};for(const k in ex){try{Object.defineProperty(window,k,{get:ex[k],configurable:true})}catch(_){}}})();
+;(function(){const ex={go:()=>go,MK:()=>MK,EXSEL:()=>EXSEL,renderAllX:()=>renderAllX,renderMock:()=>renderMock,mockPick:()=>mockPick,mockRows:()=>mockRows,EXAMS:()=>EXAMS,parseNum:()=>parseNum,alertBox:()=>alertBox,STREAM:()=>STREAM,MODE:()=>MODE,KEYS:()=>KEYS,GQ:()=>GQ,BANK:()=>BANK,SUBJ:()=>SUBJ,BANKRAW:()=>BANKRAW,fsData:()=>fsData,ALLCH:()=>ALLCH,modeSubjects:()=>modeSubjects,chTopics:()=>chTopics,chBank:()=>chBank,qTopic:()=>qTopic,JL_M:()=>JL_M,LV:()=>LV,lvPool:()=>lvPool,lvBuild:()=>lvBuild,lvCheck:()=>lvCheck,lvTyped:()=>lvTyped,lvScore:()=>lvScore,lvLevel:()=>lvLevel,lvNums:()=>lvNums,lvIsNum:()=>lvIsNum,lvNumMatch:()=>lvNumMatch,lvStart:()=>lvStart,addMistake:()=>addMistake,lvGenItem:()=>lvGenItem,ntHits:()=>ntHits,fsHits:()=>fsHits,NCST:()=>NCST,FSS:()=>FSS,lvNcOf:()=>lvNcOf,lvNoteItems:()=>lvNoteItems,chNC:()=>chNC,parseNotes:()=>parseNotes,CHAP:()=>CHAP,seededFor:()=>seededFor,GS:()=>GS,gsOpen:()=>gsOpen,gsFind:()=>gsFind,chProg:()=>chProg,course:()=>course,CHS:()=>CHS,renderChapter:()=>renderChapter,resAll:()=>resAll,TRACK:()=>TRACK,trkNext:()=>trkNext,trkPhases:()=>trkPhases,trkHi:()=>trkHi,exDates:()=>exDates,CSC:()=>CSC,CUREX:()=>CUREX,NAV:()=>NAV,SECMAP:()=>SECMAP,dateKey:()=>dateKey,SS:()=>SS,TIMEST:()=>TIMEST,XP9:()=>XP9,lv9:()=>lv9,MEDAL:()=>MEDAL,medalOf:()=>medalOf,engSync:()=>engSync,timeToday:()=>timeToday,tTick:()=>tTick,GOALM:()=>GOALM,celebrate:()=>celebrate,MISS:()=>MISS,SKILL:()=>SKILL,ssStart:()=>ssStart,xpAdd:()=>xpAdd,xpDay:()=>xpDay,renderStime:()=>renderStime,renderSess:()=>renderSess,ssEnter:()=>ssEnter,att:()=>att,mist:()=>mist,ytParse:()=>ytParse,VIDS:()=>VIDS,TTS:()=>TTS,ttsStart:()=>ttsStart,ttsStop:()=>ttsStop,ttsVoice:()=>ttsVoice,ttsList:()=>ttsList,ttsSplit:()=>ttsSplit,ttsBlocks:()=>ttsBlocks,ttsPrev:()=>ttsPrev,ttsJump:()=>ttsJump,ttsOptsOpen:()=>ttsOptsOpen,ttsOptsClose:()=>ttsOptsClose,TTSHL:()=>TTSHL,ttsBar:()=>ttsBar,ttsSay:()=>ttsSay,FRZ:()=>FRZ,streak:()=>streak,frzCheck:()=>frzCheck,HLT:()=>HLT,HC:()=>HC,days:()=>days,ttsClean:()=>ttsClean,snRender:()=>snRender,snHas:()=>snHas,snText:()=>snText,tMatch:()=>tMatch,QKL:()=>QKL,DIAG:()=>DIAG,NCST:()=>NCST,ansFrame:()=>ansFrame,bankTypeOpts:()=>bankTypeOpts,dfDeva:()=>dfDeva,dfHiRoman:()=>dfHiRoman,dfHiNorm:()=>dfHiNorm,DF_HI:()=>DF_HI,DFV:()=>DFV,dfvAPI:()=>dfvAPI,dfvStart:()=>dfvStart,dfvStop:()=>dfvStop,dfvCancel:()=>dfvCancel,snPrint:()=>snPrint,snPrintBox:()=>snPrintBox,snCSS:()=>snCSS,p2Alias:()=>p2Alias,wkData:()=>wkData,wkDraw:()=>wkDraw,wkOpen:()=>wkOpen,btMake:()=>btMake,btPapers:()=>btPapers,btSig:()=>btSig,BTPLAN:()=>btPlan,BTDONE:()=>btDone,renderBtime:()=>renderBtime,UIL:()=>UIL,uiT:()=>uiT,uiApply:()=>uiApply,uiLoad:()=>uiLoad,uiStart:()=>uiStart,UI_SKIP:()=>UI_SKIP,tszGet:()=>tszGet,tszSet:()=>tszSet,TSZ_STEPS:()=>TSZ_STEPS,BKLOCAL:()=>BK_LOCAL,rcDraw:()=>rcDraw,rcFromExam:()=>rcFromExam,rcFromResult:()=>rcFromResult,dfBuild:()=>dfBuild,dfSearch:()=>dfSearch,dfToks:()=>dfToks,dfRun:()=>dfRun,DF:()=>DF,frEncode:()=>frEncode,frDecode:()=>frDecode,frMine:()=>frMine,frAdd:()=>frAdd,FRL:()=>FRL,FME:()=>FME,FRP:()=>FRP,rptText:()=>rptText,rptFromChapter:()=>rptFromChapter,rptFromQ:()=>rptFromQ,rptList:()=>rptList,RPT:()=>RPT,RPT_PARTS:()=>RPT_PARTS};for(const k in ex){try{Object.defineProperty(window,k,{get:ex[k],configurable:true})}catch(_){}}})();
 };
 window.__APP();

@@ -39,9 +39,81 @@ then a stream (Classes 11 and 12) and a board or entrance mode (JEE, NEET, NDA, 
 - **Videos inside the chapter:** the Video lesson step opens a YouTube search (NCERT Official, or all of YouTube).
   Paste the link of a video you like and it plays right there in the chapter every time (YouTube's privacy-enhanced
   player, no API key). Needs internet; in the saved one-file version videos open on YouTube instead.
-- **Notes suno:** a 🔊 button on every chapter's notes (and on the Short notes page) reads the notes aloud with the
-  phone's own voice, part by part, highlighting each line. Pause, skip, speed 0.8× to 1.5×. Hindi text uses a Hindi
-  voice if the phone has one. Study sessions offer it in the Learn step.
+- **Read aloud 2.0 (Notes suno):** a 🔊 button on every chapter's notes, simple notes, Hinglish explanation and
+  question answer. It picks the clearest voice the device has (Natural / Online / Google voices first, Indian English
+  first), reads sentence by sentence and marks the sentence and word inside the notes. Back / pause / next, tap any
+  line to read from there, speed 0.8× to 1.5×, pitch, voice choice, Clear mode (short pauses), captions, and the
+  screen stays on while it reads. Always full volume; the settings explain how to get a louder, clearer voice on
+  Android, iPhone and Windows. Hindi text uses a Hindi voice if the device has one. Study sessions offer it in the
+  Learn step.
+- **Simple notes (Class 12 Physics, Chemistry, Maths, Biology, English, Accountancy, Business Studies, Economics,
+  History, Political Science, Geography, Psychology, Sociology):** next to Short notes, a "Simple notes" switch explains
+  each whole chapter in easy words, with labelled diagrams (tap to enlarge), worked examples, exam tips, common mistakes,
+  check-yourself questions and a quick recap. Biology (13 chapters) and Accountancy (11) follow the CBSE 2026-27 syllabus
+  notes; Business Studies has 12 chapters, Economics 8. Humanities: History 13 (with the CBSE map list), Political
+  Science 15, Geography 19 (with the CBSE world and India map lists), Psychology 7 and Sociology 9, checked against the
+  current NCERT books (2026-27 reprint).
+- **Simple notes for Class 11 (every stream):** Physics (14 chapters), Chemistry (9), Maths (14), Biology (19, with
+  labelled diagrams), Accountancy (9), Business Studies (10), Economics (Statistics 8 + Microeconomics 5), History (7),
+  Political Science (18), Geography (20, with the CBSE world and India map lists; the three chapters CBSE keeps for
+  internal assessment are marked) and English (17: Hornbill, Snapshots, writing skills and grammar; stories and poems
+  are summarised in our own words, with no lines copied). Checked against the current NCERT books and the CBSE 2026-27
+  syllabus: topics taken out of the board syllabus are left out or marked "Good to know". The JEE section gets the
+  Class 11 Physics, Chemistry and Maths notes too.
+- **Class 11 Economics matches CBSE now:** CBSE Class 11 Economics is Statistics + Introductory Microeconomics (Indian
+  Economic Development is taught in Class 12). Microeconomics was added as five new chapters with short notes, simple
+  notes, Hinglish explanations, 100 practice questions (20 per chapter) and NCERT-corner exercises. The old Indian
+  Economic Development chapters stay as an extra unit (no marks shown), so nothing was removed and saved progress and
+  question ids are unchanged.
+- **Report a mistake:** every chapter page (all classes) has "⚑ Found a mistake in this chapter? Report it", and each
+  question gets a "⚑ Report" button once its answer is shown. The student picks the part, writes what is wrong (and the
+  right version if known); the report already holds the class, subject, chapter and question id. There is no server,
+  so it is sent only through the app the student picks (Share, WhatsApp, Copy); a copy stays on the phone. When the
+  makers have a contact email for reports, set `RPT_TO` in `patches/tools.js` and an "Email the makers" button appears.
+- **More labelled diagrams:** Geography (demographic transition, rural settlements, dot/choropleth/isopleth maps,
+  raster and vector data, GIS overlay and buffer), Psychology (IQ normal curve, General Adaptation Syndrome, Maslow's
+  hierarchy) and Biology (pollen grain, transcription unit, steps of recombinant DNA technology, population growth
+  curves, age pyramids). Hand-drawn and marked as simplified; no maps of real places.
+- **Text size (A− / A+):** Profile → Settings, and next to the notes buttons. Five sizes for notes, simple notes,
+  questions, answers, flashcards, formulas and tables. Saved on the device only.
+- **Result card:** "📤 Share result card" after a test and on every test in My results makes a picture of the score
+  (title, marks, %, sections, streak, level) to share on WhatsApp or save. It never shows the student's name or account.
+- **Doubt Finder** (Revise tab): type a doubt in English, Hinglish or Hindi ("ohm ka law kya hai", "ओम का नियम क्या है").
+  It searches the app's own notes, simple notes, formulas, Hinglish explanations and solved questions for the student's
+  subjects and shows the closest matches with buttons to open the chapter. Hindi words are turned into the English study
+  words the notes use (about 600 words and phrases built in). It is a search, not AI: it never writes new answers, says
+  when words are not found, and lets the student save the doubt to My doubts. Also offered from search and My doubts.
+- **🎤 Speak your doubt** (Doubt Finder): tap 🎤 and say the doubt in English / Hinglish or हिंदी. It uses the browser's
+  own speech recognition (Chrome on Android and computers, Edge, Safari); where a browser has none (for example
+  Firefox), the button does not show. Voice needs internet (the browser's speech service listens); the app keeps only
+  the text. Clear messages if the microphone is blocked, missing or nothing was heard.
+- **Simple notes: Print / Save as PDF:** a button on every simple-notes card prints only that chapter's notes, with
+  every "Check yourself" answer open and the diagrams kept. On phones and in-app browsers without printing, a
+  printable copy is downloaded instead. Printing also no longer sends the dark theme's light text to paper.
+- **Weekly report photo** (Study time & goal → This week's report): a 1080×1350 picture of the last 7 days (study time,
+  change from last week, days the goal was met, each day's bars, questions, accuracy, XP, streak, course steps, medals,
+  top subjects) to share on WhatsApp or save. Made on the phone; never shows the name or account.
+- **Board exam timetable** (Home, Classes 10 and 12 in board mode): a countdown to every paper from the CBSE date sheet
+  for the 2027 Board Examinations (released 6 Nov 2026; the student can change a date in Exam info, and it is marked),
+  the free days between papers, and a day-wise plan from today to the last paper: every chapter before the first paper
+  (weak chapters twice), a sample-paper day every week, the last 2 days for the first paper, then the days between
+  papers for the next subject, with ticks, Print / Save as PDF and an exam-day checklist.
+- **App shortcuts:** long-press the installed app's icon to open Doubt Finder or Daily practice straight away
+  (`./#doubt`, `./#daily`; Android shows the first 3 shortcuts, and a phone may take a day to pick up a changed list).
+- **Hindi interface (हिंदी):** Profile → Settings → Language, or on the class page. Menus, page names, page lines,
+  buttons and labels turn Hindi; notes, questions, answers, chapter and subject names stay in English. The Hindi words
+  are in `ui-hi.js`, which is downloaded only when Hindi is chosen.
+- **Study Buddies** (Profile, "Compare progress with friends"): pick a nickname, share your progress card as a link (WhatsApp, copy or the phone's
+  share menu), add friends' cards from their links, and compare on a leaderboard (this week's minutes, XP, streak,
+  accuracy). No server, no chat and no personal details: a card holds only the nickname, class, level, XP, streak,
+  minutes this week, questions, accuracy and badges, and changes only when its owner sends a new link.
+- **More question types:** diagram-based questions (MCQ and theory), Assertion–Reason, case-based, numericals,
+  derivations, give-reasons and differences, each with a point-wise model answer and a marking line. The question bank
+  and each chapter's Practice step can filter by type (2 marks, 3 marks, long answer, diagram-based, numerical …).
+  Older theory answers show a short "for full marks" line.
+- **15+ questions in every chapter:** every chapter of every class and stream now has at least 15 hand-written
+  questions with model answers (140 new ones on 17 Dec 2026, mostly 3-mark and long answers, plus Music theory MCQs,
+  three new unseen reading passages and Economics, Accountancy and humanities answers).
 - **Healthy-study reminders:** an eye break (20-20-20) after every 20 minutes of study, a break reminder after 50
   minutes in a row, a sleep reminder after 11 pm (after 10 minutes of late study, once a night) and a "well done,
   rest now" at 6 hours a day. Small cards that never block the page, not shown during a timed test. Each can be
@@ -54,7 +126,7 @@ then a stream (Classes 11 and 12) and a board or entrance mode (JEE, NEET, NDA, 
   have a full-syllabus tracker, a drop-year roadmap and the official 2027 dates with an eligibility check.
   Class 11 + JEE and Class 12 + JEE (and NDA) stay as they were.
 - **Keeping the exam dates current:** the official dates (checked on 11 December 2026 from NTA, jeeadv.ac.in and
-  UPSC) are in `TRKCAL` in `js/app.js` (in the one-folder version: `app.js`). When new dates are announced, change
+  UPSC) are in `TRKCAL` in `app.js` (in the one-folder version: `app.js`). When new dates are announced, change
   them there. The roadmap and countdowns move on by themselves as the days pass.
 
 Made by **Yash** and **Bhavishya**. The Y and B on the open book in the logo are our initials.
@@ -69,18 +141,30 @@ first visit.
 | --- | --- |
 | `index.html` | The page: every screen of the app |
 | `style.css` | All styles (dark neon, light and classic dark looks) |
-| `js/app.js` | The app's main code |
-| `js/auth.js` | Student accounts (kept on each device) |
-| `js/math.js` | Draws formulas as real fractions, powers and roots (leaves accounting short forms like A/c, b/d and c/d as plain text) |
+| `app.js` | The app's main code |
+| `auth.js` | Student accounts (kept on each device) |
+| `math.js` | Draws formulas as real fractions, powers and roots (leaves accounting short forms like A/c, b/d and c/d as plain text) |
 | `js/*.js` | Question banks, notes, NCERT, diagrams and generators. `index.html` holds a list of them (the "data map") with the classes that need each file, so a student's phone downloads only the files for their own class |
-| `js/c9.js`, `js/c10.js`, `js/c11x.js` | Class 9, Class 10 and Class 11 subjects: notes, questions, stories and generators |
-| `js/tq-9.js` … `js/tq-12.js` | Topic-wise practice questions, one file per class (10+ per chapter, with Assertion–Reason, 2-mark, 3-mark, long-answer and case-based questions). `tq-12.js` also has the entrance-exam extras (reasoning, quant, GK, law) and the Class 12 topic lists |
-| `js/tq2-9.js` … `js/tq2-12.js` | More practice questions for chapters that had few, one file per class: every chapter without a number-question maker has at least 20 questions. They only add questions, so saved progress and bookmarks keep working |
-| `js/formulas-lower.js` | Chapter-wise formula and key-fact sheets for Class 9 and 10 Maths, Science and Social Science, and grammar and writing sheets for English and Hindi |
-| `js/hing-9.js`, `js/hing-10.js`, `js/hing-11.js` | "Hinglish mein samjho" explanations for Classes 9, 10 and 11, one file per class: a short Roman-Hinglish summary of every chapter in every subject except Hindi (Hindi notes are already in Hindi). Class 12 has its own in `js/hing.js` |
-| `js/gen-lower.js` | Number-question makers for Level practice: Classes 9–11 Maths, Science, Physics, Chemistry, Accountancy, Economics and Geography, plus Class 12 Accountancy, Economics and Aptitude. Each one makes a fresh question with new numbers every time |
-| `js/ncex-9.js`, `js/ncex-10.js`, `js/ncex-11.js` | NCERT corner for Classes 9–11, one file per class: reworded NCERT textbook questions with model answers for every chapter of Classes 10 and 11, and important questions for each chapter of the new Class 9 books |
-| `js/pdfjs.js`, `js/pdfjs-worker.js` | PDF viewer for the paper library (pdf.js 3.11.174) |
+| `c9.js`, `c10.js`, `c11x.js` | Class 9, Class 10 and Class 11 subjects: notes, questions, stories and generators |
+| `tq-9.js` … `tq-12.js` | Topic-wise practice questions, one file per class (10+ per chapter, with Assertion–Reason, 2-mark, 3-mark, long-answer and case-based questions). `tq-12.js` also has the entrance-exam extras (reasoning, quant, GK, law) and the Class 12 topic lists |
+| `tq2-9.js` … `tq2-12.js` | More practice questions for chapters that had few, one file per class: every chapter without a number-question maker has at least 20 questions. They only add questions, so saved progress and bookmarks keep working |
+| `formulas-lower.js` | Chapter-wise formula and key-fact sheets for Class 9 and 10 Maths, Science and Social Science, and grammar and writing sheets for English and Hindi |
+| `hing-9.js`, `hing-10.js`, `hing-11.js` | "Hinglish mein samjho" explanations for Classes 9, 10 and 11, one file per class: a short Roman-Hinglish summary of every chapter in every subject except Hindi (Hindi notes are already in Hindi). Class 12 has its own in `hing.js` |
+| `sn-phy.js`, `sn-chem.js`, `sn-math.js`, `sn-eng.js` | Simple notes for Class 12: each chapter explained in easy words (headings, formula boxes, worked examples, tips, diagrams) |
+| `diag2.js` | More labelled diagrams for Class 12 Physics, Chemistry and Maths (graphs, circuits, ray diagrams), added to the Diagrams page and used in notes and questions |
+| `bq-12.js` | More board-pattern questions for Class 12: diagram-based MCQ and theory questions, Assertion–Reason, case-based, numericals and derivations with model answers. Loaded last so older question ids never change |
+| `tq3-9.js`, `tq3-10.js`, `tq3-11.js`, `tq3-12.js` | 140 more hand-written questions (Classes 9, 10, 11 and 12) so that every chapter has at least 15. Loaded last, after `bq-12.js`, so older question ids never change |
+| `sn-bio.js`, `sn-bst.js`, `sn-eco.js`, `sn-acc.js` | Simple notes for Class 12 Biology (13 chapters), Business Studies (12), Economics (8) and Accountancy (11), current CBSE syllabus. Loaded after the question files, so no question id changes |
+| `sn-hist.js`, `sn-pol.js`, `sn-geo.js`, `sn-psy.js`, `sn-soc.js` | Simple notes for Class 12 History (13), Political Science (15), Geography (19), Psychology (7) and Sociology (9), checked against the current NCERT books and the CBSE 2026-27 syllabus and map lists |
+| `sn-phy11.js`, `sn-chem11.js`, `sn-math11.js`, `sn-bio11.js` | Simple notes for Class 11 Physics (14 chapters), Chemistry (9), Maths (14) and Biology (19), CBSE 2026-27 syllabus |
+| `sn-acc11.js`, `sn-bst11.js`, `sn-eco11.js` | Simple notes for Class 11 Accountancy (9), Business Studies (10) and Economics (Statistics and Microeconomics) |
+| `sn-hist11.js`, `sn-pol11.js`, `sn-geo11.js`, `sn-eng11.js` | Simple notes for Class 11 History (7), Political Science (18), Geography (20, with the CBSE map lists) and English (17) |
+| `micro11.js` | Class 11 Economics Part B, Introductory Microeconomics: 5 chapters with short notes, 100 practice questions (20 per chapter) and reworded NCERT exercise questions. It adds them at the end of the subject, so older question ids and saved progress do not change |
+| `diag3.js` | More labelled diagrams: Geography (5) and Psychology (3) lists, and five more Biology diagrams, with key points and what each label means |
+| `gen-lower.js` | Number-question makers for Level practice: Classes 9–11 Maths, Science, Physics, Chemistry, Accountancy, Economics and Geography, plus Class 12 Accountancy, Economics and Aptitude. Each one makes a fresh question with new numbers every time |
+| `ncex-9.js`, `ncex-10.js`, `ncex-11.js` | NCERT corner for Classes 9–11, one file per class: reworded NCERT textbook questions with model answers for every chapter of Classes 10 and 11, and important questions for each chapter of the new Class 9 books |
+| `ui-hi.js` | Hindi words for the menus, page names, buttons and labels (about 850 words and 85 patterns). Downloaded only when the app language is हिंदी |
+| `pdfjs.js`, `pdfjs-worker.js` | PDF viewer for the paper library (pdf.js 3.11.174) |
 | `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `favicon-32.png`, `og-image.jpg` | App icons, favicon and the link-preview picture `og-image.jpg` (1200×630, about 100 KB: WhatsApp only shows small pictures) |
 | `mark.svg`, `mark-simple.svg`, `logo-dark.svg`, `logo-light.svg` | Logo files: `mark.svg`, `logo-dark.svg`, `logo-light.svg` |
 | `01-home.webp` … `06-me.webp` | Screenshots shown when someone installs the app |
@@ -88,6 +172,7 @@ first visit.
 | `sw.js` | Makes the app open offline; always fetches fresh files when online. It saves the files every class needs when installed, and the files of the student's own class as soon as the page tells it which ones those are |
 | `privacy.html` | Privacy policy (Google Play asks for its link) |
 | `vercel.json` | Security headers for Vercel |
+| `robots.txt`, `sitemap.xml` | Tell search engines (Google, Bing) that every page may be shown in results, and list the two real pages: the app and the privacy policy |
 | `tools/` | `make_sw.py` rewrites `sw.js` if the list of files changes (it reads the data map in `index.html`); `build_single_file.py` makes a one-file offline copy with every class inside |
 
 ## Put it online (GitHub + Vercel)
