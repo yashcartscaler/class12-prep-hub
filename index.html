@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Class 9–12 Study Hub · CBSE Classes 9, 10, 11, 12 · Boards, JEE, NEET</title>
+<title>Class 9–12 Study Hub · CBSE Boards, JEE, NEET</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"></noscript>
-<meta name="description" content="All-in-one study hub for CBSE Classes 9, 10, 11 and 12: chapter notes, formula sheets, practice questions, tests and revision for school exams, boards, JEE, NEET, NDA, CA, CUET and CLAT. Class 9 learns with stories and games.">
+<meta name="description" content="Free study hub for CBSE Classes 9–12: chapter notes, formula sheets, practice questions, tests and revision for boards, JEE, NEET, NDA, CUET and CLAT.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Class 9–12 Study Hub","url":"https://class12-prep-hub.vercel.app/","inLanguage":"en-IN"}</script>
 <meta name="theme-color" content="#04060f">
 <link rel="canonical" href="https://class12-prep-hub.vercel.app/">
 <meta name="author" content="Yash &amp; Bhavishya">
@@ -264,6 +265,9 @@
   <section class="sec" id="examinfo"></section>
   <section class="sec" id="sess"><div class="stack"><div class="pagehead"><div class="eyebrow">Study better</div><h1>Study session</h1><p>Study in rounds: <b>learn, practise, take a quick quiz and fix your mistakes</b>, then take a break. Questions get harder as you get them right. Your time counts towards your daily goal.</p></div><p id="ssLive" class="vh" role="status" aria-live="polite"></p><div id="ssBox" class="stack"></div></div></section>
   <section class="sec" id="stime"><div class="stack"><div class="pagehead"><div class="eyebrow">My progress</div><h1>Study time &amp; goal</h1><p>Your daily goal, how long you studied each day, a 12-week calendar and this week's report. Time counts only while you study in the app.</p></div><div id="stBox" class="stack"></div></div></section>
+  <section class="sec" id="btime"><div class="stack"><div class="pagehead"><div class="eyebrow">Board exams</div><h1>Board exam timetable</h1><p>A countdown to every paper and a day-by-day plan up to your last paper: every chapter before the exams start, then the days between papers for the next subject.</p></div><div id="btBox" class="stack"></div></div></section>
+  <section class="sec" id="doubt"><div class="stack"><div class="pagehead"><div class="eyebrow">Padhai help</div><h1>Doubt Finder</h1><p>Type your doubt in English, Hinglish or Hindi. It searches this app's notes, simple notes, formulas, Hinglish explanations and solved questions, and shows the closest matches. It is a search, not AI.</p></div><div id="dfBox" class="stack"></div></div></section>
+  <section class="sec" id="friends"><div class="stack"><div class="pagehead"><div class="eyebrow">My progress</div><h1>Study Buddies</h1><p>Compare your progress with friends you know: share your card, add theirs, and see who studied more this week. No chat and no server: cards change only when you swap new links.</p></div><div id="frBox" class="stack"></div></div></section>
   <section class="sec" id="tguide"></section>
   <section class="sec" id="tplan"></section>
   <section class="sec" id="tsyl"></section>
@@ -463,7 +467,40 @@ window.__softReload=function(hash){var D=window.__DATA,p=null;try{p=D&&D.ensure(
 ["tq2-11.js", "11,12"],
 ["tq2-12.js", "11,12"],
 ["xs-nda.js", "11,12"],
-["auth.js", "*"]
+["diag2.js", "11,12"],
+["sn-phy.js", "11,12"],
+["sn-chem.js", "11,12"],
+["sn-math.js", "11,12"],
+["sn-eng.js", "11,12"],
+["bq-12.js", "11,12"],
+["tq3-9.js", "9"],
+["tq3-10.js", "10"],
+["tq3-11.js", "11,12"],
+["tq3-12.js", "11,12"],
+["sn-bio.js", "11,12"],
+["sn-bst.js", "11,12"],
+["sn-eco.js", "11,12"],
+["sn-acc.js", "11,12"],
+["sn-hist.js", "11,12"],
+["sn-pol.js", "11,12"],
+["sn-geo.js", "11,12"],
+["sn-psy.js", "11,12"],
+["sn-soc.js", "11,12"],
+["diag3.js", "11,12"],
+["sn-phy11.js", "11,12"],
+["sn-chem11.js", "11,12"],
+["sn-math11.js", "11,12"],
+["sn-bio11.js", "11,12"],
+["sn-acc11.js", "11,12"],
+["sn-bst11.js", "11,12"],
+["sn-eco11.js", "11,12"],
+["sn-hist11.js", "11,12"],
+["sn-pol11.js", "11,12"],
+["sn-geo11.js", "11,12"],
+["sn-eng11.js", "11,12"],
+["micro11.js", "11,12"],
+["auth.js", "*"],
+["ui-hi.js", "ui-hi"]
 ]</script>
 <script>
 /* Data loader: only the files for the student's class are loaded ("*" = every class), instead of every class's data on every visit.
@@ -471,7 +508,7 @@ window.__softReload=function(hash){var D=window.__DATA,p=null;try{p=D&&D.ensure(
 (function(){var map=JSON.parse(document.getElementById("datamap").textContent),D=window.__DATA={map:map,loaded:{}};
   D.cls=function(){var g=function(k){var v=null;try{v=localStorage.getItem(k)}catch(e){}if(v==null&&window.__MEM&&k in window.__MEM)v=window.__MEM[k];try{return v!=null?JSON.parse(v):null}catch(e){return null}};
     var c=g("bph_class");c=c==null?"":String(c);if(c==="jee"||c==="nda")c="12";else if(["9","10","11","12"].indexOf(c)<0)c=g("bph_stream")?"12":"";return c};
-  D.need=function(c){return map.filter(function(r){return r[1]==="*"||(c&&(","+r[1]+",").indexOf(","+c+",")>=0)}).map(function(r){return r[0]})};
+  D.need=function(c){var hi=false;try{hi=localStorage.getItem("bph_lang")==='"hi"'}catch(e){}return map.filter(function(r){if(r[1]==="ui-hi")return hi;return r[1]==="*"||(c&&(","+r[1]+",").indexOf(","+c+",")>=0)}).map(function(r){return r[0]})};
   D.files=function(){return Object.keys(D.loaded)};
   D.tellSW=function(){try{var sw=navigator.serviceWorker;if(sw&&sw.controller)sw.controller.postMessage({type:"cache",files:D.files()})}catch(e){}};
   D.cur=D.cls();D.need(D.cur).forEach(function(f){D.loaded[f]=1;document.write('<script src="'+f+'"><\/script>')});
