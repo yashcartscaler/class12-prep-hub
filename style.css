@@ -1820,3 +1820,15 @@ body.rcopen{overflow:hidden}
 html[data-ui="hi"] .p2day.late .p2d::after{content:" · बाकी"}
 /* Hindi letters must not be spaced out or upper-cased (it breaks the joined letters) */
 :lang(hi){letter-spacing:normal!important;text-transform:none!important}
+
+/* real 3D models (view360.js) */
+.v3stage{background:radial-gradient(circle at 50% 36%,#1f2a4d,#0a0e1d 72%)!important;touch-action:none;cursor:grab;overflow:hidden}
+.v3stage canvas{touch-action:none;display:block}
+.v3load{position:absolute;inset:0;display:grid;place-items:center;color:#cfe3ff;font-weight:600}
+.v3stage.flat{display:grid;place-items:center;background:var(--surface)!important;cursor:default}
+.v3flat{width:min(680px,96%);transform-origin:50% 50%;transition:transform .15s}.v3flat svg{width:100%;height:auto}
+.v3legend{margin:8px 0 0;padding-left:24px;columns:2 220px;column-gap:20px;font-size:13px;line-height:1.35;color:var(--ink)}
+.v3legend li{margin:2px 0;break-inside:avoid}.v3legend li::marker{font-weight:700;color:var(--hl,#22e1ff)}
+.v3hint{text-align:center;margin:6px 0 0}
+#v3deg{display:inline-block;min-width:3.6em;text-align:center;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.v3stage{height:min(54vh,430px)}.v3ctl{gap:6px}}

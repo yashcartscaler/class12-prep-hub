@@ -103,6 +103,11 @@ then a stream (Classes 11 and 12) and a board or entrance mode (JEE, NEET, NDA, 
 - **Hindi interface (हिंदी):** Profile → Settings → Language, or on the class page. Menus, page names, page lines,
   buttons and labels turn Hindi; notes, questions, answers, chapter and subject names stay in English. The Hindi words
   are in `ui-hi.js`, which is downloaded only when Hindi is chosen.
+- **Real 3D models for every diagram** (Diagrams page → "⟳ 3D model"): all 102 diagrams (Physics, Chemistry, Maths,
+  Biology, Class 11 Biology, Geography, Psychology) open as solid, lit 3D models (glass, metal, glowing field lines and
+  rays, a soft shadow) that turn all the way round. Some parts move (current, waves, a spinning coil, a nerve impulse).
+  Labels sit beside the model on big screens and as numbers with a list on phones; drag, pinch, ＋/－ and arrow keys work.
+  Models are simplified. A subject's models download only when one is first opened (then they work offline too).
 - **Study Buddies** (Profile, "Compare progress with friends"): pick a nickname, share your progress card as a link (WhatsApp, copy or the phone's
   share menu), add friends' cards from their links, and compare on a leaderboard (this week's minutes, XP, streak,
   accuracy). No server, no chat and no personal details: a card holds only the nickname, class, level, XP, streak,
@@ -163,6 +168,8 @@ first visit.
 | `diag3.js` | More labelled diagrams: Geography (5) and Psychology (3) lists, and five more Biology diagrams, with key points and what each label means |
 | `gen-lower.js` | Number-question makers for Level practice: Classes 9–11 Maths, Science, Physics, Chemistry, Accountancy, Economics and Geography, plus Class 12 Accountancy, Economics and Aptitude. Each one makes a fresh question with new numbers every time |
 | `ncex-9.js`, `ncex-10.js`, `ncex-11.js` | NCERT corner for Classes 9–11, one file per class: reworded NCERT textbook questions with model answers for every chapter of Classes 10 and 11, and important questions for each chapter of the new Class 9 books |
+| `view360.js` | The 3D model viewer for diagrams: a small canvas 3D engine (lit solids, glass, glowing lines, shadow, labels, moving parts) |
+| `m3d-phy.js`, `m3d-chem.js`, `m3d-bio.js`, `m3d-more.js` | The 3D models: Physics (33), Chemistry (20), Biology (19 + 8 Class 11), Maths, Geography and Psychology (22). Each file downloads only when one of its models is first opened |
 | `ui-hi.js` | Hindi words for the menus, page names, buttons and labels (about 850 words and 85 patterns). Downloaded only when the app language is हिंदी |
 | `pdfjs.js`, `pdfjs-worker.js` | PDF viewer for the paper library (pdf.js 3.11.174) |
 | `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `favicon-32.png`, `og-image.jpg` | App icons, favicon and the link-preview picture `og-image.jpg` (1200×630, about 100 KB: WhatsApp only shows small pictures) |
